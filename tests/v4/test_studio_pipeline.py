@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from studio.v4 import api
-from studio.v4.agents import check_plan, check_screenplay, check_sets, search_assets, uses_for
+from studio.v4.agents import check_plan, check_screenplay, check_sets, complete_sets, furniture_name, search_assets, uses_for
 from studio.v4.assemble import assemble, layout
 from studio.v4.gateway import Gateway, Reply, clean_schema, source
 from studio.v4.schemas import CastDesign, Plan, PlaceDesign, Screenplay, SetDesign, Step
@@ -249,6 +249,42 @@ def test_set_check_requires_the_pieces_the_screenplay_names():
                   objects=[{"id": "coin", "asset": "props.Coin"}])  # fmt: skip
     errs = check_sets(d, p, ["bench"])
     assert any("no piece is named 'bench'" in e for e in errs)
+
+
+def test_furniture_names_map_to_the_kit_and_unknown_ones_are_flagged():
+    # A live run named a couch, a pier glass and a jeweller's case: the kit has none of them.
+    assert furniture_name("couch") == "bench"
+    assert furniture_name("pier_glass") == "cabinet"
+    assert furniture_name("jeweler_case") == "counter"
+    assert furniture_name("kitchen_table") == "table"
+    assert furniture_name("spaceship") is None
+    p = plan_dict()
+    s = Screenplay(scenes=[{"id": "s1", "place": "room", "cast": ["ann"], "events": ["a", "b"], "beats": [
+        {"type": "sit", "who": "ann", "target": "couch"}, {"type": "move", "who": "ann", "to": "window"}]}],
+        wrong_branches=[{"choice": 0, "option": 0, "beats": [{"type": "narrate", "text": "n"}], "ending_title": "e", "ending_text": "e"}],
+        victory_title="v", victory_text="v")  # fmt: skip
+    errs = check_screenplay(s, p, uses_for("historical"))
+    assert any("'couch' is not furniture" in e and "'bench'" in e for e in errs)
+    assert not any("'window'" in e for e in errs)
+
+
+def test_set_completion_builds_every_named_piece_and_object():
+    p = plan_dict()
+    d = SetDesign(places=[{"id": "room", "size": "small", "lighting": "daylight",
+                           "pieces": [{"asset": "village.Wall_Plaster_Straight", "where": "back_wall"}]}], objects=[])  # fmt: skip
+    done, notes = complete_sets(d, p, {"room": ["couch", "pier_glass"]})
+    pieces = {pc.name: pc for pc in done.places[0].pieces}
+    assert pieces["couch"].asset == "props.Bench" and pieces["couch"].seat
+    assert pieces["pier_glass"].asset == "props.Cabinet"
+    assert not any(pc.asset.startswith("village.Wall") for pc in done.places[0].pieces)
+    assert {o.id for o in done.objects} == {o.id for o in p.objects}
+    assert any("added props.Bench as 'couch'" in n for n in notes) and any("stand-in" in n for n in notes)
+
+
+def test_asset_search_skips_building_parts_and_understands_synonyms():
+    ids = [a["id"] for a in search_assets("couch", "contemporary")]
+    assert "props.Bench" in ids
+    assert not any(i.startswith(("village.Wall", "village.Floor")) for i in [a["id"] for a in search_assets("wall plaster", "contemporary")])
 
 
 # ---- deterministic production ----------------------------------------------------------

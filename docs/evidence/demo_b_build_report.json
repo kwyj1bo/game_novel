@@ -1,0 +1,172 @@
+{
+ "usage": {
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "repairs": 0,
+  "input_tokens": 37330,
+  "output_tokens": 5703,
+  "cache_read_tokens": 58511,
+  "cost_usd": 0.1434,
+  "model_seconds": 66.2,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "calls": 10,
+    "cost_usd": 0.1432,
+    "input_tokens": 37330,
+    "output_tokens": 5703
+   }
+  },
+  "by_task": {
+   "sets": {
+    "calls": 10,
+    "cost_usd": 0.1432,
+    "input_tokens": 37330,
+    "output_tokens": 5703
+   }
+  }
+ },
+ "budget": {
+  "max_calls": 120,
+  "max_tool_calls": 35,
+  "max_input_tokens": 500000,
+  "max_output_tokens": 90000,
+  "max_repairs": 2,
+  "max_seconds": 3600,
+  "max_usd": 3
+ },
+ "provider": "claude_code",
+ "chapter": 1,
+ "preset": "standard",
+ "resumed": true,
+ "stage_seconds": {
+  "design_sets": 66.27,
+  "choreograph": 0.0,
+  "validate": 0.35
+ },
+ "plan": {
+  "events": 12,
+  "core_events": 8,
+  "choices": 2,
+  "cast": 3,
+  "places": 3,
+  "objects": 6
+ },
+ "reviews": [
+  {
+   "coverage": 4,
+   "causality": 3,
+   "fidelity": 4,
+   "staging": 3,
+   "choices": 3,
+   "issues": [
+    {
+     "scene": "s2_hair_shop",
+     "problem": "Della gives the hair and the restyle to buzzed hair happens before payment. No cutting is shown, and Sofronie pays after handling the hair, so the sale reads oddly.",
+     "fix": "Add a beat where Sofronie cuts the hair. Then show the hair handed over and the twenty dollars paid, with the restyle after the cut."
+    },
+    {
+     "scene": "s3_stores",
+     "problem": "Della puts all twenty dollars down, but the chain costs twenty-one. The 87 cents she carries home is never shown. The two hours of searching are barely staged.",
+     "fix": "Have her put down the twenty plus a dollar from her coins. Show her keeping the 87 cents. Add a few shops she rejects before the chain."
+    },
+    {
+     "scene": "s4_waiting",
+     "problem": "The scene skips the curling irons, the coffee and chops, and the chain in her hand on the table. Jim's entrance omits his thin look, missing gloves and worn overcoat.",
+     "fix": "Add Della curling her hair with irons. Add her doubling the chain as she sits on the table. Show Jim's worn overcoat and bare hands when he enters."
+    },
+    {
+     "scene": "s5_gifts",
+     "problem": "The embrace and reassurance are muddled: Jim hugs, then hugs again while she cries. Her 'hair grows so fast' line follows. Jim never takes the chain she holds out.",
+     "fix": "Order: embrace, package thrown, reassurance, unwrap, joy, tears, 'My hair grows so fast.' Della holds the chain on her open palm; Jim ignores it and drops onto the couch."
+    },
+    {
+     "scene": "s5_gifts",
+     "problem": "Jim's wrong branches are implausible. Hiding the combs has no cause since he holds the package. The angry branch contradicts the text, where his look is explicitly not anger.",
+     "fix": "Use plausible wrong options, like Jim too stunned to speak or handing over the combs sheepishly. Tie each to his unreadable stare."
+    },
+    {
+     "scene": "s1_counting",
+     "problem": "The flop-and-howl is only implied, and the decision to sell her hair isn't staged: no hesitation between the pier glass and pinning up. The tear on the carpet is missing.",
+     "fix": "Show her flopping on the couch crying. Show her whirling to the pier glass with the sudden idea. Show her faltering, tears falling, before she pins her hair up and leaves."
+    }
+   ]
+  },
+  {
+   "coverage": 5,
+   "causality": 4,
+   "fidelity": 4,
+   "staging": 4,
+   "choices": 4,
+   "issues": [
+    {
+     "scene": "s4_waiting",
+     "problem": "Della confesses before Jim speaks, and the lines are reordered. Jim's stare has no visible trigger like her cropped curls. The closing 'Shall I put the chops on, Jim?' is dropped.",
+     "fix": "Add a beat of Jim's eyes fixing on her curls. Restore the original line order and the closing chops line."
+    },
+    {
+     "scene": "s5_gifts",
+     "problem": "The embrace is thin (calm emote, hug). Jim's reassurance comes after he throws the package. Della never gets off the table, so the earlier table setup is unresolved.",
+     "fix": "Show Jim holding her, then drawing the package from his coat pocket. Show Della sliding off the table before she runs to Jim."
+    },
+    {
+     "scene": "s5_gifts",
+     "problem": "Della's 'give' act has no object. She never takes the chain from the table. The chain is held out before her line, and the combs she hugged are not shown being hugged.",
+     "fix": "Add a take beat on fob_chain, then show it held out on her open palm. Add a beat of her hugging the combs before she leaps up."
+    },
+    {
+     "scene": "s3_stores",
+     "problem": "Della puts down 'twenty_dollars' but the chain costs twenty-one. Nothing shows the extra dollar coming from her $1.87 coins.",
+     "fix": "Show her putting down the twenty dollars plus one dollar from the coins. Then show her pocketing the 87 cents."
+    },
+    {
+     "scene": "s2_hair_shop",
+     "problem": "The hair handoff comes after the restyle to cropped hair. Della 'runs' to Sofronie, which does not match climbing one flight of stairs.",
+     "fix": "Show Della climbing the stairs, panting. Put the hair handoff before the restyle, then show the cut."
+    }
+   ]
+  }
+ ],
+ "rewrites": 1,
+ "validation_fixes": 0,
+ "unresolved_checks": {},
+ "set_completion": [],
+ "choreography": {
+  "beats_in": 144,
+  "beats_out": 250,
+  "inserted": 30,
+  "shots": 76,
+  "dropped": [],
+  "scenes": 9
+ },
+ "grounding": {
+  "events_with_evidence": 1.0,
+  "core_events_shown": 1.0,
+  "beats_citing_source": 1.0,
+  "narration_share": 0.12,
+  "looks_with_evidence": 1.0
+ },
+ "validation": {
+  "issues": 0,
+  "validator": "engine (vite-node scripts/validate-story.ts)"
+ },
+ "wall_seconds": 67.0,
+ "previous_attempts": [
+  {
+   "failed_at": "design_sets",
+   "error": "sets: agent did not finish (the screenplay named a couch, a pier glass and a jeweler's case; the kit has none of them)",
+   "last_logged_progress": {
+    "seconds": 238,
+    "calls": 7,
+    "tool_calls": 0,
+    "input_tokens": 132627,
+    "output_tokens": 29747,
+    "cost_usd_at_api_prices": 0.93
+   },
+   "not_recorded": "the set designer's steps after 238 s: the CLI could not write the failure report (missing folder, fixed in the same commit)",
+   "fix": "furniture vocabulary in the screenwriter prompt and check, synonyms in asset search, deterministic set completion, the agent's last answer kept with its problems noted",
+   "resume": "this report is the resumed run: plan, retrieval, screenplay, review and rewrite came from the checkpoint; only design_sets and later nodes ran"
+  }
+ ],
+ "billing_note": "cost_usd is computed at Anthropic API list prices from token counts. The run used the operator's Claude subscription through the Claude Code CLI, so no API charge was made."
+}

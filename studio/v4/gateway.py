@@ -248,6 +248,9 @@ class Gateway:
                     answer, last_errors = None, [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:20]]
                 if not last_errors and answer is not None:
                     return answer
+                if forced and answer is not None:  # out of steps: keep the answer, note what is still wrong
+                    self.unresolved.setdefault(task, []).extend(last_errors[:10])
+                    return answer
                 transcript.append(f"[{step_no + 1}] finish was rejected: " + "; ".join(last_errors[:12]))
                 continue
             if step.action not in tools:

@@ -1,0 +1,1506 @@
+{
+ "id": "the_gift_of_the_magi-ch1",
+ "title": "The Gift of the Magi",
+ "subtitle": "After The Gift of the Magi, chapter 1",
+ "version": 4,
+ "meta": {
+  "generator": "studio-v4",
+  "mode": "cinematic",
+  "preset": "standard",
+  "provenance": "ai",
+  "source": {
+   "title": "The Gift of the Magi",
+   "chapter": "1"
+  },
+  "created": "2026-12-12"
+ },
+ "start": "s1_counting",
+ "actors": {
+  "della": {
+   "name": "Della Dillingham Young",
+   "height": 1.62,
+   "gender": "f",
+   "voice": 1.16,
+   "subtitleColor": "#f2d7a0",
+   "rigged": {
+    "body": "female",
+    "outfit": [
+     "outfit.female.peasant.body",
+     "outfit.female.peasant.legs",
+     "outfit.female.peasant.arms",
+     "outfit.female.peasant.feet"
+    ],
+    "outfitStyle": 1,
+    "palette": {
+     "skin": "#f0d0b5",
+     "hair": "#5a3a22"
+    },
+    "build": 0.88,
+    "hair": "hair.long"
+   }
+  },
+  "jim": {
+   "name": "James Dillingham Young (Jim)",
+   "height": 1.75,
+   "gender": "m",
+   "voice": 1.1,
+   "subtitleColor": "#e6c3d8",
+   "rigged": {
+    "body": "male",
+    "outfit": [
+     "outfit.male.peasant.body",
+     "outfit.male.peasant.legs",
+     "outfit.male.peasant.arms",
+     "outfit.male.peasant.feet"
+    ],
+    "outfitStyle": 2,
+    "palette": {
+     "skin": "#ecc9a8",
+     "hair": "#3b2a1d"
+    },
+    "build": 1.0,
+    "hair": "hair.simple_parted",
+    "manner": "reserved"
+   }
+  },
+  "sofronie": {
+   "name": "Madame Sofronie",
+   "height": 1.7,
+   "gender": "f",
+   "voice": 1.05,
+   "subtitleColor": "#c9d2d6",
+   "rigged": {
+    "body": "female",
+    "outfit": [
+     "outfit.female.peasant.body",
+     "outfit.female.peasant.legs",
+     "outfit.female.peasant.arms",
+     "outfit.female.peasant.feet"
+    ],
+    "outfitStyle": 3,
+    "palette": {
+     "skin": "#f5e6dc",
+     "hair": "#8a8a8a"
+    },
+    "build": 1.15,
+    "hair": "hair.buns",
+    "manner": "reserved"
+   }
+  }
+ },
+ "objects": {
+  "coins": {
+   "asset": "props.Coin_Pile",
+   "name": "One dollar and eighty-seven cents",
+   "size": 0.22,
+   "owner": "della"
+  },
+  "hair": {
+   "asset": "props.Pouch_Large",
+   "name": "Della's hair",
+   "size": 0.22,
+   "owner": "della"
+  },
+  "twenty_dollars": {
+   "asset": "props.Coin",
+   "name": "Twenty dollars",
+   "size": 0.22,
+   "owner": "sofronie"
+  },
+  "fob_chain": {
+   "asset": "props.Key_Gold",
+   "name": "Platinum fob chain",
+   "size": 0.22,
+   "place": "street_stores",
+   "at": "center",
+   "hidden": true
+  },
+  "watch": {
+   "asset": "props.Key_Metal",
+   "name": "Jim's gold watch",
+   "size": 0.22,
+   "owner": "jim"
+  },
+  "combs": {
+   "asset": "props.Pouch_Large",
+   "name": "The Combs",
+   "size": 0.22,
+   "owner": "jim"
+  }
+ },
+ "places": {
+  "flat": {
+   "title": "The Youngs' furnished flat",
+   "kind": "interior",
+   "size": [
+    6,
+    5
+   ],
+   "lighting": "dusk",
+   "entrance": "right",
+   "pieces": [
+    {
+     "asset": "props.Bench",
+     "at": [
+      -2.53,
+      -0.21
+     ],
+     "yaw": 1.571,
+     "name": "couch",
+     "seat": true
+    },
+    {
+     "asset": "props.Cabinet",
+     "at": [
+      -1.72,
+      -2.12
+     ],
+     "name": "pier_glass"
+    },
+    {
+     "asset": "props.Cabinet",
+     "at": [
+      2.62,
+      1.32
+     ],
+     "yaw": -1.571,
+     "name": "stove"
+    },
+    {
+     "asset": "props.Table_Large",
+     "at": [
+      0.91,
+      0.61
+     ],
+     "yaw": -2.356,
+     "name": "table"
+    }
+   ],
+   "anchors": {
+    "spot_1": {
+     "at": [
+      -1.09,
+      1.06
+     ]
+    },
+    "spot_2": {
+     "at": [
+      -0.4,
+      1.9
+     ]
+    },
+    "spot_3": {
+     "at": [
+      0.4,
+      1.9
+     ]
+    },
+    "spot_4": {
+     "at": [
+      1.09,
+      1.9
+     ]
+    },
+    "window": {
+     "at": [
+      0.0,
+      -1.6
+     ]
+    }
+   },
+   "floor": "village.Floor_WoodDark",
+   "wall": "village.Wall_Plaster_Straight",
+   "wallWindow": "village.Wall_Plaster_Window_Wide_Flat",
+   "wallDoor": "village.Wall_Plaster_Door_Flat",
+   "door": "village.Door_1_Flat",
+   "windows": 2
+  },
+  "hair_shop": {
+   "title": "Mme. Sofronie's Hair Goods",
+   "kind": "interior",
+   "size": [
+    6,
+    5
+   ],
+   "lighting": "daylight",
+   "entrance": "right",
+   "pieces": [
+    {
+     "asset": "props.Stall_Empty",
+     "at": [
+      -1.48,
+      -1.83
+     ],
+     "name": "counter"
+    },
+    {
+     "asset": "props.Cabinet",
+     "at": [
+      -2.62,
+      -0.32
+     ],
+     "yaw": 1.571
+    }
+   ],
+   "anchors": {
+    "spot_1": {
+     "at": [
+      -1.09,
+      1.06
+     ]
+    },
+    "spot_2": {
+     "at": [
+      -0.4,
+      0.92
+     ]
+    },
+    "spot_3": {
+     "at": [
+      0.4,
+      0.92
+     ]
+    },
+    "spot_4": {
+     "at": [
+      1.09,
+      1.06
+     ]
+    },
+    "window": {
+     "at": [
+      0.0,
+      -1.6
+     ]
+    }
+   },
+   "floor": "village.Floor_WoodLight",
+   "wall": "village.Wall_Plaster_Straight",
+   "wallWindow": "village.Wall_Plaster_Window_Wide_Flat",
+   "wallDoor": "village.Wall_Plaster_Door_Flat",
+   "door": "village.Door_1_Flat",
+   "windows": 2
+  },
+  "street_stores": {
+   "title": "City shopping streets",
+   "kind": "exterior",
+   "size": [
+    14,
+    10
+   ],
+   "lighting": "overcast",
+   "entrance": "right",
+   "pieces": [
+    {
+     "asset": "props.Stall_Empty",
+     "at": [
+      2.2,
+      -0.8
+     ],
+     "yaw": 1.571,
+     "name": "counter"
+    },
+    {
+     "asset": "props.Cabinet",
+     "at": [
+      -3.0,
+      -0.71
+     ],
+     "yaw": -1.528,
+     "name": "jeweler_case"
+    },
+    {
+     "asset": "props.Cabinet",
+     "at": [
+      0.19,
+      -2.37
+     ],
+     "yaw": -3.227,
+     "name": "shop_window"
+    }
+   ],
+   "anchors": {
+    "spot_1": {
+     "at": [
+      -1.09,
+      1.06
+     ]
+    },
+    "spot_2": {
+     "at": [
+      -0.4,
+      0.92
+     ]
+    },
+    "spot_3": {
+     "at": [
+      0.4,
+      0.92
+     ]
+    },
+    "spot_4": {
+     "at": [
+      1.09,
+      1.06
+     ]
+    }
+   },
+   "backdrop": "village",
+   "ground": "#4f5a3a"
+  }
+ },
+ "scenes": {
+  "s1_counting": {
+   "title": "One Dollar and Eighty-Seven Cents",
+   "location": "flat",
+   "cast": {
+    "della": "spot_1"
+   },
+   "beats": [
+    {
+     "music": "mystery"
+    },
+    {
+     "shot": "establishing"
+    },
+    {
+     "narrate": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. And the next day would be Christmas."
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "coins"
+    },
+    {
+     "perform": "della",
+     "use": "think"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "coins"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "One dollar and eighty-seven cents."
+    },
+    {
+     "emote": "della",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_couch"
+    },
+    {
+     "sit": "della",
+     "at": "seat_couch"
+    },
+    {
+     "perform": "della",
+     "use": "sad"
+    },
+    {
+     "stand": "della"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "window"
+    },
+    {
+     "perform": "della",
+     "use": "look_around"
+    },
+    {
+     "narrate": "Only $1.87 to buy a present for Jim. Her Jim. Something fine and rare and sterling, something nearly worthy of him."
+    },
+    {
+     "perform": "della",
+     "use": "surprised"
+    },
+    {
+     "emote": "della",
+     "emotion": "tense"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_pier_glass"
+    },
+    {
+     "restyle": "della",
+     "hair": "hair.long"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "narrate": "Her beautiful hair fell about her, rippling and shining like a cascade of brown waters, below her knee."
+    },
+    {
+     "perform": "della",
+     "use": "think",
+     "target": "pier_glass"
+    },
+    {
+     "emote": "della",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "sad"
+    },
+    {
+     "narrate": "Once she faltered and stood still while a tear or two splashed on the worn red carpet."
+    },
+    {
+     "restyle": "della",
+     "hair": "hair.buns"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "emote": "della",
+     "emotion": "tense"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    }
+   ],
+   "choice": {
+    "prompt": "Della has only $1.87 and Christmas is tomorrow. What will she do for Jim's present?",
+    "seconds": 14,
+    "options": [
+     {
+      "label": "Sell her beautiful hair to Madame Sofronie to get money for a worthy gift",
+      "correct": true,
+      "goto": "s2_hair_shop"
+     },
+     {
+      "label": "Spend the $1.87 on some small trinket",
+      "correct": false,
+      "goto": "wrong_0_0"
+     },
+     {
+      "label": "Give up and buy nothing",
+      "correct": false,
+      "goto": "wrong_0_1"
+     }
+    ]
+   }
+  },
+  "s2_hair_shop": {
+   "title": "Hair Goods of All Kinds",
+   "location": "hair_shop",
+   "cast": {
+    "della": "spot_1",
+    "sofronie": "spot_2"
+   },
+   "beats": [
+    {
+     "music": "mystery"
+    },
+    {
+     "shot": "establishing"
+    },
+    {
+     "narrate": "On went her old brown jacket and hat. She fluttered down to the street, and stopped under a sign: Mme. Sofronie. Hair Goods of All Kinds."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "sofronie"
+    },
+    {
+     "emote": "della",
+     "emotion": "tense"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "emote": "sofronie",
+     "emotion": "calm"
+    },
+    {
+     "shot": "reaction",
+     "on": "sofronie"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "Will you buy my hair?",
+     "mood": "urgent"
+    },
+    {
+     "shot": "two",
+     "on": "sofronie",
+     "with": "della"
+    },
+    {
+     "look": "della",
+     "at": "sofronie"
+    },
+    {
+     "say": "sofronie",
+     "text": "I buy hair. Take yer hat off and let's have a sight at the looks of it."
+    },
+    {
+     "restyle": "della",
+     "hair": "hair.long"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "perform": "sofronie",
+     "use": "interact",
+     "target": "della"
+    },
+    {
+     "say": "sofronie",
+     "text": "Twenty dollars."
+    },
+    {
+     "shot": "ots",
+     "on": "della",
+     "with": "sofronie"
+    },
+    {
+     "look": "sofronie",
+     "at": "della"
+    },
+    {
+     "say": "della",
+     "text": "Give it to me quick.",
+     "mood": "urgent"
+    },
+    {
+     "perform": "sofronie",
+     "use": "kneel_work",
+     "target": "della"
+    },
+    {
+     "narrate": "Snip by snip, the brown cascade came away under Madame's shears."
+    },
+    {
+     "restyle": "della",
+     "hair": "hair.buzzed_female"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "move": "della",
+     "to": "sofronie"
+    },
+    {
+     "shot": "two",
+     "on": "della",
+     "with": "sofronie"
+    },
+    {
+     "together": [
+      {
+       "perform": "della",
+       "use": "give",
+       "target": "sofronie"
+      },
+      {
+       "perform": "sofronie",
+       "use": "receive",
+       "target": "della"
+      }
+     ]
+    },
+    {
+     "give": "hair",
+     "from": "della",
+     "to": "sofronie"
+    },
+    {
+     "move": "sofronie",
+     "to": "della"
+    },
+    {
+     "shot": "two",
+     "on": "sofronie",
+     "with": "della"
+    },
+    {
+     "together": [
+      {
+       "perform": "sofronie",
+       "use": "give",
+       "target": "della"
+      },
+      {
+       "perform": "della",
+       "use": "receive",
+       "target": "sofronie"
+      }
+     ]
+    },
+    {
+     "give": "twenty_dollars",
+     "from": "sofronie",
+     "to": "della"
+    },
+    {
+     "emote": "della",
+     "emotion": "happy"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "entrance"
+    }
+   ],
+   "goto": "s3_stores"
+  },
+  "s3_stores": {
+   "title": "Ransacking the Stores",
+   "location": "street_stores",
+   "cast": {
+    "della": "spot_1"
+   },
+   "beats": [
+    {
+     "music": "mystery"
+    },
+    {
+     "shot": "establishing"
+    },
+    {
+     "narrate": "The next two hours tripped by on rosy wings. She was ransacking the stores for Jim's present."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_shop_window"
+    },
+    {
+     "perform": "della",
+     "use": "look_around",
+     "target": "shop_window"
+    },
+    {
+     "perform": "della",
+     "use": "shake_head"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_jeweler_case"
+    },
+    {
+     "perform": "della",
+     "use": "think",
+     "target": "jeweler_case"
+    },
+    {
+     "perform": "della",
+     "use": "shake_head"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_counter"
+    },
+    {
+     "reveal": "fob_chain"
+    },
+    {
+     "shot": "detail",
+     "on": "fob_chain"
+    },
+    {
+     "emote": "della",
+     "emotion": "happy"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "point",
+     "target": "fob_chain"
+    },
+    {
+     "narrate": "A platinum fob chain, simple and chaste. Quietness and value, like Jim himself. It was even worthy of The Watch."
+    },
+    {
+     "move": "della",
+     "to": "at_counter"
+    },
+    {
+     "perform": "della",
+     "use": "put_down"
+    },
+    {
+     "put": "twenty_dollars",
+     "at": "at_counter"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "coins"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "Twenty-one dollars. There. And eighty-seven cents left over."
+    },
+    {
+     "move": "della",
+     "to": "fob_chain"
+    },
+    {
+     "perform": "della",
+     "use": "pick_up",
+     "target": "fob_chain"
+    },
+    {
+     "take": "fob_chain",
+     "actor": "della"
+    },
+    {
+     "shot": "detail",
+     "on": "fob_chain"
+    },
+    {
+     "perform": "della",
+     "use": "celebrate"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "entrance"
+    }
+   ],
+   "goto": "s4_waiting"
+  },
+  "s4_waiting": {
+   "title": "Please Make Him Think I Am Still Pretty",
+   "location": "flat",
+   "cast": {
+    "della": "spot_1",
+    "jim": "spot_2"
+   },
+   "beats": [
+    {
+     "music": "mystery"
+    },
+    {
+     "shot": "establishing"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_stove"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "stove"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_pier_glass"
+    },
+    {
+     "emote": "della",
+     "emotion": "tense"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "pier_glass"
+    },
+    {
+     "narrate": "With the curling irons hot from the gas, she worked for forty minutes, until her head was covered with tiny, close-lying curls."
+    },
+    {
+     "perform": "della",
+     "use": "think",
+     "target": "pier_glass"
+    },
+    {
+     "shot": "medium",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "If Jim doesn't kill me, he'll say I look like a Coney Island chorus girl. But what could I do with a dollar and eighty-seven cents?",
+     "mood": "urgent"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_stove"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "stove"
+    },
+    {
+     "narrate": "At seven o'clock the coffee was made, and the frying-pan was hot and ready to cook the chops."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_table"
+    },
+    {
+     "sit": "della"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "fob_chain"
+    },
+    {
+     "narrate": "She doubled the chain in her hand. Then she heard his step on the stair, away down on the first flight."
+    },
+    {
+     "emote": "della",
+     "emotion": "afraid"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "Please God, make him think I am still pretty.",
+     "mood": "scared"
+    },
+    {
+     "together": [
+      {
+       "perform": "jim",
+       "use": "open_door",
+       "target": "door"
+      },
+      {
+       "open": "door"
+      }
+     ]
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "jim",
+     "to": "center"
+    },
+    {
+     "narrate": "He looked thin and very serious, only twenty-two. His overcoat was worn thin, and his hands were bare; he had no gloves."
+    },
+    {
+     "emote": "jim",
+     "emotion": "tense"
+    },
+    {
+     "shot": "reaction",
+     "on": "jim"
+    },
+    {
+     "perform": "jim",
+     "use": "idle"
+    },
+    {
+     "stand": "della"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "jim"
+    },
+    {
+     "say": "della",
+     "text": "Jim, darling, don't look at me that way. I had my hair cut off and sold because I couldn't have lived through Christmas without giving you a present.",
+     "mood": "scared"
+    },
+    {
+     "say": "della",
+     "text": "It'll grow out again. My hair grows awfully fast. Say 'Merry Christmas!' Jim, and let's be happy.",
+     "mood": "scared"
+    },
+    {
+     "shot": "two",
+     "on": "jim",
+     "with": "della"
+    },
+    {
+     "look": "della",
+     "at": "jim"
+    },
+    {
+     "say": "jim",
+     "text": "You've cut off your hair?",
+     "mood": "urgent"
+    },
+    {
+     "shot": "close",
+     "on": "della"
+    },
+    {
+     "look": "jim",
+     "at": "della"
+    },
+    {
+     "say": "della",
+     "text": "Cut it off and sold it. Don't you like me just as well, anyhow? I'm me without my hair, ain't I?",
+     "mood": "scared"
+    },
+    {
+     "perform": "jim",
+     "use": "look_around"
+    },
+    {
+     "shot": "ots",
+     "on": "jim",
+     "with": "della"
+    },
+    {
+     "look": "della",
+     "at": "jim"
+    },
+    {
+     "say": "jim",
+     "text": "You say your hair is gone?",
+     "mood": "urgent"
+    },
+    {
+     "shot": "close",
+     "on": "della"
+    },
+    {
+     "look": "jim",
+     "at": "della"
+    },
+    {
+     "say": "della",
+     "text": "It's sold, I tell you. It's Christmas Eve, boy. Be good to me, for it went for you. Nobody could ever count my love for you.",
+     "mood": "scared"
+    }
+   ],
+   "choice": {
+    "prompt": "Jim sees that Della's hair is gone, the hair his gift was meant for. How does he respond?",
+    "seconds": 14,
+    "options": [
+     {
+      "label": "Turn away in anger at the lost hair",
+      "correct": false,
+      "goto": "wrong_1_0"
+     },
+     {
+      "label": "Hide the combs and say nothing about them",
+      "correct": false,
+      "goto": "wrong_1_1"
+     },
+     {
+      "label": "Hold her close, assure her nothing could make him love her less, and give her the combs",
+      "correct": true,
+      "goto": "s5_gifts"
+     }
+    ]
+   }
+  },
+  "s5_gifts": {
+   "title": "The Magi",
+   "location": "flat",
+   "cast": {
+    "della": "spot_1",
+    "jim": "center"
+   },
+   "beats": [
+    {
+     "shot": "wide"
+    },
+    {
+     "emote": "jim",
+     "emotion": "calm"
+    },
+    {
+     "shot": "reaction",
+     "on": "jim"
+    },
+    {
+     "perform": "jim",
+     "use": "hug",
+     "target": "della"
+    },
+    {
+     "perform": "jim",
+     "use": "throw",
+     "target": "table"
+    },
+    {
+     "move": "jim",
+     "to": "at_table"
+    },
+    {
+     "perform": "jim",
+     "use": "put_down"
+    },
+    {
+     "put": "combs",
+     "at": "at_table"
+    },
+    {
+     "shot": "medium",
+     "on": "jim"
+    },
+    {
+     "say": "jim",
+     "text": "Don't make any mistake, Dell. No haircut could make me like my girl any less. But unwrap that package and you may see why you had me going a while at first."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "at_table"
+    },
+    {
+     "move": "della",
+     "to": "combs"
+    },
+    {
+     "perform": "della",
+     "use": "pick_up",
+     "target": "combs"
+    },
+    {
+     "take": "combs",
+     "actor": "della"
+    },
+    {
+     "shot": "detail",
+     "on": "combs"
+    },
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "combs"
+    },
+    {
+     "emote": "della",
+     "emotion": "happy"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "celebrate"
+    },
+    {
+     "emote": "della",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "sad"
+    },
+    {
+     "narrate": "The Combs she had worshipped in a Broadway window: pure tortoise shell, jewelled rims, just the shade for the vanished hair."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "jim",
+     "to": "della"
+    },
+    {
+     "shot": "close",
+     "on": "della"
+    },
+    {
+     "look": "jim",
+     "at": "della"
+    },
+    {
+     "say": "della",
+     "text": "My hair grows so fast, Jim!"
+    },
+    {
+     "perform": "della",
+     "use": "jump"
+    },
+    {
+     "emote": "della",
+     "emotion": "happy"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "Oh, oh!"
+    },
+    {
+     "perform": "della",
+     "use": "give",
+     "target": "jim"
+    },
+    {
+     "say": "della",
+     "text": "Isn't it a dandy, Jim? I hunted all over town to find it. Give me your watch. I want to see how it looks on it."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "jim",
+     "to": "at_couch"
+    },
+    {
+     "sit": "jim",
+     "at": "seat_couch"
+    },
+    {
+     "emote": "jim",
+     "emotion": "happy"
+    },
+    {
+     "shot": "reaction",
+     "on": "jim"
+    },
+    {
+     "shot": "ots",
+     "on": "jim",
+     "with": "della"
+    },
+    {
+     "look": "della",
+     "at": "jim"
+    },
+    {
+     "say": "jim",
+     "text": "Dell, let's put our Christmas presents away and keep 'em a while. I sold the watch to get the money to buy your combs. And now suppose you put the chops on."
+    },
+    {
+     "perform": "della",
+     "use": "surprised"
+    },
+    {
+     "move": "della",
+     "to": "at_table"
+    },
+    {
+     "perform": "della",
+     "use": "put_down"
+    },
+    {
+     "put": "combs",
+     "at": "at_table"
+    },
+    {
+     "move": "della",
+     "to": "at_table"
+    },
+    {
+     "perform": "della",
+     "use": "put_down"
+    },
+    {
+     "put": "fob_chain",
+     "at": "at_table"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "jim"
+    },
+    {
+     "perform": "della",
+     "use": "hug",
+     "target": "jim"
+    },
+    {
+     "narrate": "Two foolish children in a flat, who sacrificed for each other the greatest treasures of their house. Of all who give gifts, these two were the wisest. They are the magi."
+    }
+   ],
+   "ending": {
+    "kind": "victory",
+    "title": "The Magi",
+    "text": "Della sold her hair to buy a chain for Jim's watch, and Jim sold his watch to buy combs for her hair. Neither gift can be used yet. But of everyone who gives gifts, these two are the wisest. They are the magi."
+   }
+  },
+  "wrong_0_0": {
+   "location": "flat",
+   "cast": {
+    "della": "at_pier_glass"
+   },
+   "beats": [
+    {
+     "perform": "della",
+     "use": "interact",
+     "target": "coins"
+    },
+    {
+     "emote": "della",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "shot": "close",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "A dollar and eighty-seven cents. It will have to be some little trinket."
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "della",
+     "to": "entrance"
+    },
+    {
+     "narrate": "She came home with a cheap token, nothing near to being worthy of the honor of being owned by Jim."
+    }
+   ],
+   "ending": {
+    "kind": "failure",
+    "title": "A Trinket for Jim",
+    "text": "Della kept her hair, but the fine, rare gift she had dreamed of for months never happened. Jim's watch went on hanging from its old leather strap."
+   }
+  },
+  "wrong_0_1": {
+   "location": "flat",
+   "cast": {
+    "della": "at_pier_glass"
+   },
+   "beats": [
+    {
+     "move": "della",
+     "to": "at_table"
+    },
+    {
+     "perform": "della",
+     "use": "put_down"
+    },
+    {
+     "put": "coins",
+     "at": "at_table"
+    },
+    {
+     "sit": "della",
+     "at": "seat_couch"
+    },
+    {
+     "emote": "della",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "sad"
+    },
+    {
+     "shot": "close",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "I couldn't live through Christmas without giving him a present."
+    },
+    {
+     "narrate": "The gray light faded, and Della stayed on the shabby couch, sobs giving way to sniffles."
+    }
+   ],
+   "ending": {
+    "kind": "failure",
+    "title": "Sobs and Sniffles",
+    "text": "Della gave up and spent Christmas Eve in tears. No gift was given, and no sacrifice was made."
+   }
+  },
+  "wrong_1_0": {
+   "location": "flat",
+   "cast": {
+    "della": "spot_1",
+    "jim": "center"
+   },
+   "beats": [
+    {
+     "perform": "jim",
+     "use": "idle"
+    },
+    {
+     "narrate": "Jim's strange, unreadable stare did not break. Thinking of the combs in his pocket and the watch he had sold, he could find no words."
+    },
+    {
+     "perform": "jim",
+     "use": "shake_head"
+    },
+    {
+     "shot": "wide"
+    },
+    {
+     "move": "jim",
+     "to": "window"
+    },
+    {
+     "emote": "della",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "della"
+    },
+    {
+     "perform": "della",
+     "use": "sad"
+    },
+    {
+     "shot": "close",
+     "on": "della"
+    },
+    {
+     "say": "della",
+     "text": "Jim? Say something. Please, Jim."
+    }
+   ],
+   "ending": {
+    "kind": "failure",
+    "title": "An Unanswered Prayer",
+    "text": "Jim turned away in silence, and Della read anger in it. Her silent prayer went unanswered. The chops went cold on the stove, and their Christmas Eve broke apart in hurt."
+   }
+  },
+  "wrong_1_1": {
+   "location": "flat",
+   "cast": {
+    "della": "spot_1",
+    "jim": "center"
+   },
+   "beats": [
+    {
+     "perform": "jim",
+     "use": "think"
+    },
+    {
+     "narrate": "Jim stared on. The combs in his pocket were meant for hair that was gone. What use was giving them now?"
+    },
+    {
+     "emote": "jim",
+     "emotion": "sad"
+    },
+    {
+     "shot": "reaction",
+     "on": "jim"
+    },
+    {
+     "shot": "close",
+     "on": "jim"
+    },
+    {
+     "say": "jim",
+     "text": "Never mind, Dell. Merry Christmas."
+    },
+    {
+     "perform": "della",
+     "use": "give",
+     "target": "jim"
+    },
+    {
+     "narrate": "The combs stayed hidden in his overcoat pocket, and the watch was never mentioned."
+    }
+   ],
+   "ending": {
+    "kind": "failure",
+    "title": "The Secret in the Pocket",
+    "text": "Jim kept the sale of his watch a secret. The two never shared the moment that would have shown how much each had given for the other."
+   }
+  }
+ }
+}

@@ -58,6 +58,7 @@ def main(argv=None) -> int:
     except api.StudioError as e:
         print(f"failed: {e}", file=sys.stderr)
         if a.report:
+            a.report.parent.mkdir(parents=True, exist_ok=True)
             a.report.write_text(json.dumps({"failed": str(e), **e.report}, indent=1))
         return 1
     a.out.parent.mkdir(parents=True, exist_ok=True)

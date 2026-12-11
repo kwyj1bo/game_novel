@@ -133,8 +133,8 @@ def run_build(req: BuildRequest, progress, cancelled) -> tuple[dict, dict]:
     @timed("design_sets")
     def sets_node(state: State) -> State:
         stage("building_environments")
-        d = agents.design_sets(gw, book, req.chapter, Plan(**state["plan"]), Screenplay(**state["screenplay"]), evidence(state), memory)
-        return {"sets": d.model_dump()}
+        d, notes = agents.design_sets(gw, book, req.chapter, Plan(**state["plan"]), Screenplay(**state["screenplay"]), evidence(state), memory)
+        return {"sets": d.model_dump(), "notes": notes}
 
     @timed("choreograph")
     def choreograph_node(state: State) -> State:
@@ -220,6 +220,7 @@ def run_build(req: BuildRequest, progress, cancelled) -> tuple[dict, dict]:
         "reviews": final.get("reviews", []),
         "rewrites": final.get("rewrites", 0), "validation_fixes": final.get("fixes", 0),
         "unresolved_checks": gw.unresolved,
+        "set_completion": final.get("notes", []),
         "choreography": final.get("stats", {}),
         "grounding": grounding(plan, Screenplay(**final["screenplay"]), final["cast"]),
         "validation": {"issues": 0, "validator": "engine (vite-node scripts/validate-story.ts)"},

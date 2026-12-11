@@ -157,6 +157,11 @@ def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
         z = min(z, hd - 0.6)
         spots.append((x, z))
         spec["anchors"][f"spot_{i + 1}"] = {"at": [round(x, 2), round(z, 2)]}
+    if kind == "interior":
+        # In front of the back wall, where the windows are, clear of furniture.
+        z = -hd + 0.9
+        x = next((x for x in (0.0, 1.2, -1.2, 2.4, -2.4) if all(abs(x - px) > ax + 0.4 or abs(z - pz) > az + 0.4 for px, pz, ax, az in taken)), 0.0)
+        spec["anchors"]["window"] = {"at": [round(x, 2), round(z, 2)]}
     return spec
 
 
