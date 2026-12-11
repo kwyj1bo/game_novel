@@ -125,6 +125,9 @@
             "default": false,
             "type": "boolean"
           },
+          "wand": {
+            "type": "boolean"
+          },
           "voice": {
             "default": 1,
             "type": "number"
@@ -409,6 +412,81 @@
               "rig",
               "parts",
               "clips"
+            ],
+            "additionalProperties": false
+          },
+          "rigged": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string",
+                "enum": [
+                  "male",
+                  "female"
+                ]
+              },
+              "outfit": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outfitStyle": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "hair": {
+                "type": "string"
+              },
+              "beard": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "object",
+                "properties": {
+                  "skin": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "hair": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "tint": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "required": [
+                  "skin",
+                  "hair"
+                ],
+                "additionalProperties": false
+              },
+              "build": {
+                "default": 1,
+                "type": "number",
+                "minimum": 0.8,
+                "maximum": 1.2
+              },
+              "idle": {
+                "type": "string"
+              },
+              "manner": {
+                "default": "expressive",
+                "type": "string",
+                "enum": [
+                  "expressive",
+                  "reserved"
+                ]
+              }
+            },
+            "required": [
+              "body",
+              "palette"
             ],
             "additionalProperties": false
           }
@@ -1016,6 +1094,147 @@
         ],
         "additionalProperties": false
       }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "deterministic",
+            "cinematic",
+            "experimental",
+            "hand-made"
+          ]
+        },
+        "preset": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "hand-made",
+            "rules"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "chapter": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "created": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "generator",
+        "mode",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "objects": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "holdable": {
+            "default": true,
+            "type": "boolean"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "place": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "hidden": {
+            "default": false,
+            "type": "boolean"
+          },
+          "yaw": {
+            "default": 0,
+            "type": "number"
+          },
+          "y": {
+            "default": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "places": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
     }
   },
   "required": [
@@ -1532,6 +1751,27 @@
             "use": {
               "type": "string"
             },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
             "hold": {
               "type": "boolean"
             },
@@ -1612,6 +1852,194 @@
           "required": [
             "put",
             "at"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "sit": {
+              "type": "string"
+            },
+            "at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            }
+          },
+          "required": [
+            "sit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "stand": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "stand"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "emote": {
+              "type": "string"
+            },
+            "emotion": {
+              "type": "string",
+              "enum": [
+                "calm",
+                "happy",
+                "sad",
+                "angry",
+                "afraid",
+                "surprised",
+                "tense"
+              ]
+            }
+          },
+          "required": [
+            "emote",
+            "emotion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reveal": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reveal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "hide": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "hide"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "open": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "open"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "close": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "close"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shot": {
+              "type": "string",
+              "enum": [
+                "establishing",
+                "wide",
+                "medium",
+                "two",
+                "ots",
+                "reaction",
+                "close",
+                "detail",
+                "high",
+                "low"
+              ]
+            },
+            "on": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "with": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "ms": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "shot"
           ],
           "additionalProperties": false
         },

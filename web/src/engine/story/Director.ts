@@ -13,6 +13,9 @@ export class Aborted extends Error {
 // used to rebuild a scene up to its choice when the player retries.
 export class Director {
   private generation = 0;
+  // Object state (who holds what) on entering each location-change scene, so a
+  // retry that replays from there starts from the same state.
+  private readonly objectSnapshots = new WeakMap<Scene, unknown>();
 
   constructor(
     private readonly story: Story,
@@ -30,6 +33,8 @@ export class Director {
     if (fresh || this.stage.currentLocation() !== scene.location) {
       this.stage.clearActors();
       await this.stage.loadLocation(scene.location);
+      if (this.objectSnapshots.has(scene)) this.stage.restoreObjects(this.objectSnapshots.get(scene));
+      else this.objectSnapshots.set(scene, this.stage.snapshotObjects());
     }
     for (const id of this.presentActors()) {
       if (!(id in scene.cast)) this.stage.removeActor(id);
@@ -38,6 +43,8 @@ export class Director {
       if (!this.stage.hasActor(id)) this.stage.placeActor(id, this.story.actors[id], at);
     }
     this.stage.resetLook();
+    // Nothing plays until every character and object has its model.
+    await this.stage.settle();
   }
 
   async playScene(scene: Scene, opts: { instant?: boolean; fresh?: boolean } = {}): Promise<void> {
@@ -127,13 +134,24 @@ export class Director {
     }
     if ("despawn" in beat) return s.removeActor(beat.despawn);
     if ("perform" in beat) {
-      const p = s.perform(beat.perform, beat.use, !!beat.hold, instant);
+      const p = s.perform(beat.perform, beat.use, !!beat.hold, instant, beat.target);
       if (!beat.async || instant) await p;
       return;
     }
     if ("take" in beat) return s.takeProp(beat.take, beat.actor);
     if ("give" in beat) return s.giveProp(beat.give, beat.from, beat.to, instant);
     if ("put" in beat) return s.putProp(beat.put, beat.at);
+    if ("sit" in beat) return s.sit(beat.sit, beat.at, instant);
+    if ("stand" in beat) return s.stand(beat.stand, instant);
+    if ("emote" in beat) return s.emote(beat.emote, beat.emotion, instant);
+    if ("reveal" in beat) return s.revealObject(beat.reveal, true);
+    if ("hide" in beat) return s.revealObject(beat.hide, false);
+    if ("open" in beat) return s.openObject(beat.open, true, instant);
+    if ("close" in beat) return s.openObject(beat.close, false, instant);
+    if ("shot" in beat) {
+      if (instant) return;
+      return s.shot(beat.shot, beat.on, beat.with, beat.ms ?? 900);
+    }
   }
 }
 

@@ -229,6 +229,7 @@ export class Engine {
     this.story = story;
     this.events = [];
     this.stage.useProps(story.props ?? {});
+    this.stage.useObjects(story.objects ?? {});
     const rt = new StoryRuntime(story, this.stage, this.hud, this.opts.actions);
     rt.on((e) => {
       this.events.push(e);

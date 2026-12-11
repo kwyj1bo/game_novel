@@ -1,5 +1,8 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
+import { RiggedActor, type Emotion } from "../actors/RiggedActor";
+import { ASSET_ROOT, assetById, kitModel } from "../assets/registry";
 import type { Actor } from "../actors/Actor";
 import { createActor } from "../actors/createActor";
 import type { AudioEngine } from "../audio/AudioEngine";
@@ -8,7 +11,7 @@ import { FxSystem } from "../fx/FxSystem";
 import { Particles } from "../fx/Particles";
 import { CameraRig, type ShotSubject } from "../render/CameraRig";
 import type { FxOptions, Stage } from "../story/ports";
-import type { ActorSpec, AnimClip, CameraShot, FxKind, PropModel, Target } from "../story/schema";
+import type { ActorSpec, AnimClip, CameraShot, FxKind, PropModel, Target, WorldObject } from "../story/schema";
 import { ClipActor, loadGltf } from "../actors/GltfActor";
 import { buildParts } from "../actors/procedural";
 import type { LocationContext, LocationDef, LocationInstance } from "./Location";
@@ -32,6 +35,12 @@ export class ThreeStage implements Stage {
   private readonly props = new Map<string, THREE.Object3D>();
   private readonly ctx: LocationContext;
   private time = 0;
+  // V4 world-state objects: where each is, who holds it, whether it is visible.
+  private objectSpecs: Record<string, WorldObject> = {};
+  private readonly objects = new Map<string, { node: THREE.Group; owner: string | null; hidden: boolean; loaded: Promise<void> }>();
+  private pmrem: THREE.PMREMGenerator | null = null;
+  private readonly envMaps = new Map<string, Promise<THREE.Texture>>();
+  private roomEnv: THREE.Texture | null = null;
 
   constructor(
     private readonly locations: Record<string, LocationDef>,
@@ -57,9 +66,26 @@ export class ThreeStage implements Stage {
 
   // Image-based lighting for metal and glossy surfaces; needs the GL context.
   setupEnvironment(gl: THREE.WebGLRenderer): void {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmrem.dispose();
+    this.pmrem = new THREE.PMREMGenerator(gl);
+    this.roomEnv = this.pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environment = this.roomEnv;
+  }
+
+  // Image-based light from a Poly Haven HDRI (sky outdoors, a sunlit room indoors).
+  private envMap(kind: string): Promise<THREE.Texture> {
+    if (!this.envMaps.has(kind)) {
+      const file = kind === "sky" ? "hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr" : "hdri/lebombo_1k.hdr";
+      this.envMaps.set(
+        kind,
+        new HDRLoader().loadAsync(ASSET_ROOT + file).then((t) => {
+          t.mapping = THREE.EquirectangularReflectionMapping;
+          const env = this.pmrem ? this.pmrem.fromEquirectangular(t).texture : t;
+          t.dispose();
+          return env;
+        }),
+      );
+    }
+    return this.envMaps.get(kind)!;
   }
 
   // ---- Stage port ------------------------------------------------------
@@ -87,11 +113,20 @@ export class ThreeStage implements Stage {
     this.scene.background = loc.background;
     this.scene.fog = loc.fog;
     this.scene.environmentIntensity = loc.environmentIntensity ?? 0.25;
+    this.scene.environment = this.roomEnv;
+    if (loc.environment) {
+      try {
+        this.scene.environment = await this.envMap(loc.environment);
+      } catch (e) {
+        console.warn("environment map unavailable", e);
+      }
+    }
+    this.restoreObjectsInPlace();
     this.rig.bounds = loc.bounds;
     // Props and architecture that cast shadows are solid enough to block a shot.
     const occluders: THREE.Object3D[] = [];
     loc.root.traverse((o) => {
-      if (o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && o.castShadow && o.frustumCulled) occluders.push(o);
+      if (o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && o.castShadow && o.frustumCulled && !o.userData.cutaway) occluders.push(o);
     });
     this.rig.occluders = occluders;
     this.rig.cut(loc.wide.pos, loc.wide.look);
@@ -161,9 +196,192 @@ export class ThreeStage implements Stage {
     return this.need(id).play(clip, hold, instant);
   }
 
-  perform(id: string, use: string, hold: boolean, instant: boolean): Promise<void> {
+  perform(id: string, use: string, hold: boolean, instant: boolean, target?: Target): Promise<void> {
     const a = this.need(id);
+    if (a instanceof RiggedActor) {
+      a.attention = target !== undefined ? this.targetPoint(target) : null;
+      if (target !== undefined && !this.isSelf(id, target)) a.face(this.floorPoint(target), instant);
+      return a.perform(use, hold, instant);
+    }
     return a instanceof ClipActor ? a.perform(use, hold, instant) : Promise.resolve();
+  }
+
+  private isSelf(id: string, t: Target): boolean {
+    return t === id || (typeof t === "string" && this.objects.get(t)?.owner === id);
+  }
+
+  // Waits until every actor and object on stage has loaded its model.
+  async settle(): Promise<void> {
+    const waits: Promise<unknown>[] = [];
+    for (const a of this.actors.values()) if (a instanceof RiggedActor) waits.push(a.ready);
+    for (const o of this.objects.values()) waits.push(o.loaded);
+    await Promise.all(waits);
+  }
+
+  async sit(id: string, at: Target | undefined, instant: boolean): Promise<void> {
+    const a = this.need(id);
+    if (at !== undefined) {
+      const seat = this.floorPoint(at);
+      // Face away from the seat's back: toward the room's camera side unless a facing mark exists.
+      const facing = this.mark(`${typeof at === "string" ? at : ""}_facing`);
+      if (!instant) await a.moveTo(seat, false, false);
+      else a.place(seat);
+      a.face(facing ?? this.focusPoint(this.nearestOther(id) ?? "camera"), instant);
+    }
+    if (a instanceof RiggedActor) await a.sit(instant);
+    else await a.play("sit", true, instant);
+  }
+
+  async stand(id: string, instant: boolean): Promise<void> {
+    const a = this.need(id);
+    if (a instanceof RiggedActor) await a.stand(instant);
+    else await a.play("idle", false, instant);
+  }
+
+  emote(id: string, emotion: string, instant: boolean): void {
+    const a = this.need(id);
+    if (a instanceof RiggedActor) a.setEmotion(emotion as Emotion, instant);
+  }
+
+  private nearestOther(id: string): string | null {
+    const a = this.actors.get(id);
+    if (!a) return null;
+    let best: string | null = null;
+    let d = Infinity;
+    for (const [oid, o] of this.actors) {
+      if (oid === id) continue;
+      const k = o.position.distanceTo(a.position);
+      if (k < d) [d, best] = [k, oid];
+    }
+    return best;
+  }
+
+  // ---- world-state objects ---------------------------------------------------
+
+  useObjects(specs: Record<string, WorldObject>): void {
+    for (const o of this.objects.values()) o.node.removeFromParent();
+    this.objects.clear();
+    this.objectSpecs = specs;
+    for (const [id, spec] of Object.entries(specs)) {
+      const node = new THREE.Group();
+      node.name = `object:${id}`;
+      node.userData.shared = true;
+      const loaded = assetById(spec.asset).then(async (asset) => {
+        if (!asset?.kit) return console.warn(`object ${id}: unknown asset ${spec.asset}`);
+        const m = await kitModel(asset);
+        const box = new THREE.Box3().setFromObject(m);
+        const size = box.getSize(new THREE.Vector3());
+        if (spec.size) m.scale.setScalar(spec.size / Math.max(0.001, size.x, size.y, size.z));
+        const b2 = new THREE.Box3().setFromObject(m);
+        const c = b2.getCenter(new THREE.Vector3());
+        m.position.sub(new THREE.Vector3(c.x, b2.min.y, c.z));
+        node.add(m);
+      });
+      this.objects.set(id, { node, owner: null, hidden: spec.hidden, loaded });
+    }
+    this.resetObjects();
+  }
+
+  // Back to the story's starting state (a fresh start or a retry from the top).
+  resetObjects(): void {
+    for (const [id, o] of this.objects) {
+      const spec = this.objectSpecs[id];
+      o.owner = spec.owner ?? null;
+      o.hidden = spec.hidden;
+    }
+    this.restoreObjectsInPlace();
+  }
+
+  // Puts every object where its state says (after a location change or reset).
+  private restoreObjectsInPlace(): void {
+    for (const [id, o] of this.objects) {
+      const spec = this.objectSpecs[id];
+      if (o.owner) {
+        const holder = this.actors.get(o.owner);
+        if (holder) this.attachToHand(o.node, holder);
+        else o.node.removeFromParent();
+      } else if (o.node.userData.placedAt) {
+        if (o.node.userData.placedAt === this.locationId) this.scene.add(o.node);
+        else o.node.removeFromParent();
+      } else if (spec.at !== undefined && this.location && (spec.place ?? this.locationId) === this.locationId && this.canResolve(spec.at)) {
+        this.scene.add(o.node);
+        o.node.position.copy(this.floorPoint(spec.at)).setY(spec.y);
+        o.node.rotation.set(0, spec.yaw, 0);
+      } else o.node.removeFromParent();
+      o.node.visible = !o.hidden;
+    }
+  }
+
+  private canResolve(t: Target): boolean {
+    return Array.isArray(t) || !!this.mark(t) || this.actors.has(t);
+  }
+
+  private attachToHand(node: THREE.Object3D, actor: Actor): void {
+    const hand = actor.socket("hand_r");
+    hand.add(node);
+    const s = hand.getWorldScale(new THREE.Vector3()).x || 1;
+    node.scale.setScalar(1 / s);
+    node.position.set(0.09 / s, 0.02 / s, 0);
+    node.rotation.set(0, 0, 0);
+  }
+
+  snapshotObjects(): unknown {
+    return [...this.objects].map(([id, o]) => [id, o.owner, o.hidden, o.node.userData.placedAt ? [o.node.userData.placedAt, ...o.node.position.toArray()] : null] as const);
+  }
+
+  restoreObjects(snapshot: unknown): void {
+    for (const [id, owner, hidden, placed] of snapshot as [string, string | null, boolean, [string, number, number, number] | null][]) {
+      const o = this.objects.get(id);
+      if (!o) continue;
+      o.owner = owner;
+      o.hidden = hidden;
+      o.node.userData.placedAt = placed ? placed[0] : null;
+      if (placed) {
+        o.node.position.set(placed[1], placed[2], placed[3]);
+        o.node.scale.setScalar(1);
+        o.node.rotation.set(0, this.objectSpecs[id].yaw, 0);
+      }
+    }
+    this.restoreObjectsInPlace();
+  }
+
+  objectState(id: string): { owner: string | null; hidden: boolean } | undefined {
+    const o = this.objects.get(id);
+    return o ? { owner: o.owner, hidden: o.hidden } : undefined;
+  }
+
+  revealObject(id: string, visible: boolean): void {
+    const o = this.objects.get(id);
+    if (!o) return this.setProp(id, visible ? "shown" : "hidden");
+    o.hidden = !visible;
+    this.restoreObjectsInPlace();
+  }
+
+  openObject(id: string, open: boolean, instant: boolean): void {
+    // Doors, chests and other location props with open/closed states.
+    if (!this.objects.has(id)) this.mustLocation().setProp(id, open ? "open" : "closed", instant);
+  }
+
+  shot(kind: string, on: Target | undefined, withTarget: Target | undefined, ms: number): Promise<void> {
+    const map: Record<string, CameraShot> = { establishing: "wide", wide: "wide", medium: "medium", two: "two", ots: "over", reaction: "close", close: "close", detail: "close", high: "high", low: "low" };
+    if (kind === "detail" && on !== undefined) {
+      const p = this.targetPoint(on);
+      // A held object is framed from in front of the person holding it.
+      const holder = typeof on === "string" ? this.objects.get(on)?.owner : null;
+      const yaw = holder ? this.actors.get(holder)?.root.rotation.y : undefined;
+      return this.rig.frame({ shot: "close", subject: { point: p, height: 0.9, yaw }, wide: this.mustLocation().wide }, ms);
+    }
+    return this.camera(map[kind] ?? "medium", on, withTarget, kind === "establishing" ? Math.max(ms, 1600) : ms);
+  }
+
+  private targetPoint(t: Target): THREE.Vector3 {
+    if (typeof t === "string") {
+      const o = this.objects.get(t);
+      if (o && o.node.parent) return o.node.getWorldPosition(new THREE.Vector3());
+      const a = this.actors.get(t);
+      if (a) return a.headPosition(new THREE.Vector3()).add(new THREE.Vector3(0, -a.height * 0.25, 0));
+    }
+    return this.focusPoint(t);
   }
 
   useProps(models: Record<string, PropModel>): void {
@@ -173,10 +391,37 @@ export class ThreeStage implements Stage {
   }
 
   takeProp(prop: string, actor: string): void {
+    const o = this.objects.get(prop);
+    if (o) {
+      o.owner = actor;
+      o.hidden = false;
+      o.node.userData.placedAt = null;
+      this.attachToHand(o.node, this.need(actor));
+      o.node.visible = true;
+      return;
+    }
     this.need(actor).socket("hand_r").add(this.prop(prop));
   }
 
   async giveProp(prop: string, from: string, to: string, instant: boolean): Promise<void> {
+    const o = this.objects.get(prop);
+    if (o) {
+      const giver = this.need(from);
+      const taker = this.need(to);
+      if (!o.node.parent) this.attachToHand(o.node, giver);
+      if (!instant) {
+        const start = o.node.getWorldPosition(new THREE.Vector3());
+        this.scene.attach(o.node);
+        const end = new THREE.Vector3();
+        await this.timeline.tween(650, (u) => {
+          taker.socket("hand_r").getWorldPosition(end);
+          o.node.position.lerpVectors(start, end, u * u * (3 - 2 * u));
+        });
+      }
+      o.owner = to;
+      this.attachToHand(o.node, taker);
+      return;
+    }
     const p = this.prop(prop);
     const hand = this.need(to).socket("hand_r");
     if (!p.parent) this.need(from).socket("hand_r").add(p);
@@ -195,6 +440,20 @@ export class ThreeStage implements Stage {
   }
 
   putProp(prop: string, at: Target): void {
+    const o = this.objects.get(prop);
+    if (o) {
+      const spec = this.objectSpecs[prop];
+      const dest = this.floorPoint(at);
+      // On furniture marks the object sits at table height.
+      const onTable = typeof at === "string" && /^(at_|on_)/.test(at);
+      this.scene.add(o.node);
+      o.node.scale.setScalar(1);
+      o.node.position.copy(dest).setY(onTable ? 0.82 : spec.y);
+      o.node.rotation.set(0, spec.yaw, 0);
+      o.owner = null;
+      o.node.userData.placedAt = this.locationId;
+      return;
+    }
     const p = this.prop(prop);
     this.scene.attach(p);
     p.position.copy(this.floorPoint(at));
@@ -299,6 +558,7 @@ export class ThreeStage implements Stage {
     this.fxs.update(dt);
     this.particles.update(dt);
     this.rig.update(dt);
+    this.location?.cutaway?.(this.rig.camera.position);
   }
 
   // ---- target resolution ---------------------------------------------------
@@ -324,6 +584,9 @@ export class ThreeStage implements Stage {
     if (m) return m.clone();
     const a = this.actors.get(t);
     if (a) return a.position.clone();
+    // A world object: the floor below it, wherever it is (in a hand or on a table).
+    const o = this.objects.get(t);
+    if (o?.node.parent) return o.node.getWorldPosition(new THREE.Vector3()).setY(0);
     throw new Error(`cannot resolve target "${t}"`);
   }
 
@@ -332,6 +595,8 @@ export class ThreeStage implements Stage {
       const a = this.actors.get(t);
       if (a) return a.headPosition(new THREE.Vector3());
       if (t === "camera") return this.rig.camera.position.clone();
+      const o = this.objects.get(t);
+      if (o?.node.parent) return o.node.getWorldPosition(new THREE.Vector3());
     }
     const p = this.floorPoint(t);
     if (p.y < 0.05) p.y += FOCUS_LIFT;

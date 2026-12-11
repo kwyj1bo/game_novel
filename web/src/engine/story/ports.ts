@@ -22,7 +22,18 @@ export interface Stage {
   lookAt(id: string, at: Target, instant: boolean): void;
   playAnim(id: string, clip: AnimClip, hold: boolean, instant: boolean): Promise<void>;
   // A generated actor's clip for a use ("talk", "hands over the coins").
-  perform(id: string, use: string, hold: boolean, instant: boolean): Promise<void>;
+  perform(id: string, use: string, hold: boolean, instant: boolean, target?: Target): Promise<void>;
+  // V4: waits until every model on stage has loaded.
+  settle(): Promise<void>;
+  sit(id: string, at: Target | undefined, instant: boolean): Promise<void>;
+  stand(id: string, instant: boolean): Promise<void>;
+  emote(id: string, emotion: string, instant: boolean): void;
+  // V4 world-state objects (story.objects): shown or hidden, doors open or shut.
+  revealObject(id: string, visible: boolean): void;
+  openObject(id: string, open: boolean, instant: boolean): void;
+  shot(kind: string, on: Target | undefined, withTarget: Target | undefined, ms: number): Promise<void>;
+  snapshotObjects(): unknown;
+  restoreObjects(snapshot: unknown): void;
   // Generated props: in a hand, from hand to hand, or put down at a target.
   takeProp(prop: string, actor: string): void;
   giveProp(prop: string, from: string, to: string, instant: boolean): Promise<void>;

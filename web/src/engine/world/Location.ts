@@ -21,8 +21,12 @@ export interface LocationInstance {
   background: THREE.Color;
   fog: THREE.Fog | THREE.FogExp2 | null;
   environmentIntensity?: number;
+  // Image-based light to use ("sky" outdoors, "interior" for rooms).
+  environment?: "sky" | "interior";
   music?: string;
   update(dt: number, t: number): void;
+  // Hides walls the camera is outside of (a dollhouse cutaway), each frame.
+  cutaway?(camera: THREE.Vector3): void;
   setProp(prop: string, state: string, instant: boolean): void;
   dispose?(): void;
 }

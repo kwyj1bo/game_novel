@@ -4,6 +4,7 @@ import { parseStory } from "./engine/story/schema";
 import { ACTIONS, LOCATIONS, storyLocations } from "./locations";
 import trollJson from "./content/hp/troll.story.json";
 import trapdoorJson from "./content/hp/trapdoor.story.json";
+import seaChestJson from "./content/v4/sea-chest.story.json";
 
 // URL flags (for testing and debugging):
 //   ?fast      instant text and short holds
@@ -24,6 +25,8 @@ async function boot() {
         { number: "Demo · Chapters Sixteen & Seventeen", story: parseStory(trapdoorJson) },
       ]
     : [];
+  // V4 demo (hand-made, public-domain source): ?v4demo
+  if (params.has("v4demo")) chapters.unshift({ number: "Demo A · Treasure Island", story: parseStory(seaChestJson) });
   const storyUrl = params.get("story");
   let from = params.get("scene") ?? undefined;
   if (storyUrl) {
