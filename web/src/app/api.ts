@@ -32,7 +32,9 @@ const progressPath = (id: string) => `/progress/${segment(id)}`;
 const demoPath = (id: string) => `/demos/${segment(id)}`;
 
 export class ApiClient {
-  constructor(private readonly fetcher: typeof fetch = fetch, private readonly signal?: AbortSignal) {}
+  // The default is bound: Chrome throws "Illegal invocation" when window.fetch
+  // is called as a method of another object.
+  constructor(private readonly fetcher: typeof fetch = (input, init) => fetch(input, init), private readonly signal?: AbortSignal) {}
 
   account() { return this.request<User>("/auth/me"); }
   register(email: string, password: string) { return this.json<User>("/auth/register", "POST", { email, password }); }

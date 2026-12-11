@@ -22,7 +22,7 @@ export function startApp(host: HTMLElement): void {
     const { signal } = current;
     const hash = location.hash;
     const route = readRoute(hash);
-    const api = new ApiClient(fetch, signal);
+    const api = new ApiClient(undefined, signal);
     const shell = element("div", undefined, undefined, "product-shell");
     const header = element("header", shell, undefined, "product-header");
     link(header, "Game Novel", paths.home, "product-brand");

@@ -158,6 +158,15 @@ export class ThreeStage implements Stage {
     a.face(this.location?.wide.pos ?? new THREE.Vector3(0, 0, 10), true);
     this.actors.set(id, a);
     this.scene.add(a.root);
+    // Objects this actor already holds go to their hand; again once a rigged
+    // actor's skeleton has loaded, because the hand bone exists only then.
+    const holdOwned = () => {
+      if (this.actors.get(id) !== a) return;
+      for (const o of this.objects.values()) if (o.owner === id) this.attachToHand(o.node, a);
+    };
+    holdOwned();
+    const ready = (a as { ready?: Promise<void> }).ready;
+    if (ready) void ready.then(holdOwned);
   }
 
   removeActor(id: string): void {

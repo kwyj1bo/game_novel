@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:v4": "playwright test -c playwright.v4.config.ts",
     "validate": "vite-node scripts/validate-story.ts",
     "schema": "vite-node scripts/export-schema.ts",
     "catalog": "vite-node scripts/export-catalog.ts"

@@ -25,10 +25,14 @@ class FakeRunner:
         story = {
             "$schema": "/story.schema.json", "version": 4, "id": "preview",
             "title": title, "start": "opening",
+            # Offline test story: labelled as made by rules, never as AI output.
+            "meta": {"generator": "v4-fake-runner", "mode": req.mode if req.mode in ("deterministic", "cinematic", "experimental") else "deterministic",
+                     "provenance": "rules", "note": "offline test story from the fake pipeline"},
             "actors": {"reader": {"name": "Reader"}},
+            "places": {"room": {"title": "A quiet room", "kind": "interior", "size": [6, 5], "lighting": "warm_interior", "pieces": []}},
             "scenes": {
                 "opening": {
-                    "location": "privet_drive", "cast": {"reader": "auto_1"},
+                    "location": "room", "cast": {"reader": "center"},
                     "beats": [{"narrate": "The reader turns the page."}],
                     "ending": {"kind": "victory", "title": "The End", "text": "The chapter ends."},
                 }
