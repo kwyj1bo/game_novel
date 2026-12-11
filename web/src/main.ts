@@ -1,10 +1,6 @@
 import "./style.css";
-import { Engine, type Chapter } from "./engine/Engine";
-import { parseStory } from "./engine/story/schema";
-import { ACTIONS, LOCATIONS, storyLocations } from "./locations";
-import trollJson from "./content/hp/troll.story.json";
-import trapdoorJson from "./content/hp/trapdoor.story.json";
-import seaChestJson from "./content/v4/sea-chest.story.json";
+import { useLegacyBoot } from "./app/router";
+import type { Chapter, Engine } from "./engine/Engine";
 
 // URL flags (for testing and debugging):
 //   ?fast      instant text and short holds
@@ -17,6 +13,21 @@ const params = new URLSearchParams(location.search);
 const host = document.getElementById("app")!;
 
 async function boot() {
+  const [
+    { Engine },
+    { parseStory },
+    { ACTIONS, LOCATIONS, storyLocations },
+    { default: trollJson },
+    { default: trapdoorJson },
+    { default: seaChestJson },
+  ] = await Promise.all([
+    import("./engine/Engine"),
+    import("./engine/story/schema"),
+    import("./locations"),
+    import("./content/hp/troll.story.json"),
+    import("./content/hp/trapdoor.story.json"),
+    import("./content/v4/sea-chest.story.json"),
+  ]);
   // The start screen is your library: books you upload become chapters.
   // The hand-made demo chapters show only with ?demos.
   const chapters: Chapter[] = params.has("demos")
@@ -59,7 +70,11 @@ async function boot() {
   await engine.start({ from });
 }
 
-boot().catch(showError);
+if (useLegacyBoot(location.search)) {
+  boot().catch(showError);
+} else {
+  import("./app").then(({ startApp }) => startApp(host)).catch(showError);
+}
 
 function showError(e: unknown) {
   console.error(e);
