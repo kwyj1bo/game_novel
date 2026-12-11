@@ -1,0 +1,97 @@
+# V4 contracts — shared interfaces and decisions
+
+Every part of V4 builds against these interfaces. Change them here first, then in code.
+
+## 1. Packages and ownership
+
+| Area | Path | Owner |
+| --- | --- | --- |
+| Engine (browser) | `web/src/engine/**` | Claude |
+| Asset tooling and registry | `tools/assets/**`, `web/public/assets/v4/**`, `assets/registry/**` | Claude |
+| Cinematic studio (AI pipeline) | `studio/v4/**` | Claude |
+| Service: API, DB, jobs, auth, BYOK, storage | `app/v4/**`, `tests/v4/**`, `docker-compose.yml`, `Dockerfile*` | Codex (worktree branch `v4-backend-infra`) |
+| Frontend product UI (landing, library, upload, studio progress, dashboard) | `web/src/app/**` | Claude |
+
+Old code stays: `pipeline/` (deterministic mode), `studio/*.py` (experimental all-AI mode), `app/api/build.py` (old upload).
+
+## 2. Generation modes
+
+| Mode | Pipeline | Status |
+| --- | --- | --- |
+| `deterministic` | `pipeline/` rules | existing, kept |
+| `cinematic` | `studio/v4/` hybrid AI-directed | new default |
+| `experimental` | `studio/build.py` all-AI shapes | existing, kept, labelled experimental |
+
+## 3. Studio V4 → service interface (Python)
+
+```python
+# studio/v4/api.py
+from studio.v4.api import (
+    STAGES,              # ordered list of stage ids (see 4)
+    LLMConfig,           # provider, api_key (SecretStr-like, never logged), models per task category
+    Budget,              # max_calls, max_tool_calls, max_input_tokens, max_output_tokens, max_repairs, max_seconds, max_usd
+    BuildRequest,        # book_dir: Path, chapter: int (1-based), preset: "preview"|"standard"|"cinematic", tenant: str, llm: LLMConfig, budget: Budget, checkpoint_dir: Path
+    BuildResult,         # story: dict (engine story JSON, version 4), report: dict (stages, usage, cost, cache, validation, trace summary)
+    IndexRequest, IndexResult,
+    build_chapter,       # (req: BuildRequest, progress: Callable[[str, dict], None], cancelled: Callable[[], bool]) -> BuildResult
+    index_book,          # (req: IndexRequest, progress, cancelled) -> IndexResult
+    BudgetExceeded, Cancelled, BuildFailed,
+)
+```
+
+- `progress(stage_id, info)` is called on stage start/finish with real counts (`{"done": 3, "total": 7, "detail": "..."}`).
+- `cancelled()` is polled between nodes and tool calls; on True the build raises `Cancelled`.
+- Checkpoints: each graph node writes its output to `checkpoint_dir/<node>.json`; a rerun with the same dir resumes from the last finished node.
+- The service must pass `LLMConfig` built from the job owner's own credentials (BYOK) or from the owner-funded dev config only when the user is authorised for it. The studio never reads env keys itself in server mode.
+- Tests use `LLMConfig(provider="fake")`, which returns schema-valid canned answers.
+
+## 4. Job stages (ids shown in UI)
+
+`queued, indexing, planning, retrieving, writing, designing_characters, building_environments, choreographing, directing, validating, repairing, publishing, ready, failed, cancelled`
+
+Progress = finished stages / total stages of that job type, plus work units inside a stage. No invented percentages.
+
+## 5. Story format v4 (engine)
+
+Backwards compatible with v1–v3 stories. New optional fields:
+
+- `story.version: 4`, `story.meta` (`{generator, mode, preset, source: {book, chapter}, provenance: "ai"|"hand-made", created}`).
+- `ActorSpec.rigged` — a rigged character assembled from the asset registry:
+  `{ base: <character asset id>, outfit: [<outfit part asset ids>], hair?: <asset id>, palette: {skin, hair, top, bottom, shoes, accent}, height: m, build: "slim"|"average"|"broad", idles?: string[] }`.
+  When present the engine draws a `RiggedActor` (shared skeleton + shared animation library). No held props by default.
+- `story.objects` — world-state objects: `{ id: {asset?: <prop asset id>, parts?: ..., size: m, holdable: bool, initial: {at?: Target, owner?: actorId, hidden?: bool, open?: bool}} }`. (Old `story.props` still works.)
+- New beats:
+  - `{ "perform": actor, "use": <semantic use> }` now resolves through the animation catalogue for rigged actors (`talk_calm`, `listen`, `sit_down`, `stand_up`, `pick_up`, `give`, `point`, `surprised`, ...).
+  - `{ "sit": actor, "at": <mark> }` / `{ "stand": actor }` — persistent seated state.
+  - `{ "emote": actor, "emotion": "calm|happy|sad|angry|afraid|surprised|tense" }` — changes idle/talk variants.
+  - `{ "take" | "give" | "put" }` keep their meaning; the engine tracks owner and never duplicates.
+  - `{ "reveal": object }`, `{ "hide": object }`, `{ "open": object }`, `{ "close": object }`.
+  - `{ "shot": "establishing|wide|medium|two|ots|reaction|close|detail|track", "on"?, "with"? }` — maps onto `camera`.
+- Validator (TS + Python mirror) checks: actors exist and are present, objects exist, single owner, give only from holder, animation uses exist in catalogue, camera targets exist.
+
+## 6. Asset registry
+
+`web/public/assets/v4/registry.json` (generated by `tools/assets/build_registry.mjs`, committed):
+
+```json
+{ "version": 1,
+  "rigs": { "ual": { "bones": [...], "sockets": {"hand_r": "hand_r", "hand_l": "hand_l", "head": "Head", "hips": "pelvis"} } },
+  "animations": { "file": "anim/ual.glb", "clips": { "<ClipName>": {"duration": s, "loop": bool} },
+                  "uses": { "<semantic use>": ["<ClipName>", ...] } },
+  "assets": [ { "id", "category", "subcategory", "file", "source", "license", "hash", "version", "tags", "description",
+                "rig", "size_m", "sockets", "style", "genres", "tris", "textures" } ] }
+```
+
+Python reads the same file (`studio/v4/assets.py`) for retrieval; the browser loads only the files a story names.
+
+## 7. Bundles (play plane)
+
+A published chapter = immutable `bundles/<tenant>/<book>/<chapter>/<content-hash>/story.json` + `report.json`. The service serves the latest pointer per chapter; public demo bundles live in `web/public/demos/`. Playback never calls a model.
+
+## 8. Decisions log
+
+- D1 Characters: Quaternius Universal Base Characters + Modular Character Outfits (CC0, Standard tier), one shared UE-style skeleton (`ual`), animations from Universal Animation Library 1+2 (CC0). Verified files and licences in `web/public/assets/v4/LICENSES.md`.
+- D2 The LLM never writes joint angles or primitive geometry in cinematic mode; it picks semantic actions, assets and shots from catalogues.
+- D3 The universal wand came from `Human.ts`, which built a wand into every procedural human. Removed from the default figure.
+- D4 Orchestration: LangGraph if it installs cleanly, else a small typed state-graph runner with the same semantics (nodes, conditional edges, bounded loops, file checkpoints).
+- D5 Local mode = SQLite + in-process worker threads + local file storage; server mode = Postgres + Redis/RQ workers + S3/MinIO (docker compose).
