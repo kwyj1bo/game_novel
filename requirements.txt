@@ -9,3 +9,6 @@ nltk
 anthropic
 pytest
 httpx
+-r app/v4/requirements.txt
+fakeredis
+moto[s3]
