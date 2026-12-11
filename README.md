@@ -8,7 +8,29 @@ The manifest has the cast and places of *Harry Potter and the Philosopher's Ston
 
 Two hand-made chapters from that book (the troll, and the trapdoor) are kept as reference demos. Open them with `?demos`.
 
-## AI studio (all-AI pipeline, in progress)
+## V4: cinematic agentic studio
+
+V4 follows one rule: **AI directs, deterministic software executes.** Models read the book and answer in typed JSON (a plan, a screenplay, a review, cast and set designs). Code checks every answer, choreographs it into engine beats, and validates the story. The engine plays rigged CC0 characters in composed rooms, and a choice can change the world (who holds what, what is hidden, a haircut).
+
+| Part | Where | Read first |
+| --- | --- | --- |
+| Studio (LangGraph, RAG, ReAct agents, LLM gateway) | `studio/v4/` | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Service (FastAPI, Postgres or SQLite, Redis or threads, S3 or files, BYOK, quotas) | `app/v4/` | [SERVICE.md](docs/SERVICE.md) |
+| Product UI | `web/src/app/` | [PRODUCT_UI.md](docs/PRODUCT_UI.md) |
+| Engine additions (rigged actors, world objects, composed places) | `web/src/engine/` | [ARCHITECTURE.md](docs/ARCHITECTURE.md#the-engine-websrcengine) |
+| GenAI concepts and where they are in the code | | [GENAI_CONCEPTS.md](docs/GENAI_CONCEPTS.md) |
+| Demos, results and test runs | `web/public/demos/`, `docs/evidence/` | [DEMOS.md](docs/DEMOS.md), [evidence](docs/evidence/README.md) |
+| Review order for the branch | | [V4_REVIEW_GUIDE.md](docs/V4_REVIEW_GUIDE.md) |
+
+Build one chapter offline with the fake provider (no model calls):
+
+```bash
+./venv/bin/python -m studio.v4 demos/books/gift-of-the-magi --provider fake --out web/public/_scratch.story.json
+```
+
+Use `--provider anthropic` with `ANTHROPIC_API_KEY` set to build with your own key, or `--provider claude_code` to use a local Claude Code sign-in. Tests: `./venv/bin/python -m pytest tests/v4`, `cd web && npx vitest run`, `cd web && npm run test:e2e:v4`.
+
+## AI studio, V3 (all-AI pipeline, earlier)
 
 `studio/` turns a novel into a game with models only; the rule pipeline in `pipeline/` is being replaced. Every agent's answer has a JSON schema, a checker whose errors go back to the model until the answer is clean, a cache, and a cost ledger (`studio/llm.py`).
 
