@@ -1,6 +1,6 @@
 # V4 progress
 
-STATUS: IN PROGRESS
+STATUS: COMPLETE (overnight run, 2026-12-12). PR: https://github.com/kwyj1bo/game_novel/pull/32 (open, not merged)
 
 Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped (reason given)
 
@@ -38,4 +38,9 @@ Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped 
 - [~] Evaluations: narrative (LLM-judge scores before and after the rewrite), grounding and cost for Demo B are measured (docs/evidence). No animation-quality evaluation: only manual play-through
 - [~] Screenshots: V4 "after" shots in docs/evidence/screens. The "before" shots are of a copyrighted book and stay local
 - [x] README, ARCHITECTURE, GENAI_CONCEPTS, V4_REVIEW_GUIDE, DEMOS, evidence (89e98f94, c74c0035)
-- [ ] PR opened
+- [x] PR opened: https://github.com/kwyj1bo/game_novel/pull/32 (base ai-engine; not merged)
+- [x] Production build (`npx vite build`) passes; one chunk over 500 kB (warning)
+- [ ] Performance measurements (FPS, draw calls, memory, load time): not done
+- [ ] Load test (~20 clients): not done
+- [ ] Animation-quality metrics and RAG P@k/MRR on V4: not done (choreography counts only)
+- [ ] Docker compose run: not done on this machine

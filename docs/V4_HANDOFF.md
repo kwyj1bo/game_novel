@@ -21,11 +21,16 @@ Updated: 2026-12-12 02:30 IST
 - Demo A: `web/src/content/v4/sea-chest.story.json` (hand-made, labelled), `?v4demo` in the player.
 - Demo B source: `demos/books/gift-of-the-magi/`. Build: `python -m studio.v4 demos/books/gift-of-the-magi --provider claude_code --preset standard --max-seconds 3600 --out web/public/demos/gift-of-the-magi.story.json --report docs/evidence/demo_b_build_report.json`. Log: `~/Desktop/context/project_notes/demo_b_live_log.txt`.
 
-## Exact next steps
-1. When the Demo B build ends: read the report, validate, play it in the browser (both branches, retry), fix engine or studio problems, rebuild only if needed (the gateway cache makes unchanged calls free).
-2. When Codex finishes the UI (result in `~/Desktop/context/project_notes/codex_ui_result.md`): review, run tsc and vitest, commit on `v4-product-ui`, merge into the V4 branch.
-3. Evaluations with real numbers (`docs/evidence/`), Playwright smoke test, docs (README, ARCHITECTURE, GENAI_CONCEPTS, V4_REVIEW_GUIDE plus a copy in `~/Desktop/context/project_notes/`).
-4. Codex review of the whole branch, fixes, open the PR (never merge it), final report `~/Desktop/context/project_notes/V4_FINAL_REPORT.md`, delete the scheduled task `game-novel-v4-resume`.
+## State (2026-12-12, overnight run finished)
+- PR https://github.com/kwyj1bo/game_novel/pull/32 is open against `ai-engine`. Do not merge it without the owner.
+- Demo B built live and played through. Codex review: 15 findings, all fixed.
+- The final report is `~/Desktop/context/project_notes/V4_FINAL_REPORT.md`. The scheduled resume task is deleted.
+
+## Next steps (for the owner to choose)
+1. Review the PR with `docs/V4_REVIEW_GUIDE.md`.
+2. Performance measurements and a load test (not done).
+3. Exterior scenes: a fuller middle distance. Code-split the 640 kB Engine chunk.
+4. Run `docker compose up --build` on a machine with Docker.
 
 ## Blockers
 None.
