@@ -18,14 +18,14 @@ Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped 
 - [x] Environment composer and lighting presets (compose.ts; HDRI env maps; cutaway front wall; window sky panels)
 - [x] Camera shot grammar (Shot beat; studio director rules in assemble.py)
 - [x] Narrative planner, screenplay V4 and evaluation loop (studio/v4: plan, screenplay, LLM-as-judge review, targeted rewrite, validation fix loop)
-- [~] Demo A (adventure, hand-made fixture) playable: right path to victory verified in the browser; wrong branches and retry not yet verified in the browser
-- [~] Demo B (grounded, non-fantasy, live AI): "The Gift of the Magi" building on the Claude subscription
+- [x] Demo A (adventure, hand-made fixture): both wrong options, Try again with world state restored, and the right path to victory verified in the browser; automated in web/tests/e2e-v4
+- [x] Demo B (grounded, non-fantasy, live AI): "The Gift of the Magi" built on the Claude subscription (first attempt failed in set design, fixed in 3761d526, resumed from checkpoint); played through in the browser (wrong option, retry, haircut, victory). docs/evidence/README.md
 
 ## P1 product (Codex: branch v4-product-ui)
-- [~] Landing, library, upload with mode and preset
-- [~] Studio progress view (real stages)
-- [~] HUD polish, settings, completion screen
-- [~] BYOK UI
+- [x] Landing, library, upload with mode and preset (e2e: register, upload, index, generate, play)
+- [x] Studio progress view (real stages; e2e follows an index and a chapter job)
+- [~] HUD polish, settings, completion screen (built and merged; completion screen seen in Demo B; no design review yet)
+- [x] BYOK UI (e2e: the key is not in localStorage or sessionStorage after saving)
 
 ## P2 infrastructure
 - [x] app/v4 DB, auth, BYOK, jobs, storage, quotas, API (Codex, 836d1692; merged edcae21a)
@@ -33,8 +33,8 @@ Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped 
 - [x] Studio V4 graph with checkpoints, budget, routing (f1bf8410; tests in tests/v4/test_studio_pipeline.py)
 
 ## P3 evidence
-- [~] pytest 143 passed, vitest 49 passed, tsc clean (2026-12-12 02:24); Playwright pending
-- [ ] Evaluations (narrative, animation, cost) with real numbers
-- [ ] Before/after screenshots
-- [ ] README, ARCHITECTURE, GENAI_CONCEPTS, V4_REVIEW_GUIDE
+- [x] pytest 147 passed, vitest 88 passed, tsc clean, V4 Playwright 3 passed twice (2026-12-12). The e2e suite found 3 bugs, fixed in 38c6962d
+- [~] Evaluations: narrative (LLM-judge scores before and after the rewrite), grounding and cost for Demo B are measured (docs/evidence). No animation-quality evaluation: only manual play-through
+- [~] Screenshots: V4 "after" shots in docs/evidence/screens. The "before" shots are of a copyrighted book and stay local
+- [x] README, ARCHITECTURE, GENAI_CONCEPTS, V4_REVIEW_GUIDE, DEMOS, evidence (89e98f94, c74c0035)
 - [ ] PR opened
