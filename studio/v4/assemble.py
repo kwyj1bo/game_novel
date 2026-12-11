@@ -369,6 +369,8 @@ class Choreographer:
                 return [*out, {"move": who, "to": self.stand_mark(place, name)},
                         {"together": [{"perform": who, "use": "open_container" if name != "door" else "open_door", "target": name}, beat]}]  # fmt: skip
             return [beat]
+        if b.type == "restyle":
+            return [{"restyle": who, "hair": None if b.hair == "none" else b.hair}, {"shot": "medium", "on": who}]
         if b.type == "sit":
             if who in self.seated:
                 return []

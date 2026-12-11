@@ -113,6 +113,7 @@ Turn the plan into scenes of beats. Rules:
 - `move` to = a cast id, "entrance", "center", or the name of a piece of furniture the scene needs (e.g. "chest", "table"). `sit` target = a piece name (chair, bench, stool, bed) or empty.
 - `act` target may name a cast id, an object id, or a piece; uses that point or reach need a target.
 - `emote` sets how someone feels (it changes their posture until changed again).
+- `restyle` changes someone's hairstyle on screen (a haircut, a wig, a hood pulled back): hair = one of the hair assets below, or "none". Use it only when the book changes how someone's hair looks.
 - Every core event of the plan must be shown in a scene (list its id in the scene's events). Scenes follow the plan's order. A scene happens in one place.
 - After the scene that shows a decision point's after_event, the story stops for the player's choice. The canonical option continues the story; write each wrong option's short branch (beats, ending title and text) in wrong_branches, with choice = the decision's index and option = the wrong option's index.
 - Each beat may cite the source paragraph it comes from (para).
@@ -120,9 +121,14 @@ Uses catalogue (name: meaning):
 """
 
 
+def hair_assets() -> dict[str, str]:
+    return {a["id"]: a.get("description", "") for a in registry()["assets"] if a.get("subcategory") == "hair"}
+
+
 def screenplay(gw: Gateway, book: BookStore, n: int, p: Plan, notes: list[str] | None = None, keep: Screenplay | None = None) -> Screenplay:
     uses = uses_for(p.genre)
-    system = SCREEN_SYSTEM + "\n".join(f"- {k}: {v}" for k, v in uses.items())
+    system = (SCREEN_SYSTEM + "\n".join(f"- {k}: {v}" for k, v in uses.items())
+              + "\nHair assets (for restyle):\n" + "\n".join(f"- {k}: {v}" for k, v in hair_assets().items()))  # fmt: skip
     prompt = f"Plan:\n{p.model_dump_json(indent=1)}\n\nChapter text:\n{source(book.chapter_text(n))}"
     task = "screenplay"
     if notes and keep is not None:
@@ -168,7 +174,7 @@ def beat_errors(scene: str, beats, present: set[str], objects: dict, owner: dict
         where = f"scene {scene} beat {i} ({b.type})"
         if b.type not in ("narrate",) and b.who and b.who not in present:
             errs.append(f"{where}: {b.who} is not in the scene's cast")
-        if b.type in ("say", "act", "move", "take", "give", "put", "sit", "stand", "emote") and not b.who:
+        if b.type in ("say", "act", "move", "take", "give", "put", "sit", "stand", "emote", "restyle") and not b.who:
             errs.append(f"{where}: needs who")
         if b.type in ("say", "narrate") and not b.text:
             errs.append(f"{where}: needs text")
@@ -177,6 +183,8 @@ def beat_errors(scene: str, beats, present: set[str], objects: dict, owner: dict
                 errs.append(f"{where}: use {b.use!r} is not in the catalogue")
         if b.type == "emote" and not b.emotion:
             errs.append(f"{where}: needs emotion")
+        if b.type == "restyle" and b.hair != "none" and b.hair not in hair_assets():
+            errs.append(f"{where}: hair {b.hair!r} is not a hair asset")
         if b.type in ("take", "give", "put", "reveal"):
             if not b.object or b.object not in objects:
                 errs.append(f"{where}: object {b.object!r} is not a plan object")

@@ -113,6 +113,8 @@ const SitBeat = z.object({ sit: z.string(), at: Target.optional() });
 const StandBeat = z.object({ stand: z.string() });
 export const EMOTIONS = ["calm", "happy", "sad", "angry", "afraid", "surprised", "tense"] as const;
 const EmoteBeat = z.object({ emote: z.string(), emotion: z.enum(EMOTIONS) });
+// A rigged actor's hairstyle changes (a haircut); null removes the hair.
+const RestyleBeat = z.object({ restyle: z.string(), hair: z.string().nullable() });
 const RevealBeat = z.object({ reveal: z.string() });
 const HideBeat = z.object({ hide: z.string() });
 const OpenBeat = z.object({ open: z.string() });
@@ -144,6 +146,7 @@ export type Beat =
   | z.infer<typeof SitBeat>
   | z.infer<typeof StandBeat>
   | z.infer<typeof EmoteBeat>
+  | z.infer<typeof RestyleBeat>
   | z.infer<typeof RevealBeat>
   | z.infer<typeof HideBeat>
   | z.infer<typeof OpenBeat>
@@ -174,6 +177,7 @@ export const BeatSchema: z.ZodType<Beat> = z.lazy(() =>
     SitBeat.strict(),
     StandBeat.strict(),
     EmoteBeat.strict(),
+    RestyleBeat.strict(),
     RevealBeat.strict(),
     HideBeat.strict(),
     OpenBeat.strict(),

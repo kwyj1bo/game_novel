@@ -249,6 +249,11 @@ function checkScene(
     }
     if ("stand" in beat) checkActor(beat.stand, path);
     if ("emote" in beat) checkActor(beat.emote, path);
+    if ("restyle" in beat) {
+      checkActor(beat.restyle, path);
+      if (!story.actors[beat.restyle]?.rigged) err(`${path}: only a kit-built (rigged) actor can change hairstyle`);
+      if (beat.hair !== null && KIT_ASSETS[beat.hair] !== "character/hair") err(`${path}: "${beat.hair}" is not a hairstyle in the asset kit`);
+    }
     if ("reveal" in beat) checkObject(beat.reveal);
     if ("hide" in beat) checkObject(beat.hide);
     if ("open" in beat) checkObject(beat.open);

@@ -115,23 +115,10 @@ export class RiggedActor extends Actor {
     const files = parts.map((p) => find(p)).filter((a): a is NonNullable<typeof a> => !!a?.file);
     const loaded = await Promise.all(files.map((a) => loadAsset(a.file!)));
     const variant = clamp(r.outfitStyle ?? 1, 1, 3);
+    this.mount = mount;
     for (const [i, g] of loaded.entries()) {
-      const asset = files[i];
-      const part = cloneSkinned(g.scene);
-      const meshes: THREE.SkinnedMesh[] = [];
-      part.traverse((o) => {
-        if ((o as THREE.SkinnedMesh).isSkinnedMesh) meshes.push(o as THREE.SkinnedMesh);
-      });
-      const tex = asset.outfit ? await loadTexture(this.reg.outfit_textures[asset.outfit][variant - 1]) : null;
-      for (const m of meshes) {
-        const bones = m.skeleton.bones.map((b) => this.bones.get(b.name) ?? b);
-        m.bind(new THREE.Skeleton(bones, m.skeleton.boneInverses), m.bindMatrix);
-        m.frustumCulled = false;
-        mount.add(m);
-        m.userData.outfit = asset.subcategory === "outfit";
-        if (asset.subcategory === "outfit") this.tint(m, () => r.palette.tint ?? null, tex);
-        else this.tint(m, () => r.palette.hair);
-      }
+      const meshes = await this.attach(files[i], g.scene, variant);
+      if (files[i].id === r.hair) this.hairMeshes = meshes;
     }
     for (const m of skinned) m.frustumCulled = false;
     // Outfit pieces carry the skin they show; the pack's notes say to hide the
@@ -170,6 +157,43 @@ export class RiggedActor extends Actor {
   }
 
   private idleUse = "idle";
+  private mount: THREE.Object3D | null = null;
+  private hairMeshes: THREE.SkinnedMesh[] = [];
+
+  // Puts a kit part on the body: its meshes are rebound to the body's bones.
+  private async attach(asset: Registry["assets"][number], scene: THREE.Object3D, variant: number): Promise<THREE.SkinnedMesh[]> {
+    const r = this.spec.rigged!;
+    const part = cloneSkinned(scene);
+    const meshes: THREE.SkinnedMesh[] = [];
+    part.traverse((o) => {
+      if ((o as THREE.SkinnedMesh).isSkinnedMesh) meshes.push(o as THREE.SkinnedMesh);
+    });
+    const tex = asset.outfit ? await loadTexture(this.reg.outfit_textures[asset.outfit][variant - 1]) : null;
+    for (const m of meshes) {
+      const bones = m.skeleton.bones.map((b) => this.bones.get(b.name) ?? b);
+      m.bind(new THREE.Skeleton(bones, m.skeleton.boneInverses), m.bindMatrix);
+      m.frustumCulled = false;
+      m.castShadow = true;
+      this.mount!.add(m);
+      m.userData.outfit = asset.subcategory === "outfit";
+      if (asset.subcategory === "outfit") this.tint(m, () => r.palette.tint ?? null, tex);
+      else this.tint(m, () => r.palette.hair);
+    }
+    return meshes;
+  }
+
+  // A new hairstyle mid-story (a haircut, a hood pulled back): the old hair
+  // meshes go, the new part is bound to the same skeleton. null: no hair.
+  async setHair(id: string | null): Promise<void> {
+    await this.ready;
+    if (!this.mount) return;
+    for (const m of this.hairMeshes) m.parent?.remove(m);
+    this.hairMeshes = [];
+    const asset = id ? this.reg.assets.find((a) => a.id === id) : null;
+    if (!asset?.file) return;
+    const g = await loadAsset(asset.file);
+    this.hairMeshes = await this.attach(asset, g.scene, 1);
+  }
 
   private tint(m: THREE.Mesh, color: (materialName: string) => string | null | undefined, map: THREE.Texture | null = null): void {
     const mats = Array.isArray(m.material) ? m.material : [m.material];

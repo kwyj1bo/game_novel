@@ -87,7 +87,7 @@ ACTIONS = ("say", "narrate", "act", "move", "take", "give", "put", "reveal", "op
 class Beat(Strict):
     """One thing that happens. `act` uses an action from the uses catalogue."""
 
-    type: Literal["say", "narrate", "act", "move", "take", "give", "put", "reveal", "open", "close", "sit", "stand", "emote"]
+    type: Literal["say", "narrate", "act", "move", "take", "give", "put", "reveal", "open", "close", "sit", "stand", "emote", "restyle"]
     who: Optional[str] = None  # cast id doing it
     text: Optional[str] = Field(default=None, max_length=300)  # line (say) or narration
     use: Optional[str] = None  # act: a use from the catalogue (pick_up, sad, point...)
@@ -95,6 +95,7 @@ class Beat(Strict):
     object: Optional[str] = None  # take/give/put/reveal: object id
     to: Optional[str] = None  # give: cast id; move: cast id, piece name or "entrance"/"center"
     emotion: Optional[Literal["calm", "happy", "sad", "angry", "afraid", "surprised", "tense"]] = None
+    hair: Optional[str] = None  # restyle: the new hair asset id ("none" for no hair)
     para: Optional[int] = None  # source paragraph this beat comes from
 
 

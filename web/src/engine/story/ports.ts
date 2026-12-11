@@ -28,6 +28,7 @@ export interface Stage {
   sit(id: string, at: Target | undefined, instant: boolean): Promise<void>;
   stand(id: string, instant: boolean): Promise<void>;
   emote(id: string, emotion: string, instant: boolean): void;
+  restyle(id: string, hair: string | null): Promise<void>;
   // V4 world-state objects (story.objects): shown or hidden, doors open or shut.
   revealObject(id: string, visible: boolean): void;
   openObject(id: string, open: boolean, instant: boolean): void;

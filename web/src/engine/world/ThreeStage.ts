@@ -243,6 +243,11 @@ export class ThreeStage implements Stage {
     if (a instanceof RiggedActor) a.setEmotion(emotion as Emotion, instant);
   }
 
+  async restyle(id: string, hair: string | null): Promise<void> {
+    const a = this.need(id);
+    if (a instanceof RiggedActor) await a.setHair(hair);
+  }
+
   private nearestOther(id: string): string | null {
     const a = this.actors.get(id);
     if (!a) return null;

@@ -144,6 +144,7 @@ export class Director {
     if ("sit" in beat) return s.sit(beat.sit, beat.at, instant);
     if ("stand" in beat) return s.stand(beat.stand, instant);
     if ("emote" in beat) return s.emote(beat.emote, beat.emotion, instant);
+    if ("restyle" in beat) return s.restyle(beat.restyle, beat.hair);
     if ("reveal" in beat) return s.revealObject(beat.reveal, true);
     if ("hide" in beat) return s.revealObject(beat.hide, false);
     if ("open" in beat) return s.openObject(beat.open, true, instant);
