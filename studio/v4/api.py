@@ -44,8 +44,12 @@ class LLMConfig:
     fake (offline, deterministic; tests and demos)."""
 
     provider: str = "fake"
-    api_key: object = None  # SecretStr-like: has get_secret_value(); never logged
+    api_key: object = field(default=None, repr=False)  # SecretStr-like: has get_secret_value(); never logged
     models: dict = field(default_factory=dict)  # task or tier -> model id overrides
+
+    def __post_init__(self):
+        if isinstance(self.api_key, str):  # a plain string is wrapped so no repr or log can show it
+            object.__setattr__(self, "api_key", Secret(self.api_key))
 
     def key(self) -> str:
         if self.api_key is None:

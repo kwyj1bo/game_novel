@@ -461,7 +461,8 @@ def assemble(plan: Plan, sp: Screenplay, cast: CastDesign, sets: SetDesign, meta
         if hit:
             ci, c = hit
             used_choices.add(ci)
-            branch_states.append((ci, sc.place, sc.cast, dict(ch.owner), dict(ch.seated), dict(ch.pos)))
+            revealed = {oid for oid, o in objects.items() if o.get("_revealed")}
+            branch_states.append((ci, sc.place, sc.cast, dict(ch.owner), dict(ch.seated), dict(ch.pos), revealed))
             options = [{"label": c.canonical, "correct": True, "goto": nxt or "victory"}]
             options += [{"label": w.label, "correct": False, "goto": f"wrong_{ci}_{oi}"} for oi, w in enumerate(c.wrong)]
             rot = int(sid(c.prompt)[:2], 16) % len(options)  # the right answer is not always first
@@ -478,11 +479,14 @@ def assemble(plan: Plan, sp: Screenplay, cast: CastDesign, sets: SetDesign, meta
                              "beats": [{"shot": "wide"}], "ending": {"kind": "victory", "title": sp.victory_title, "text": sp.victory_text}}  # fmt: skip
     # Wrong branches play from the state at their choice point.
     final_owner, final_seated, final_pos, final_loc = dict(ch.owner), dict(ch.seated), dict(ch.pos), ch.location
-    for ci, place, cast_ids, owner, seated, pos in branch_states:
+    for ci, place, cast_ids, owner, seated, pos, revealed in branch_states:
         c = plan.choices[ci]
         for oi in range(len(c.wrong)):
             wb = next((w for w in sp.wrong_branches if w.choice == ci and w.option == oi), None)
             ch.owner, ch.seated, ch.pos, ch.location = dict(owner), dict(seated), dict(pos), place
+            # What was revealed by the choice point, not what the right path revealed later.
+            for oid, o in objects.items():
+                o["_revealed"] = oid in revealed
             marks = ch.cast_marks(cast_ids, place)
             fake_scene = type("S", (), {"place": place, "beats": wb.beats if wb else []})
             beats = ch.scene(fake_scene, marks)[1:]  # same place: no re-establishing shot

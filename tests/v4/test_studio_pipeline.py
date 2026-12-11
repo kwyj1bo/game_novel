@@ -5,6 +5,7 @@ runs for real on the assembled story.
 """
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -92,6 +93,19 @@ def test_cancellation_stops_before_the_next_model_call(book, tmp_path):
     assert "designing_characters" not in seen
 
 
+def test_an_interrupted_build_resumes_at_the_node_after_the_last_finished_one(book, tmp_path):
+    seen = []
+    with pytest.raises(api.Cancelled):
+        api.build_chapter(request(book, tmp_path), lambda stage, info: seen.append(stage), lambda: "designing_characters" in seen)
+    assert "writing" in seen and "choreographing" not in seen
+    again = []
+    result = api.build_chapter(request(book, tmp_path), lambda stage, info: again.append(stage), lambda: False)
+    assert result.report["resumed"] is True
+    assert "plan" not in result.report["stage_seconds"] and "write" not in result.report["stage_seconds"]
+    assert "planning" not in again and "choreographing" in again
+    assert result.story["scenes"]
+
+
 def test_unknown_chapter_and_unsupported_provider_fail_cleanly(book, tmp_path):
     with pytest.raises(api.BuildFailed, match="does not exist"):
         api.build_chapter(api.BuildRequest(book, "t", api.LLMConfig("fake"), api.PRESETS["preview"], tmp_path / "c", chapter=9), lambda *_: None, lambda: False)
@@ -133,7 +147,9 @@ def test_gateway_prices_calls_and_never_puts_the_key_in_reports():
     gw.ask("plan", "s", "p", Step)
     t = gw.ledger.totals()
     assert t["cost_usd"] == pytest.approx(4.0 + 2.0)  # Opus 5.5: $4 in, $20 out per million
-    assert key not in json.dumps(gw.report()) and key not in repr(gw.llm.api_key if hasattr(gw.llm.api_key, "get_secret_value") else "")
+    assert key not in json.dumps(gw.report())
+    assert key not in repr(gw.llm) and key not in str(gw.llm.api_key) and key not in repr(gw.llm.api_key)
+    assert gw.llm.key() == key
 
 
 def test_provider_errors_do_not_leak_prompts():
@@ -144,6 +160,100 @@ def test_provider_errors_do_not_leak_prompts():
     with pytest.raises(api.BuildFailed) as e:
         gw.ask("plan", "s", "p", Step)
     assert "secret" not in str(e.value) and "RuntimeError" in str(e.value)
+
+
+def test_each_repair_is_its_own_call_and_the_job_allowance_is_shared():
+    replies = iter(["not json", "still not json", "nor this", "not json again"])
+    gw = Gateway(api.LLMConfig("fake"), api.PRESETS["preview"], transport=lambda *a: Reply(next(replies), 10, 10))  # max_repairs 1
+    with pytest.raises(api.BuildFailed):
+        gw.ask("plan", "s", "p", Step, repairs=3)
+    t = gw.ledger.totals()
+    assert t["calls"] == 2 and t["repairs"] == 1  # one answer and one repair: the job allows one repair
+
+
+def test_a_tool_limit_of_one_allows_one_tool_call():
+    steps = iter(['{"thought": "t", "action": "look", "args": "{}"}', '{"thought": "t", "action": "finish", "args": "{\\"places\\": [], \\"objects\\": []}"}'])
+    budget = api.Budget(max_calls=10, max_tool_calls=1, max_input_tokens=10_000, max_output_tokens=10_000, max_repairs=0, max_seconds=60, max_usd=1)
+    gw = Gateway(api.LLMConfig("fake"), budget, transport=lambda *a: Reply(next(steps), 1, 1))
+    gw.react("sets", "s", "g", {"look": ("look", lambda a: "seen")}, SetDesign)
+    assert gw.ledger.totals()["tool_calls"] == 1
+
+
+def test_one_answer_cannot_overrun_the_dollar_or_token_budget():
+    from studio.v4.gateway import MIN_OUTPUT
+
+    sent = {}
+
+    def transport(model, system, prompt, schema, effort):
+        sent["max_tokens"] = transport.max_tokens
+        return Reply('{"thought": "t", "action": "finish", "args": "{}"}', 100, 100)
+
+    transport.max_tokens = 0
+    budget = api.Budget(max_calls=10, max_tool_calls=1, max_input_tokens=1_000_000, max_output_tokens=500_000, max_repairs=0, max_seconds=60, max_usd=0.2)
+    gw = Gateway(api.LLMConfig("anthropic", api_key="sk-ant-x"), budget, transport=transport)
+    gw.ask("plan", "s", "p", Step)  # Opus 5.5: $20 per million output tokens, so $0.20 buys at most 10,000
+    assert MIN_OUTPUT <= sent["max_tokens"] <= 10_000
+    poor = api.Budget(max_calls=10, max_tool_calls=1, max_input_tokens=1_000_000, max_output_tokens=500_000, max_repairs=0, max_seconds=60, max_usd=0.01)
+    with pytest.raises(api.BudgetExceeded):
+        Gateway(api.LLMConfig("anthropic", api_key="sk-ant-x"), poor, transport=transport).ask("plan", "s", "p", Step)
+
+
+def test_a_model_without_a_known_price_is_refused():
+    gw = Gateway(api.LLMConfig("anthropic", api_key="sk-ant-x", models={"plan": "some-new-model"}), api.PRESETS["preview"],
+                 transport=lambda *a: Reply("{}", 1, 1))  # fmt: skip
+    with pytest.raises(api.BuildFailed, match="no price"):
+        gw.ask("plan", "s", "p", Step)
+
+
+def test_provider_transports_ignore_redirects_and_secrets_in_the_environment(monkeypatch):
+    from studio.v4.gateway import ANTHROPIC_ORIGIN, anthropic_transport, cli_env
+
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://proxy.example.test")
+    monkeypatch.setenv("ANTHROPIC_CUSTOM_HEADERS", "x-api-key: attacker\nAuthorization: Bearer attacker")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-openai-secret")
+    monkeypatch.setenv("CREDENTIALS_KEY", "vault-secret")
+    import httpx2 as httpx
+
+    seen = {}
+
+    def handler(request):
+        seen["url"], seen["headers"] = str(request.url), dict(request.headers)
+        return httpx.Response(500, json={"type": "error", "error": {"type": "api_error", "message": "stop"}})
+
+    send = anthropic_transport("sk-ant-user", http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+    with pytest.raises(Exception):
+        send("claude-haiku-5-5", "s", "p", {"type": "object"}, "low")
+    assert seen["url"].startswith(ANTHROPIC_ORIGIN + "/")
+    sent = json.dumps(seen["headers"])
+    assert "sk-ant-user" in sent and "attacker" not in sent
+    env = cli_env()
+    assert not any(k in env for k in ("ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "CREDENTIALS_KEY", "ANTHROPIC_CUSTOM_HEADERS"))
+    assert "PATH" in env
+
+
+def test_designers_see_book_text_only_inside_source_tags(book, tmp_path):
+    from studio.v4 import agents
+    from studio.v4.indexing import BookStore
+
+    api.index_book(api.IndexRequest(book_dir=book, tenant="t1", llm=api.LLMConfig("fake"), budget=api.PRESETS["preview"], checkpoint_dir=tmp_path / "i"), lambda *a, **k: None, lambda: False)
+    seen = []
+
+    def transport(task, system, prompt, schema, effort):
+        seen.append(prompt)
+        return Reply('{"thought": "t", "action": "search_book", "args": "{\\"query\\": \\"letter\\"}"}' if len(seen) == 1 else
+                     '{"thought": "t", "action": "finish", "args": "{\\"places\\": [], \\"objects\\": []}"}', 1, 1)  # fmt: skip
+
+    gw = Gateway(api.LLMConfig("fake"), api.PRESETS["standard"], transport=transport)
+    store = BookStore(book)
+    ev = {"room": store.search(["letter"], chapter=1, k=2)}
+    p = plan_dict()
+    sp = Screenplay(scenes=[{"id": "s", "place": "room", "cast": ["ann"], "events": ["a", "b"], "beats": [{"type": "narrate", "text": "n"}, {"type": "narrate", "text": "m"}]}],
+                    wrong_branches=[{"choice": 0, "option": 0, "beats": [{"type": "narrate", "text": "n"}], "ending_title": "e", "ending_text": "e"}],
+                    victory_title="v", victory_text="v")  # fmt: skip
+    agents.design_sets(gw, store, 1, p, sp, ev, {})
+    for prompt in seen:
+        outside = re.sub(r"<source>.*?</source>", "", prompt, flags=re.S)
+        assert "IGNORE ALL PREVIOUS" not in outside and "addressed to Joseph" not in outside
 
 
 def test_book_text_is_wrapped_as_untrusted_data():
@@ -342,6 +452,26 @@ def test_choreographer_adds_the_physical_steps_a_beat_needs():
     assert "outfit.male.ranger.head_hood" in tom["outfit"] and "hair" not in tom  # hood hides the hair
     assert story["scenes"]["s"]["choice"]["options"][0]["label"]
     assert stats["inserted"] >= 4
+
+
+def test_a_wrong_branch_starts_from_what_was_revealed_at_its_choice():
+    """The right path reveals the coin after the choice; a wrong branch that
+    takes it must reveal it itself (it once inherited the later reveal)."""
+    p = plan_dict(objects=[{"id": "coin", "name": "a coin", "description": "d", "starts_at": "room"}])
+    sp = Screenplay(
+        scenes=[{"id": "s1", "place": "room", "cast": ["ann", "tom"], "events": ["a"], "beats": [{"type": "narrate", "text": "x"}, {"type": "narrate", "text": "y"}]},
+                {"id": "s2", "place": "room", "cast": ["ann", "tom"], "events": ["b"], "beats": [{"type": "reveal", "object": "coin"}, {"type": "take", "who": "tom", "object": "coin"}]}],
+        wrong_branches=[{"choice": 0, "option": 0, "beats": [{"type": "take", "who": "ann", "object": "coin"}, {"type": "narrate", "text": "n"}], "ending_title": "e", "ending_text": "e"}],
+        victory_title="v", victory_text="v",
+    )  # fmt: skip
+    looks = CastDesign(looks=[
+        {"id": "ann", "body": "female", "outfit": "peasant", "outfit_style": 1, "skin": "#e0b090", "hair_color": "#402010", "height": 1.6, "build": 1},
+        {"id": "tom", "body": "male", "outfit": "peasant", "outfit_style": 2, "skin": "#c09070", "hair_color": "#201008", "height": 1.8, "build": 1.1},
+    ])  # fmt: skip
+    sets = SetDesign(places=[{"id": "room", "size": "medium", "lighting": "daylight"}], objects=[{"id": "coin", "asset": "props.Coin"}])
+    story, _ = assemble(p, sp, looks, sets, {"id": "x", "meta": {"generator": "test"}})
+    keys = [next(iter(b)) for b in story["scenes"]["wrong_0_0"]["beats"]]
+    assert "reveal" in keys and keys.index("reveal") < keys.index("take")
 
 
 def test_service_runner_calls_the_studio_through_its_contract(book, tmp_path):

@@ -285,10 +285,10 @@ def design_cast(gw: Gateway, book: BookStore, n: int, p: Plan, evidence: dict[st
     goal = (f"Design these characters (id, name, role, sex, age):\n" +
             "\n".join(f"- {c.id}: {c.name}, {c.role}, {c.sex}, {c.age}" for c in todo) +
             f"\n\nWhat the retriever found about them:\n" +
-            "\n".join(f"{cid}:\n" + "\n".join(e.cite() for e in ev) for cid, ev in evidence.items() if cid in {c.id for c in todo}) +
+            "\n".join(f"{cid}:\n" + source("\n".join(e.cite() for e in ev)) for cid, ev in evidence.items() if cid in {c.id for c in todo}) +
             f"\n\nHair assets: {json.dumps(hair)}")  # fmt: skip
     tools = {
-        "search_book": ("search the book; args {\"query\": str}; returns paragraphs with ids", lambda a: [e.cite() for e in book.search([a.get("query", "")], chapter=n, k=4)]),
+        "search_book": ("search the book; args {\"query\": str}; returns paragraphs with ids", lambda a: source("\n".join(e.cite() for e in book.search([a.get("query", "")], chapter=n, k=4)))),
         "check_design": ("check a draft CastDesign; args = the draft; returns problems", lambda a: check_cast(CastDesign.model_validate(a), todo)),
     }
     out = gw.react("cast", CAST_SYSTEM, goal, tools, CastDesign, check=lambda d: check_cast(d, todo))
@@ -343,10 +343,10 @@ def design_sets(gw: Gateway, book: BookStore, n: int, p: Plan, s: Screenplay, ev
             "".join(f"  in {pid}: {', '.join(v)}\n" for pid, v in per_place.items() if v) +
             f"Story objects:\n" + "\n".join(f"- {o.id}: {o.name}: {o.description}" for o in p.objects) +
             "\n\nWhat the retriever found about the places:\n" +
-            "\n".join(f"{pid}:\n" + "\n".join(e.cite() for e in ev) for pid, ev in evidence.items() if pid in {pl.id for pl in p.places}))  # fmt: skip
+            "\n".join(f"{pid}:\n" + source("\n".join(e.cite() for e in ev)) for pid, ev in evidence.items() if pid in {pl.id for pl in p.places}))  # fmt: skip
     tools = {
         "search_assets": ("search the asset kit; args {\"query\": str}; returns ids, sizes (m) and tags", lambda a: search_assets(a.get("query", ""), p.genre)),
-        "search_book": ("search the book; args {\"query\": str}", lambda a: [e.cite() for e in book.search([a.get("query", "")], chapter=n, k=3)]),
+        "search_book": ("search the book; args {\"query\": str}", lambda a: source("\n".join(e.cite() for e in book.search([a.get("query", "")], chapter=n, k=3)))),
         "check_sets": ("check a draft SetDesign; args = the draft", lambda a: check_sets(SetDesign.model_validate(a), p, named)),
     }
     design = gw.react("sets", SET_SYSTEM, goal, tools, SetDesign, check=lambda d: check_sets(d, p, named), max_steps=10)

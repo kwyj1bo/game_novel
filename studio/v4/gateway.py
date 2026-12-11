@@ -148,13 +148,27 @@ class Gateway:
         t, b = self.ledger.totals(), self.budget
         over = [
             name for name, used, cap in (
-                ("calls", t["calls"], b.max_calls), ("tool calls", t["tool_calls"] + tool_calls, b.max_tool_calls),
+                ("calls", t["calls"], b.max_calls),
                 ("input tokens", t["input_tokens"], b.max_input_tokens), ("output tokens", t["output_tokens"], b.max_output_tokens),
                 ("dollars", t["cost_usd"], b.max_usd), ("seconds", time.time() - self.ledger.started, b.max_seconds),
             ) if used >= cap
         ]  # fmt: skip
+        if tool_calls and t["tool_calls"] + tool_calls > b.max_tool_calls:
+            over.append("tool calls")
         if over:
             raise BudgetExceeded(f"budget exceeded: {', '.join(over)}", self.report())
+
+    def output_cap(self, model: str, system: str, prompt: str) -> int:
+        """The most output tokens the next request may use, so that one answer
+        cannot take the job past its output-token or dollar limit."""
+        t, b = self.ledger.totals(), self.budget
+        price_in, price_out = PRICES[model]
+        est_input = (len(system) + len(prompt)) / 3.5 * price_in / 1e6  # about 3.5 characters a token
+        by_dollars = (b.max_usd - t["cost_usd"] - est_input) / price_out * 1e6 if price_out else MAX_OUTPUT
+        cap = int(min(MAX_OUTPUT, b.max_output_tokens - t["output_tokens"], by_dollars))
+        if cap < MIN_OUTPUT:
+            raise BudgetExceeded(f"budget exceeded: too little left for one more answer ({max(cap, 0)} output tokens)", self.report())
+        return cap
 
     def report(self) -> dict:
         return {"usage": self.ledger.totals(), "budget": asdict(self.budget), "provider": self.llm.provider}
@@ -166,16 +180,17 @@ class Gateway:
         """One structured answer, repaired until it parses and passes `check`."""
         model, effort = self.model_for(task)
         repairs = self.budget.max_repairs if repairs is None else repairs
-        call = Call(task, model)
-        self.ledger.calls.append(call)
         text, answer, errors = None, None, []
         for attempt in range(repairs + 1):
+            if attempt and self.ledger.totals()["repairs"] >= self.budget.max_repairs:
+                break  # the job's repair allowance is spent
             ask = prompt if attempt == 0 else (
                 f"{prompt}\n\nYour previous answer:\n{text}\n\nIt has these problems. Answer again, in full, with them fixed:\n- "
                 + "\n- ".join(errors[:25])
             )
-            if attempt:
-                call.repairs += 1
+            # Every attempt is its own call in the ledger, so call limits count real requests.
+            call = Call(task, model, repairs=1 if attempt else 0)
+            self.ledger.calls.append(call)
             text = self._send(call, model, system, ask, schema, effort, fresh=attempt > 0)
             try:
                 answer = schema.model_validate_json(_json_part(text))
@@ -185,6 +200,7 @@ class Gateway:
             if not errors:
                 return answer
         call.ok = False
+        repairs = sum(1 for c in self.ledger.calls if c.task == task and c.repairs)
         if answer is not None:
             log.warning("%s: %d problems left after repairs", task, len(errors))
             self.unresolved.setdefault(task, []).extend(errors[:10])
@@ -197,9 +213,13 @@ class Gateway:
         key = hashlib.sha256(json.dumps([model, system, prompt, js], sort_keys=True).encode()).hexdigest()[:32]
         hit = self.cache_dir / f"{key}.json" if self.cache_dir else None
         if hit and hit.exists():
-            call.cached = not fresh and call.repairs == 0
+            call.cached = True
             return json.loads(hit.read_text())["text"]
         self.check_budget()
+        if not self.fake and model not in PRICES:
+            raise BuildFailed(f"{call.task}: no price is known for model {model!r}, so its cost cannot be limited", self.report())
+        if hasattr(self.transport, "max_tokens"):
+            self.transport.max_tokens = self.output_cap(model, system, prompt)
         t0 = time.time()
         try:
             reply = self.transport(model, system, prompt, js, effort) if not self.fake else self.transport(call.task, system, prompt, js, effort)
@@ -263,7 +283,9 @@ class Gateway:
                 observation = tools[step.action][1](args if isinstance(args, dict) else {})
             except Exception as e:  # a bad tool call is an observation, not a crash
                 observation = {"error": f"{type(e).__name__}: {str(e)[:160]}"}
-            obs = json.dumps(observation, ensure_ascii=False)[:2500]
+            obs = json.dumps(observation, ensure_ascii=False)
+            if len(obs) > 4000:  # cut long observations, but never leave a <source> block open
+                obs = obs[:4000] + ("…</source>" if obs[:4000].count("<source>") > obs[:4000].count("</source>") else "…")
             transcript.append(f"[{step_no + 1}] thought: {step.thought[:200]}\n    {step.action}({step.args[:200]}) -> {obs}")
         raise BuildFailed(f"{task}: agent did not finish ({last_errors[:3]})", self.report())
 
@@ -281,6 +303,10 @@ def _json_part(text: str) -> str:
     start, end = text.find("{"), text.rfind("}")
     return text[start:end + 1] if start >= 0 and end > start else text
 
+
+ANTHROPIC_ORIGIN = "https://api.anthropic.com"
+MAX_OUTPUT = 32000  # output tokens one answer may use at most
+MIN_OUTPUT = 2048  # below this, an answer would be cut off: stop instead
 
 UNSUPPORTED = {"maxLength", "minLength", "pattern", "maxItems", "minimum", "maximum", "default", "title", "format", "exclusiveMinimum", "exclusiveMaximum"}
 
@@ -322,17 +348,25 @@ def make_transport(llm: LLMConfig) -> Transport:
     raise BuildFailed(f"the cinematic studio does not support provider {llm.provider!r}")
 
 
-def anthropic_transport(key: str) -> Transport:
+def anthropic_transport(key: str, http_client=None) -> Transport:
     if not key:
         raise BuildFailed("no API key for the anthropic provider")
     import anthropic
 
-    client = anthropic.Anthropic(api_key=key, max_retries=2, timeout=600)
+    # A fixed origin, and no headers from the environment: ANTHROPIC_BASE_URL or
+    # ANTHROPIC_CUSTOM_HEADERS on a worker must not redirect a user's key.
+    env_headers = [line.split(":", 1)[0].strip() for line in os.environ.get("ANTHROPIC_CUSTOM_HEADERS", "").split("\n") if ":" in line]
+    # Headers from the environment are removed (Omit), except credential headers,
+    # which carry the user's own key whatever the environment said.
+    credential = {"authorization": f"Bearer {key}", "x-api-key": key}
+    overrides = {h: credential.get(h.lower(), anthropic.Omit()) for h in env_headers if h}
+    client = anthropic.Anthropic(api_key=key, base_url=ANTHROPIC_ORIGIN, max_retries=2, timeout=600, http_client=http_client,
+                                 default_headers=overrides)  # fmt: skip
 
     def send(model, system, prompt, schema, effort) -> Reply:
         # Stable system prompt first, marked for caching (repeated across a build).
         with client.messages.stream(
-            model=model, max_tokens=32000,
+            model=model, max_tokens=send.max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": prompt}],
             output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
@@ -344,6 +378,7 @@ def anthropic_transport(key: str) -> Transport:
         u = r.usage
         return Reply(text, u.input_tokens + (u.cache_creation_input_tokens or 0), u.output_tokens, u.cache_read_input_tokens or 0)
 
+    send.max_tokens = MAX_OUTPUT  # set by the gateway before each request
     return send
 
 
@@ -351,6 +386,15 @@ def claude_code_bin() -> str | None:
     if p := os.environ.get("STUDIO_CLAUDE_BIN"):
         return p
     return shutil.which("claude")
+
+
+# What the Claude Code CLI needs to find itself and its sign-in, and nothing else:
+# no API keys, vault keys or service secrets from the worker's environment.
+CLI_ENV = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR", "TERM"}
+
+
+def cli_env() -> dict[str, str]:
+    return {k: v for k, v in os.environ.items() if k in CLI_ENV or (k.startswith(("CLAUDE_CONFIG", "XDG_")))}
 
 
 def cli_transport() -> Transport:
@@ -363,7 +407,7 @@ def cli_transport() -> Transport:
         args = [path, "-p", "--output-format", "json", "--json-schema", json.dumps(schema), "--system-prompt", system,
                 "--tools", "", "--no-session-persistence", "--strict-mcp-config", "--disable-slash-commands",
                 "--model", model, "--effort", effort]  # fmt: skip
-        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # use the subscription, never a key
+        env = cli_env()  # the subscription's own sign-in; no keys or secrets from this process
         with tempfile.TemporaryDirectory() as cwd:
             r = subprocess.run(args, input=prompt, capture_output=True, text=True, timeout=1800, cwd=cwd, env=env)
         if r.returncode != 0:
