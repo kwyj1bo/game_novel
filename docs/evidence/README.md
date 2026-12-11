@@ -87,7 +87,7 @@ This suite found three bugs that unit tests could not, because they use a mock `
 
 ## Code review by Codex
 
-Codex (GPT-6.2 Sol, high reasoning effort) reviewed the branch read-only on 2026-12-12. It reported 16 findings and verified each by reading the code. All 16 were fixed, each with a regression test or a check:
+Codex (GPT-6.2 Sol, high reasoning effort) reviewed the branch read-only on 2026-12-12. It reported 15 findings and verified each by reading the code. All 15 were fixed, each with a regression test or a check:
 
 | Area | Finding | Fix |
 | --- | --- | --- |
