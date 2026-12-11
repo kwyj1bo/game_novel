@@ -95,6 +95,8 @@ interface WorldState {
   owner: Map<string, string | null>;
   hidden: Map<string, boolean>;
   seated: Set<string>;
+  // Where an object nobody holds lies; null: it has no place and is drawn everywhere.
+  place: Map<string, string | null>;
 }
 
 // Follows every path through the story with the world state (who holds which
@@ -110,14 +112,32 @@ function checkContinuity(story: Story): ValidationIssue[] {
     owner: new Map(Object.entries(objects).map(([id, o]) => [id, o.owner ?? null])),
     hidden: new Map(Object.entries(objects).map(([id, o]) => [id, o.hidden])),
     seated: new Set(),
+    place: new Map(Object.entries(objects).map(([id, o]) => [id, o.place ?? null])),
   };
   const visit = (id: string, st: WorldState, depth: number, prevLocation: string | null) => {
     const scene = story.scenes[id];
     if (!scene || depth > 200) return;
-    const w: WorldState = { owner: new Map(st.owner), hidden: new Map(st.hidden), seated: new Set(prevLocation === scene.location ? st.seated : []) };
+    const w: WorldState = { owner: new Map(st.owner), hidden: new Map(st.hidden), seated: new Set(prevLocation === scene.location ? st.seated : []), place: new Map(st.place) };
+    const present = new Set(Object.keys(scene.cast));
+    // An object can be targeted only where it is: in the hand of someone on
+    // stage, or lying in this location (the stage cannot find it elsewhere).
+    const reachable = (o: string) => {
+      const holder = w.owner.get(o);
+      if (holder) return present.has(holder);
+      const at = w.place.get(o);
+      return at === null || at === undefined || at === scene.location;
+    };
     const step = (b: Beat, path: string) => {
       if ("together" in b) return b.together.forEach((x, i) => step(x, `${path}.together[${i}]`));
       const known = (o: string) => o in objects;
+      if ("spawn" in b) present.add(b.spawn);
+      for (const key of ["to", "target", "on", "at", "take"] as const) {
+        const t = (b as Record<string, unknown>)[key];
+        if (typeof t === "string" && known(t) && !reachable(t)) {
+          const holder = w.owner.get(t);
+          report(id, `${path}: "${t}" is not here (${holder ? `${holder} holds it and is not on stage` : `it lies in ${w.place.get(t)}`})`);
+        }
+      }
       if ("take" in b && known(b.take)) {
         const holder = w.owner.get(b.take);
         if (holder && holder !== b.actor) report(id, `${path}: ${b.actor} takes "${b.take}" but ${holder} is holding it (use give)`);
@@ -132,6 +152,7 @@ function checkContinuity(story: Story): ValidationIssue[] {
       if ("put" in b && known(b.put)) {
         if (!w.owner.get(b.put)) report(id, `${path}: "${b.put}" is put down but nobody holds it`);
         w.owner.set(b.put, null);
+        w.place.set(b.put, scene.location);
       }
       if ("reveal" in b && known(b.reveal)) w.hidden.set(b.reveal, false);
       if ("hide" in b && known(b.hide)) w.hidden.set(b.hide, true);

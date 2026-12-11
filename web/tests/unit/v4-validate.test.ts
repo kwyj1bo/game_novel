@@ -54,6 +54,18 @@ describe("V4 validation", () => {
     expect(check(tiny([{ reveal: "coin" }, { move: "ann", to: "coin" }, { look: "tom", at: "coin" }]))).toEqual([]);
   });
 
+  it("finds a walk to an object that lies in another room", () => {
+    const story = tiny([{ move: "ann", to: "coin" }]);
+    story.objects.coin = { asset: "props.Coin", name: "a coin", place: "cellar", at: "center" };
+    expect(check(story).join()).toMatch(/"coin" is not here \(it lies in cellar\)/);
+  });
+
+  it("finds an object targeted while its holder is off stage", () => {
+    const story = tiny([{ look: "ann", at: "coin" }]);
+    story.objects.coin = { asset: "props.Coin", name: "a coin", owner: "mother" };
+    expect(check(story).join()).toMatch(/mother holds it and is not on stage/);
+  });
+
   it("finds an object taken while it is still hidden", () => {
     expect(check(tiny([{ take: "coin", actor: "ann" }])).join()).toMatch(/hidden/);
   });

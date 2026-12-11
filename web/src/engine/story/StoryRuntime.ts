@@ -40,7 +40,34 @@ export class StoryRuntime {
 
   async start(opts: { skipTitle?: boolean; from?: string } = {}): Promise<void> {
     if (!opts.skipTitle) await this.hud.showTitle(this.story);
-    await this.playFrom(opts.from ?? this.story.start, { fresh: true });
+    const from = opts.from ?? this.story.start;
+    // Resuming a saved game: replay the right path up to the saved scene
+    // instantly, so objects, seats and hairstyles are as the player left them.
+    const before = this.pathTo(from);
+    for (const [i, id] of before.entries()) {
+      try {
+        await this.director.playScene(this.story.scenes[id], { instant: true, fresh: i === 0 });
+      } catch (e) {
+        if (e instanceof Aborted) return;
+        throw e;
+      }
+    }
+    await this.playFrom(from, { fresh: before.length === 0 });
+  }
+
+  // The scenes on the right path from the start up to (not including) `target`;
+  // empty when `target` is the start or is not on the right path.
+  pathTo(target: string): string[] {
+    const path: string[] = [];
+    const seen = new Set<string>();
+    let id: string | undefined = this.story.start;
+    while (id && id !== target && !seen.has(id)) {
+      seen.add(id);
+      path.push(id);
+      const scene: Story["scenes"][string] | undefined = this.story.scenes[id];
+      id = scene?.goto ?? scene?.choice?.options.find((o) => o.correct)?.goto;
+    }
+    return id === target ? path : [];
   }
 
   // Runs scenes until the player quits out of an ending screen (which loops back here).

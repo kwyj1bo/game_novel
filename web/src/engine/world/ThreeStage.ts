@@ -158,6 +158,7 @@ export class ThreeStage implements Stage {
     a.face(this.location?.wide.pos ?? new THREE.Vector3(0, 0, 10), true);
     this.actors.set(id, a);
     this.scene.add(a.root);
+    if (this.hairOf.has(id) && a instanceof RiggedActor) void a.setHair(this.hairOf.get(id) ?? null);
     // Objects this actor already holds go to their hand; again once a rigged
     // actor's skeleton has loaded, because the hand bone exists only then.
     const holdOwned = () => {
@@ -207,6 +208,9 @@ export class ThreeStage implements Stage {
 
   perform(id: string, use: string, hold: boolean, instant: boolean, target?: Target): Promise<void> {
     const a = this.need(id);
+    // Using an object one holds brings it out: it becomes the one in the hand.
+    const held = typeof target === "string" ? this.objects.get(target) : undefined;
+    if (held && held.owner === id && !held.hidden) this.attachToHand(held.node, a);
     if (a instanceof RiggedActor) {
       a.attention = target !== undefined ? this.targetPoint(target) : null;
       if (target !== undefined && !this.isSelf(id, target)) a.face(this.floorPoint(target), instant);
@@ -252,8 +256,15 @@ export class ThreeStage implements Stage {
     if (a instanceof RiggedActor) a.setEmotion(emotion as Emotion, instant);
   }
 
+  // The current hairstyle of each actor who was restyled: a haircut lasts when
+  // the actor is recreated in the next room, and "Try again" puts it back.
+  private hairOf = new Map<string, string | null>();
+  private hairAtStart = new Map<string, string | null>();
+
   async restyle(id: string, hair: string | null): Promise<void> {
     const a = this.need(id);
+    if (!this.hairAtStart.has(id)) this.hairAtStart.set(id, a instanceof RiggedActor ? a.spec.rigged?.hair ?? null : null);
+    this.hairOf.set(id, hair);
     if (a instanceof RiggedActor) await a.setHair(hair);
   }
 
@@ -310,6 +321,7 @@ export class ThreeStage implements Stage {
   private restoreObjectsInPlace(): void {
     for (const [id, o] of this.objects) {
       const spec = this.objectSpecs[id];
+      o.node.visible = !o.hidden;
       if (o.owner) {
         const holder = this.actors.get(o.owner);
         if (holder) this.attachToHand(o.node, holder);
@@ -322,7 +334,6 @@ export class ThreeStage implements Stage {
         o.node.position.copy(this.floorPoint(spec.at)).setY(spec.y);
         o.node.rotation.set(0, spec.yaw, 0);
       } else o.node.removeFromParent();
-      o.node.visible = !o.hidden;
     }
   }
 
@@ -330,9 +341,15 @@ export class ThreeStage implements Stage {
     return Array.isArray(t) || !!this.mark(t) || this.actors.has(t);
   }
 
+  // One object shows in a hand at a time: the last one taken or used. The
+  // others stay owned (and in the hand) but out of sight, as if pocketed.
   private attachToHand(node: THREE.Object3D, actor: Actor): void {
     const hand = actor.socket("hand_r");
     hand.add(node);
+    for (const o of this.objects.values()) {
+      if (o.node === node) o.node.visible = !o.hidden;
+      else if (o.node.parent === hand) o.node.visible = false;
+    }
     const s = hand.getWorldScale(new THREE.Vector3()).x || 1;
     node.scale.setScalar(1 / s);
     node.position.set(0.09 / s, 0.02 / s, 0);
@@ -340,11 +357,20 @@ export class ThreeStage implements Stage {
   }
 
   snapshotObjects(): unknown {
-    return [...this.objects].map(([id, o]) => [id, o.owner, o.hidden, o.node.userData.placedAt ? [o.node.userData.placedAt, ...o.node.position.toArray()] : null] as const);
+    const objects = [...this.objects].map(([id, o]) => [id, o.owner, o.hidden, o.node.userData.placedAt ? [o.node.userData.placedAt, ...o.node.position.toArray()] : null] as const);
+    return { objects, hair: [...this.hairOf] };
   }
 
   restoreObjects(snapshot: unknown): void {
-    for (const [id, owner, hidden, placed] of snapshot as [string, string | null, boolean, [string, number, number, number] | null][]) {
+    const snap = snapshot as { objects: [string, string | null, boolean, [string, number, number, number] | null][]; hair: [string, string | null][] };
+    const hair = new Map(snap.hair);
+    for (const id of new Set([...this.hairOf.keys(), ...hair.keys()])) {
+      const want = hair.has(id) ? hair.get(id)! : this.hairAtStart.get(id) ?? null;
+      const a = this.actors.get(id);
+      if (a instanceof RiggedActor && want !== (this.hairOf.has(id) ? this.hairOf.get(id) : this.hairAtStart.get(id) ?? null)) void a.setHair(want);
+    }
+    this.hairOf = hair;
+    for (const [id, owner, hidden, placed] of snap.objects) {
       const o = this.objects.get(id);
       if (!o) continue;
       o.owner = owner;
@@ -422,7 +448,7 @@ export class ThreeStage implements Stage {
     if (o) {
       const giver = this.need(from);
       const taker = this.need(to);
-      if (!o.node.parent) this.attachToHand(o.node, giver);
+      if (!o.node.parent || !o.node.visible) this.attachToHand(o.node, giver);
       if (!instant) {
         const start = o.node.getWorldPosition(new THREE.Vector3());
         this.scene.attach(o.node);
@@ -601,6 +627,12 @@ export class ThreeStage implements Stage {
     // A world object: the floor below it, wherever it is (in a hand or on a table).
     const o = this.objects.get(t);
     if (o?.node.parent) return o.node.getWorldPosition(new THREE.Vector3()).setY(0);
+    // A known object that is not in this room (the validator reports it): look
+    // at the room's centre rather than stop the film.
+    if (o) {
+      console.warn(`object "${t}" is not in this room`);
+      return this.mark("center")?.clone() ?? new THREE.Vector3();
+    }
     throw new Error(`cannot resolve target "${t}"`);
   }
 
