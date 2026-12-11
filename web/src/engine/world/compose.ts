@@ -81,6 +81,10 @@ const PRESETS: Record<Lighting, LightPreset> = {
 };
 
 const WALL_H = 3.12;
+// The sky seen through an interior's windows, by lighting.
+const WINDOW_VIEW: Record<Lighting, string> = {
+  warm_interior: "#cfe0f0", candlelit: "#1a2238", daylight: "#bcd8f2", overcast: "#c9d0d8", dusk: "#f0a878", moonlit: "#1c2a4c", modern_indoor: "#d8e6f2",
+};
 const OPENABLE = /Chest|Cabinet/;
 const SEG = 2;
 
@@ -175,7 +179,13 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
           const a = isDoor ? spec.wallDoor : windowSlots.has(i) ? spec.wallWindow ?? spec.wall : spec.wall;
           const m = get(a);
           if (m) root.add(place(m, [-w / 2 + SEG / 2 + i * SEG, -d / 2 - 0.2], 0, 0));
-          if (windowSlots.has(i) && !isDoor) practical.push(new THREE.Vector3(-w / 2 + SEG / 2 + i * SEG, 2, -d / 2 + 0.4));
+          if (windowSlots.has(i) && !isDoor) {
+            practical.push(new THREE.Vector3(-w / 2 + SEG / 2 + i * SEG, 2, -d / 2 + 0.4));
+            // What is seen through the window: an unlit panel behind the opening.
+            const view = new THREE.Mesh(new THREE.PlaneGeometry(SEG, WALL_H), new THREE.MeshBasicMaterial({ color: WINDOW_VIEW[spec.lighting], fog: false }));
+            view.position.set(-w / 2 + SEG / 2 + i * SEG, WALL_H / 2, -d / 2 - 0.55);
+            root.add(view);
+          }
         }
         const ns = Math.round(d / SEG);
         for (const side of [-1, 1]) {

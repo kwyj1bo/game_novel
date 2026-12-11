@@ -171,8 +171,9 @@ function checkScene(
   };
   const checkTarget = (t: Target | undefined, where: string) => {
     if (t === undefined || Array.isArray(t)) return;
-    // An actor who is not on stage cannot be framed or targeted.
-    if (!loc.marks.includes(t) && !present.has(t)) {
+    // An actor who is not on stage cannot be framed or targeted. World objects
+    // can be walked to, looked at and framed (the stage resolves where they are).
+    if (!loc.marks.includes(t) && !present.has(t) && !story.objects?.[t]) {
       err(`${where}: "${t}" is not a mark in ${scene.location} or an actor on stage`);
     }
   };

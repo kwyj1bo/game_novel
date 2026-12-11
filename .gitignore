@@ -8,3 +8,4 @@ node_modules/
 library/
 docs/*.raw.json
 .env
+/web/public/_scratch*
