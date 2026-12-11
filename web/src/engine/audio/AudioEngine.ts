@@ -1,6 +1,9 @@
 // Procedural sound: every music bed and effect is synthesized with WebAudio,
 // so the engine ships with no audio files.
 
+import type { Speaker } from "../story/ports";
+import { narratorVoice, pickVoice, voicePool, voiceSettings } from "./Voices";
+
 type Track = { stop(fade: number): void };
 
 const NOTE = (n: string) => {
@@ -21,11 +24,16 @@ export class AudioEngine {
   private track: Track | null = null;
   private trackName = "none";
   private heart: number | null = null;
+  private masterVolume = 1;
+  private musicVolume = 1;
+  private voiceVolume = 1;
+  private paused = false;
+  private disposed = false;
   enabled = true;
 
   // Must run inside a user gesture the first time.
   unlock(): void {
-    if (!this.enabled) return;
+    if (!this.enabled || this.disposed) return;
     if (!this.ctx) this.init();
     void this.ctx!.resume();
   }
@@ -33,13 +41,13 @@ export class AudioEngine {
   private init(): void {
     const ctx = (this.ctx = new AudioContext());
     this.master = ctx.createGain();
-    this.master.gain.value = 0.8;
+    this.master.gain.value = 0.8 * this.masterVolume;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14;
     comp.ratio.value = 4;
     this.master.connect(comp).connect(ctx.destination);
     this.musicBus = ctx.createGain();
-    this.musicBus.gain.value = 0.55;
+    this.musicBus.gain.value = 0.55 * this.musicVolume;
     this.sfxBus = ctx.createGain();
     this.sfxBus.gain.value = 0.9;
     this.reverb = ctx.createConvolver();
@@ -78,7 +86,54 @@ export class AudioEngine {
       if (!muted) this.unlock();
       return;
     }
-    this.master.gain.setTargetAtTime(muted ? 0 : 0.8, this.now, 0.05);
+    this.master.gain.setTargetAtTime(muted ? 0 : 0.8 * this.masterVolume, this.now, 0.05);
+  }
+
+  setVolume(channel: "master" | "music" | "voice", volume: number): void {
+    switch (channel) {
+      case "master":
+        this.masterVolume = volume;
+        if (this.ctx) this.setMuted(!this.enabled);
+        break;
+      case "music":
+        this.musicVolume = volume;
+        if (this.ctx) this.musicBus.gain.setTargetAtTime(0.55 * volume, this.now, 0.05);
+        break;
+      case "voice":
+        this.voiceVolume = volume;
+        break;
+    }
+  }
+
+  setPaused(paused: boolean): void {
+    this.paused = paused;
+    if (!this.ctx) return;
+    const change = paused ? this.ctx.suspend() : this.ctx.resume();
+    void change.catch(() => undefined);
+  }
+
+  speak(text: string, speaker: Speaker | null, mood: string | undefined, done: () => void): boolean {
+    if (!this.enabled || !this.masterVolume || !this.voiceVolume || typeof speechSynthesis === "undefined") return false;
+    const voices = speechSynthesis.getVoices();
+    const voice = speaker ? pickVoice(voicePool(voices, speaker.voice, speaker.gender), speaker.id) : narratorVoice(voices);
+    if (!voice) return false;
+    const utterance = new SpeechSynthesisUtterance(text);
+    const settings = voiceSettings(speaker?.voice ?? null, mood);
+    utterance.voice = voice;
+    Object.assign(utterance, settings, { volume: settings.volume * this.masterVolume * this.voiceVolume });
+    utterance.onend = utterance.onerror = done;
+    speechSynthesis.speak(utterance);
+    return true;
+  }
+
+  dispose(): void {
+    this.disposed = true;
+    if (!this.ctx) return;
+    this.heartbeat(false);
+    this.track?.stop(0.1);
+    this.track = null;
+    void this.ctx.close().catch(() => undefined);
+    this.ctx = null;
   }
 
   private get now(): number {
@@ -247,7 +302,7 @@ export class AudioEngine {
   }
 
   blip(voice: number): void {
-    if (!this.ctx) return;
+    if (!this.ctx || !this.voiceVolume) return;
     const f = 170 * voice * (0.92 + Math.random() * 0.16);
     const ctx = this.ctx;
     const o = ctx.createOscillator();
@@ -257,7 +312,7 @@ export class AudioEngine {
     lp.type = "lowpass";
     lp.frequency.value = 1400;
     const g = ctx.createGain();
-    this.env(g, this.now, 0.004, 0.025, 0.05);
+    this.env(g, this.now, 0.004, 0.025 * this.voiceVolume, 0.05);
     o.connect(lp).connect(g).connect(this.sfxBus);
     o.start();
     o.stop(this.now + 0.08);
@@ -269,7 +324,9 @@ export class AudioEngine {
       this.heart = null;
     }
     if (!on || !this.ctx) return;
-    const beat = () => SFX.heartbeat(this, this.now, this.sfxBus);
+    const beat = () => {
+      if (!this.paused) SFX.heartbeat(this, this.now, this.sfxBus);
+    };
     beat();
     this.heart = window.setInterval(beat, 60000 / bpm);
   }
