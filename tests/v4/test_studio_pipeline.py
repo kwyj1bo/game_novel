@@ -158,6 +158,25 @@ def test_provider_schema_is_closed_and_free_of_unsupported_keywords():
     assert js["additionalProperties"] is False
 
 
+def test_provider_schema_keeps_fields_named_like_keywords():
+    """A field called `title` is a field, not the JSON-schema keyword: every
+    required field must stay in `properties` (a live run once failed on this)."""
+
+    def walk(node):
+        if isinstance(node, dict):
+            for r in node.get("required", []):
+                assert r in node.get("properties", {}), r
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    for schema in (Plan, Screenplay, SetDesign, CastDesign, Step):
+        walk(clean_schema(schema.model_json_schema()))
+    assert "title" in clean_schema(Plan.model_json_schema())["properties"]
+
+
 def test_react_agent_reports_bad_tool_calls_as_observations():
     steps = iter([
         {"thought": "try", "action": "no_such_tool", "args": "{}"},

@@ -284,10 +284,14 @@ UNSUPPORTED = {"maxLength", "minLength", "pattern", "maxItems", "minimum", "maxi
 
 def clean_schema(schema: dict) -> dict:
     """The schema for the provider: constraints it may not support are removed
-    (pydantic still enforces them afterwards), and every object is closed."""
-    def walk(node):
+    (pydantic still enforces them afterwards), and every object is closed.
+    Keys inside `properties` are field names, never keywords: a field called
+    `title` or `format` stays."""
+    def walk(node, in_properties=False):
         if isinstance(node, dict):
-            out = {k: walk(v) for k, v in node.items() if k not in UNSUPPORTED}
+            if in_properties:
+                return {k: walk(v) for k, v in node.items()}
+            out = {k: walk(v, in_properties=(k in ("properties", "$defs"))) for k, v in node.items() if k not in UNSUPPORTED}
             if out.get("minItems", 0) > 1:
                 out["minItems"] = 1
             if out.get("type") == "object" and "properties" in out:
