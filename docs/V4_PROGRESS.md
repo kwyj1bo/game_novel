@@ -34,6 +34,7 @@ Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped 
 
 ## P3 evidence
 - [x] pytest 147 passed, vitest 88 passed, tsc clean, V4 Playwright 3 passed twice (2026-12-12). The e2e suite found 3 bugs, fixed in 38c6962d
+- [x] Codex review: 16 findings, all fixed (46fd11e5, 9e348204, 598e7bf0). After the fixes: pytest 159, vitest 91, tsc clean, V4 Playwright 3 passed
 - [~] Evaluations: narrative (LLM-judge scores before and after the rewrite), grounding and cost for Demo B are measured (docs/evidence). No animation-quality evaluation: only manual play-through
 - [~] Screenshots: V4 "after" shots in docs/evidence/screens. The "before" shots are of a copyrighted book and stay local
 - [x] README, ARCHITECTURE, GENAI_CONCEPTS, V4_REVIEW_GUIDE, DEMOS, evidence (89e98f94, c74c0035)

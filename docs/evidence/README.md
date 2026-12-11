@@ -59,7 +59,7 @@ Screenshots: `screens/demo-b-1-first-decision.jpg`, `screens/demo-b-2-after-the-
 
 Known faults seen while playing:
 
-- An actor who holds two objects shows both in the same hand (Della with the coins and the chain).
+- (Fixed in 598e7bf0) An actor who held two objects showed both in the same hand. Now only the last one taken or used shows.
 - The street scene has no buildings in the middle distance. The kit's village backdrop is far away, and some shots frame furniture rather than people.
 - The kit has no couch, mirror or stove, so stand-ins are used (a bench, cabinets).
 
@@ -67,9 +67,9 @@ Known faults seen while playing:
 
 | Suite | Command | Result (2026-12-12) |
 | --- | --- | --- |
-| Python (all) | `./venv/bin/python -m pytest tests -q` | 147 passed |
-| Studio V4 | `./venv/bin/python -m pytest tests/v4 -q` | 52 passed |
-| Web unit | `cd web && npx vitest run` | 88 passed |
+| Python (all) | `./venv/bin/python -m pytest tests -q` | 159 passed |
+| Studio V4 | `./venv/bin/python -m pytest tests/v4/test_studio_pipeline.py -q` | 31 passed |
+| Web unit | `cd web && npx vitest run` | 91 passed |
 | Type check | `cd web && npx tsc --noEmit` | no errors |
 | V4 end to end | `cd web && npm run test:e2e:v4` | 3 passed, twice in a row |
 
@@ -84,3 +84,24 @@ This suite found three bugs that unit tests could not, because they use a mock `
 - The API client called `window.fetch` unbound, so every API call in Chrome failed with "Illegal invocation".
 - The Vite dev proxy rewrote the Host header, so the server's same-origin check refused every sign-in and upload in development.
 - The fake pipeline's story had no `meta` block, so the player refused it.
+
+## Code review by Codex
+
+Codex (GPT-6.2 Sol, high reasoning effort) reviewed the branch read-only on 2026-12-12. It reported 16 findings and verified each by reading the code. All 16 were fixed, each with a regression test or a check:
+
+| Area | Finding | Fix |
+| --- | --- | --- |
+| Security | `ANTHROPIC_BASE_URL` or `ANTHROPIC_CUSTOM_HEADERS` on a worker could redirect a user's key | Fixed origin; headers from the environment removed or forced to the user's key (9e348204) |
+| Security | Owner funding trusted a self-registered email | Account ids in `OWNER_FUNDED_ACCOUNT_IDS`, local mode only (46fd11e5) |
+| Security | Deduplication ignored which credential pays | Billing identity in the deduplication key (46fd11e5) |
+| Security | An Anthropic key saved as OpenAI was sent to OpenAI on Validate | Provider and key must match (46fd11e5) |
+| Security | The Claude Code CLI inherited every secret in the worker's environment | Minimal environment (9e348204) |
+| Untrusted text | The designers saw retrieved passages outside `<source>` | Evidence and search results wrapped (9e348204) |
+| Budget | One answer could overrun the dollar budget; unknown models counted as free | `max_tokens` capped by what is left; unknown prices refused (9e348204) |
+| Budget | Repairs shared one ledger entry; a tool limit of one allowed none | One entry per request; job-wide repairs; off-by-one fixed (9e348204) |
+| Recovery | A retried worker restarted the graph from scratch | Whole checkpoint restored (46fd11e5) |
+| Story | A wrong branch inherited reveals from the right path | Reveal state snapshotted at the choice (9e348204) |
+| Engine | An object in another room passed validation, then crashed playback | Location tracking in the validator; fallback on stage (598e7bf0) |
+| Engine | A haircut was lost in the next room | Hairstyle kept as stage state and restored on retry (598e7bf0) |
+| Engine | A saved game resumed with the initial world state | The right path is replayed instantly first (598e7bf0) |
+| Tests | The resume test did not interrupt a real graph; the key-masking test checked an empty string | Real interruption test; masking tested on `LLMConfig` (9e348204) |
