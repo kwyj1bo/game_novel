@@ -76,6 +76,9 @@ export class FakeStage implements Stage {
     this.seated.delete(id);
     this.log.push(`stand:${id}`);
   }
+  async restyle(id: string, hair: string | null) {
+    this.log.push(`restyle:${id}:${hair}`);
+  }
   emote(id: string, emotion: string) {
     this.log.push(`emote:${id}:${emotion}`);
   }
