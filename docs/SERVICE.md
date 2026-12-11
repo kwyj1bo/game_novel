@@ -46,7 +46,9 @@ Server mode requires Redis and explicit secrets. It sets the session cookie's `S
 | `STORAGE_BYTES_PER_USER` | 100 MiB of original, extracted, and published data per account. |
 | `IP_RATE`, `USER_RATE`, `SESSION_SECONDS` | 600 and 300 requests per minute, with a 7-day session. Login and registration share a smaller IP bucket. |
 | `V4_PIPELINE`, `V4_PIPELINE_VERSION` | `studio` and `v4.1`. Change the pipeline version when outputs or checkpoint formats change. |
-| `OWNER_FUNDED_EMAILS` | Empty. In local mode only, a comma-separated allowlist can use the operator's `ANTHROPIC_API_KEY`. Pre-register those accounts on the local instance. |
+| `OWNER_FUNDED_ACCOUNT_IDS` | Empty. In local mode only, listed accounts can use the operator's `ANTHROPIC_API_KEY`. Sign in to each intended account, get its `id` from `GET /api/v4/auth/me`, and set the comma-separated IDs on the API and workers. |
+
+If you previously configured `OWNER_FUNDED_EMAILS`, replace it with `OWNER_FUNDED_ACCOUNT_IDS`.
 
 ## API
 
@@ -71,7 +73,7 @@ All routes below start with `/api/v4`. Use the session cookie returned by regist
 
 Generation modes are `cinematic`, `deterministic`, and `experimental`. Cinematic uses the V4 studio and requires a finished index. Deterministic uses the existing rule pipeline with parsed chapters and makes no model calls. Experimental uses the legacy AI studio with supported Anthropic models. Presets are `preview`, `standard`, and `cinematic`. They set different limits for model-assisted jobs.
 
-The service assigns a credential to each new job. If a request omits the ID, it selects among the account's credentials. The same account, book, chapter, mode, preset, and pipeline version return the existing active or ready job. A failed or cancelled job can be submitted again. If the index fails, correct the cause and upload the book again.
+The service assigns a credential to each new job. If a request omits the ID, it selects among the account's credentials and falls back to owner funding for eligible local accounts. The same account, book, chapter, mode, preset, pipeline version, and billing identity return the existing active or ready job. The billing identity is the selected credential ID or owner funding. A failed or cancelled job can be submitted again. If the index fails, correct the cause and upload the book again.
 
 ## Security and data handling
 

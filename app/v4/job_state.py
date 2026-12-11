@@ -22,20 +22,18 @@ class JobState:
     def enqueue(self, conn, user, book_id, *, chapter=None, mode="cinematic", preset="standard", credential_id=None):
         kind = "index_book" if chapter is None else "build_chapter"
         version = self.settings.pipeline_version
-        scope = [user.id, book_id, chapter, mode, preset, version]
-        key = hashlib.sha256(json_bytes(scope)).hexdigest()
-        experimental = mode == "experimental"
-        chosen = None
-        if credential_id is not None:
-            chosen = self.vault.choose(conn, user, credential_id, experimental=experimental)
-        previous = conn.execute(select(jobs).where(jobs.c.idempotency_key == key)).one_or_none()
-        if previous is not None:
-            return previous
         try:
-            if credential_id is None:
-                chosen = self.vault.choose(conn, user, None, experimental=experimental)
+            chosen = self.vault.choose(conn, user, credential_id, experimental=mode == "experimental")
         except MissingCredential:
             raise HTTPException(409, "Add a credential before starting a job") from None
+        scope = [user.id, book_id, chapter, mode, preset, version]
+        key = hashlib.sha256(json_bytes([*scope, chosen or "owner"])).hexdigest()
+        legacy_key = hashlib.sha256(json_bytes(scope)).hexdigest()
+        previous = conn.execute(select(jobs).where(
+            jobs.c.idempotency_key.in_((key, legacy_key)), jobs.c.credential_id == chosen,
+        ).order_by(jobs.c.created_at, jobs.c.id).limit(1)).one_or_none()
+        if previous is not None:
+            return previous
         self.check_quota(conn, user.id)
         job = conn.execute(insert(jobs).values(
             id=new_id(), owner_id=user.id, book_id=book_id, chapter=chapter, type=kind,

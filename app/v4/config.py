@@ -24,7 +24,7 @@ class Settings:
     s3_endpoint_url: str | None = None
     secret_key: str = field(default=LOCAL_SECRET, repr=False)
     credentials_key: str = field(default=LOCAL_CREDENTIALS, repr=False)
-    owner_funded_emails: frozenset[str] = frozenset()
+    owner_funded_account_ids: frozenset[str] = frozenset()
     work_dir: Path = DATA / "work"
     demos_dir: Path = ROOT / "web" / "public" / "demos"
     pipeline: Literal["studio", "fake"] = "studio"
@@ -75,14 +75,14 @@ class Settings:
             fields = ", ".join(item["loc"][0].upper() for item in error.errors(include_input=False))
             raise ValueError(f"Invalid environment settings: {fields}") from None
         values = env.model_dump(exclude={"v4_mode", "v4_pipeline", "v4_work_dir", "v4_demos_dir",
-                                         "v4_pipeline_version", "owner_funded_emails",
+                                         "v4_pipeline_version", "owner_funded_account_ids",
                                          "secret_key", "credentials_key"})
         return cls(
             **values, mode=env.v4_mode, pipeline=env.v4_pipeline,
             work_dir=env.v4_work_dir.resolve(), demos_dir=env.v4_demos_dir.resolve(),
             pipeline_version=env.v4_pipeline_version,
-            owner_funded_emails=frozenset(
-                email.strip().casefold() for email in env.owner_funded_emails.split(",") if email.strip()
+            owner_funded_account_ids=frozenset(
+                account_id.strip() for account_id in env.owner_funded_account_ids.split(",") if account_id.strip()
             ),
             secret_key=env.secret_key.get_secret_value(),
             credentials_key=env.credentials_key.get_secret_value(),
@@ -103,7 +103,7 @@ class Environment(BaseModel):
     s3_endpoint_url: str | None = None
     secret_key: SecretStr = SecretStr(LOCAL_SECRET)
     credentials_key: SecretStr = SecretStr(LOCAL_CREDENTIALS)
-    owner_funded_emails: str = ""
+    owner_funded_account_ids: str = ""
     workers: int = Field(4, ge=1)
     concurrent_jobs: int = Field(3, ge=1)
     daily_jobs: int = Field(30, ge=1)

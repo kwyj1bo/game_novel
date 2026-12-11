@@ -2,10 +2,12 @@
 
 import json
 import logging
+import sqlite3
 import time
+from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
-from shutil import copytree
+from shutil import copyfile, copytree
 from threading import Event, Thread
 
 import httpx
@@ -148,15 +150,26 @@ class JobExecutor:
         return book_dir, checkpoint_dir
 
     def _restore(self, previous: Path, target: Path):
-        for marker in previous.glob("*.json"):
-            if marker.is_symlink() or not marker.is_file():
-                continue
-            contents = marker.read_bytes()
-            try:
-                json.loads(contents)
-            except ValueError:
-                continue
-            (target / marker.name).write_bytes(contents)
+        graph = previous / "graph.sqlite"
+        if not graph.is_symlink() and graph.is_file():
+            # SQLite includes committed WAL data even if the old worker still has the graph open.
+            uri = f"{graph.absolute().as_uri()}?mode=ro"
+            with (
+                closing(sqlite3.connect(uri, uri=True)) as source_db,
+                closing(sqlite3.connect(target / graph.name)) as destination_db,
+            ):
+                source_db.backup(destination_db)
+        for directory, _, filenames in previous.walk():
+            restored = target / directory.relative_to(previous)
+            restored.mkdir(exist_ok=True)
+            for filename in filenames:
+                if directory == previous and filename in (
+                    "graph.sqlite", "graph.sqlite-wal", "graph.sqlite-shm", "graph.sqlite-journal",
+                ):
+                    continue
+                source = directory / filename
+                if not source.is_symlink() and source.is_file():
+                    _restore_checkpoint_file(source, restored / filename)
 
     def _heartbeat(self, job, stopped, lost):
         while not stopped.wait(self.settings.heartbeat_seconds):
@@ -244,6 +257,18 @@ class JobExecutor:
 
 class StorageQuota(Exception):
     pass
+
+
+def _restore_checkpoint_file(source: Path, target: Path):
+    try:
+        if source.suffix != ".json":
+            copyfile(source, target)
+            return
+        contents = source.read_bytes()
+        json.loads(contents)
+    except (FileNotFoundError, ValueError):
+        return
+    target.write_bytes(contents)
 
 
 def check_storage_quota(conn, owner_id, additional_bytes, limit):

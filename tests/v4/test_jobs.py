@@ -1,6 +1,9 @@
+import hashlib
 import json
+import sqlite3
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 
 import fakeredis
@@ -13,9 +16,10 @@ from app.v4.db import Database, checkpoints, jobs
 from app.v4.fake_runner import FakeRunner
 from app.v4.runners import BUILD_STAGES, TransientError
 from app.v4.service import Service
+from app.v4.storage import json_bytes
 
 from .helpers import (
-    BASE, PASSWORD, account, another_client, client_for, generate, indexed_book, settings_for, upload, wait_job,
+    BASE, KEY, PASSWORD, account, another_client, client_for, generate, indexed_book, settings_for, upload, wait_job,
 )
 
 
@@ -63,6 +67,33 @@ def test_job_lifecycle_events_dedupe_and_dashboard(tmp_path):
         assert story["version"] == 4 and story["actors"]["reader"]["name"] == "Reader"
 
 
+def test_deduplication_uses_resolved_credential(tmp_path):
+    settings = settings_for(tmp_path)
+    with client_for(settings) as client:
+        user = account(client)
+        book = indexed_book(client)
+        fake_id = client.get(f"{BASE}/credentials").json()[0]["id"]
+        first = generate(client, book, credential_id=fake_id).json()["job_id"]
+        assert wait_job(client, first)["state"] == "ready"
+        assert generate(client, book).json()["job_id"] == first
+
+        # Existing jobs have keys that predate credential-aware deduplication.
+        scope = [user["id"], book, 1, "cinematic", "standard", settings.pipeline_version]
+        key = hashlib.sha256(json_bytes(scope)).hexdigest()
+        with client.app.state.v4.db.engine.begin() as conn:
+            conn.execute(update(jobs).where(jobs.c.id == first).values(idempotency_key=key))
+        assert generate(client, book, credential_id=fake_id).json()["job_id"] == first
+
+        credential = client.post(f"{BASE}/credentials", json={"provider": "openai", "api_key": KEY})
+        assert credential.status_code == 201
+        openai_id = credential.json()["id"]
+        second = generate(client, book, credential_id=openai_id).json()["job_id"]
+        assert second != first
+        assert generate(client, book).json()["job_id"] == second
+        assert generate(client, book, credential_id=fake_id).json()["job_id"] == first
+        assert wait_job(client, second)["state"] == "ready"
+
+
 def test_cancel_running_and_release_quota(tmp_path):
     with client_for(settings_for(tmp_path, concurrent_jobs=1), runner=FakeRunner(delay=0.04)) as client:
         account(client)
@@ -95,6 +126,11 @@ def test_stale_restart_resumes_checkpoint_and_stops_at_limit(tmp_path, monkeypat
     class ResumeRunner(FakeRunner):
         def build_chapter(self, req, progress, cancelled):
             assert json.loads((req.checkpoint_dir / "planning.json").read_text()) == {"done": 2}
+            assert not (req.checkpoint_dir / "partial.json").exists()
+            with closing(sqlite3.connect(req.checkpoint_dir / "graph.sqlite")) as graph:
+                assert graph.execute("SELECT node FROM finished").fetchall() == [("planning",)]
+            cache_entry = req.checkpoint_dir / "llm_cache" / "answer.json"
+            assert json.loads(cache_entry.read_text()) == {"text": "cached answer"}
             return super().build_chapter(req, progress, cancelled)
 
     monkeypatch.setattr(Service, "dispatch", lambda _: None)
@@ -113,6 +149,9 @@ def test_stale_restart_resumes_checkpoint_and_stops_at_limit(tmp_path, monkeypat
         marker.mkdir(parents=True)
         (marker / "planning.json").write_text('{"done":2}')
         (marker / "partial.json").write_text('{"incomplete":')
+        cache = marker / "llm_cache"
+        cache.mkdir()
+        (cache / "answer.json").write_text('{"text":"cached answer"}')
         with service.db.engine.begin() as conn:
             conn.execute(insert(checkpoints).values(owner_id=owner, job_id=build_id, path=str(marker)))
         exhausted = generate(client, book, preset="preview").json()["id"]
@@ -124,7 +163,16 @@ def test_stale_restart_resumes_checkpoint_and_stops_at_limit(tmp_path, monkeypat
     with database.engine.begin() as conn:
         conn.execute(update(jobs).where(jobs.c.id.in_((build_id, exhausted))).values(heartbeat_at=time.time() - 1000))
     database.engine.dispose()
-    with client_for(settings, runner=ResumeRunner()) as client:
+    with (
+        closing(sqlite3.connect(marker / "graph.sqlite")) as graph,
+        client_for(settings, runner=ResumeRunner()) as client,
+    ):
+        graph.execute("PRAGMA journal_mode = WAL")
+        graph.execute("CREATE TABLE finished (node TEXT)")
+        graph.execute("INSERT INTO finished VALUES ('planning')")
+        graph.commit()
+        assert (marker / "graph.sqlite-wal").stat().st_size > 0
+        graph.execute("INSERT INTO finished VALUES ('writing')")
         assert client.post(f"{BASE}/auth/login", json={"email": "alice@example.test", "password": PASSWORD}).status_code == 200
         service = client.app.state.v4
         assert wait_job(client, build_id, ("queued",))["error"] == "stale_worker"

@@ -36,6 +36,8 @@ class ProviderValidator:
     def validate(self, provider: str, key: SecretStr) -> bool:
         if provider == "fake":
             return True
+        if not matches_provider(provider, key.get_secret_value()):
+            return False
         try:
             with httpx.Client(timeout=5, trust_env=False) as client:
                 response = client.get(MODEL_ENDPOINTS[provider], headers=provider_headers(provider, key))
@@ -114,13 +116,15 @@ class CredentialVault:
         row = self.owned(conn, user.id, credential_id)
         if row is None:
             raise MissingCredential()
+        key = self.decrypt(row.ciphertext)
+        if not matches_provider(row.provider, key.get_secret_value()):
+            raise MissingCredential()
         return ModelAccess(
-            row.provider, self.decrypt(row.ciphertext),
-            {"default": DEFAULT_MODELS[row.provider], **row.models}, row.max_usd,
+            row.provider, key, {"default": DEFAULT_MODELS[row.provider], **row.models}, row.max_usd,
         )
 
     def owner_access(self, user: User) -> ModelAccess | None:
-        if self.settings.mode != "local" or user.email not in self.settings.owner_funded_emails:
+        if self.settings.mode != "local" or user.id not in self.settings.owner_funded_account_ids:
             return None
         if key := os.getenv("ANTHROPIC_API_KEY"):
             return ModelAccess("anthropic", SecretStr(key), {"default": DEFAULT_MODELS["anthropic"]}, 2)
@@ -148,6 +152,8 @@ def add_credential(body: CredentialInput, user: User = Depends(current_user), se
     key = body.api_key.get_secret_value()
     if not re.fullmatch(r"[A-Za-z0-9_-]{8,512}", key):
         raise HTTPException(422, "Invalid API key format")
+    if not matches_provider(body.provider, key):
+        raise HTTPException(422, "API key does not match the selected provider")
     check_models(body.models, key)
     with service.db.owner_transaction(user.id) as conn:
         if conn.scalar(select(credentials.c.id).where(
@@ -214,6 +220,13 @@ def provider_headers(provider: str, key: SecretStr) -> dict:
     if provider == "anthropic":
         return {"x-api-key": key.get_secret_value(), "anthropic-version": "2023-06-01"}
     return {"Authorization": f"Bearer {key.get_secret_value()}"}
+
+
+def matches_provider(provider: str, key: str) -> bool:
+    is_anthropic = key.startswith("sk-ant-")
+    if provider == "anthropic":
+        return is_anthropic
+    return provider != "openai" or not is_anthropic
 
 
 def check_models(models, key):

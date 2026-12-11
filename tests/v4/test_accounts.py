@@ -1,11 +1,15 @@
 import logging
 import time
+from unittest.mock import Mock
 
+import httpx
+import pytest
 from cryptography.fernet import Fernet
 from sqlalchemy import select, update
 
-from app.v4.auth import COOKIE
+from app.v4.auth import COOKIE, User
 from app.v4.config import LOCAL_CREDENTIALS, LOCAL_SECRET, Settings
+from app.v4.credentials import MissingCredential
 from app.v4.db import credentials, sessions, users
 from app.v4.security import KeyFilter
 
@@ -40,7 +44,6 @@ def test_register_login_logout_and_expiry(tmp_path):
 
 def test_server_config_and_secure_cookie(tmp_path, monkeypatch):
     import fakeredis
-    import pytest
 
     monkeypatch.setenv("V4_MODE", "server")
     monkeypatch.setenv("REDIS_URL", "redis://test")
@@ -51,9 +54,11 @@ def test_server_config_and_secure_cookie(tmp_path, monkeypatch):
     monkeypatch.setenv("SECRET_KEY", "test-only-secret-longer-than-32-characters")
     with pytest.raises(ValueError, match="CREDENTIALS_KEY"):
         Settings.from_env()
+    owner_id = "a" * 32
+    monkeypatch.setattr("app.v4.auth.new_id", lambda: owner_id)
     settings = settings_for(
         tmp_path, mode="server", redis_url="redis://test", secret_key="test-only-secret-longer-than-32-characters",
-        credentials_key=Fernet.generate_key().decode(), owner_funded_emails=frozenset({"alice@example.test"}),
+        credentials_key=Fernet.generate_key().decode(), owner_funded_account_ids=frozenset({owner_id}),
     )
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-synthetic-owner")
     with client_for(settings, redis=fakeredis.FakeRedis()) as client:
@@ -98,6 +103,39 @@ def test_credentials_are_encrypted_masked_configurable_and_redacted(tmp_path, ca
     assert record.getMessage() == "key: [redacted]"
 
 
+@pytest.mark.parametrize(("provider", "key"), (("openai", "sk-ant-test-synthetic"), ("anthropic", KEY)))
+def test_cannot_save_key_for_wrong_provider(tmp_path, provider, key):
+    with client_for(settings_for(tmp_path)) as client:
+        account(client, credential=False)
+        mismatch = client.post(f"{BASE}/credentials", json={"provider": provider, "api_key": key})
+        assert mismatch.status_code == 422 and key not in mismatch.text
+        assert client.get(f"{BASE}/credentials").json() == []
+
+
+def test_legacy_key_for_wrong_provider_cannot_be_sent(tmp_path, monkeypatch):
+    provider_request = Mock(return_value=httpx.Response(200))
+    monkeypatch.setattr("app.v4.credentials.httpx.Client.get", provider_request)
+    with client_for(settings_for(tmp_path)) as client:
+        user = User(**account(client, credential=False))
+        response = client.post(f"{BASE}/credentials", json={"provider": "openai", "api_key": KEY})
+        assert response.status_code == 201
+        credential_id = response.json()["id"]
+        service = client.app.state.v4
+        key = "sk-ant-test-synthetic"
+        with service.db.engine.begin() as conn:
+            conn.execute(update(credentials).where(credentials.c.id == credential_id).values(
+                ciphertext=service.vault.fernet.encrypt(key.encode()).decode(), validated=True,
+            ))
+        validation = client.post(f"{BASE}/credentials/{credential_id}/validate")
+        assert provider_request.call_count == 0
+        assert validation.status_code == 200
+        assert validation.json() == {"valid": False} and key not in validation.text
+        with service.db.engine.connect() as conn:
+            assert not conn.scalar(select(credentials.c.validated).where(credentials.c.id == credential_id))
+            with pytest.raises(MissingCredential):
+                service.vault.resolve(conn, user, credential_id)
+
+
 def test_no_implicit_owner_fallback(tmp_path, monkeypatch):
     from app.v4.fake_runner import FakeRunner
 
@@ -107,15 +145,39 @@ def test_no_implicit_owner_fallback(tmp_path, monkeypatch):
             return super().index_book(req, progress, cancelled)
 
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-synthetic-owner")
-    settings = settings_for(tmp_path, owner_funded_emails=frozenset({"owner@example.test"}))
-    with client_for(settings, runner=RecordingRunner()) as client:
+    paths = settings_for(tmp_path)
+    monkeypatch.setenv("DATABASE_URL", paths.database_url)
+    monkeypatch.setenv("STORAGE_URL", paths.storage_url)
+    monkeypatch.setenv("V4_WORK_DIR", str(paths.work_dir))
+    monkeypatch.setenv("V4_MODE", "local")
+    monkeypatch.setenv("V4_PIPELINE", "fake")
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    monkeypatch.setenv("OWNER_FUNDED_EMAILS", "owner@example.test")
+    monkeypatch.delenv("OWNER_FUNDED_ACCOUNT_IDS", raising=False)
+    with client_for(Settings.from_env(), runner=RecordingRunner()) as client:
         assert upload(client).status_code == 401
         account(client, credential=False)
+        owner = another_client(client)
+        owner_id = account(owner, "owner", credential=False)["id"]
+        assert upload(owner).status_code == 409
+
+    monkeypatch.setenv("OWNER_FUNDED_ACCOUNT_IDS", f" , {owner_id}, another-id , ")
+    settings = Settings.from_env()
+    assert settings.owner_funded_account_ids == {owner_id, "another-id"}
+    with client_for(settings, runner=RecordingRunner()) as client:
+        assert client.post(f"{BASE}/auth/login", json={"email": "alice@example.test", "password": PASSWORD}).status_code == 200
         assert upload(client).status_code == 409
         assert client.get(f"{BASE}/books").json() == []
         owner = another_client(client)
-        account(owner, "owner", credential=False)
-        assert indexed_book(owner)
+        assert owner.post(f"{BASE}/auth/login", json={"email": "owner@example.test", "password": PASSWORD}).status_code == 200
+        book = indexed_book(owner)
+        funded_job = generate(owner, book).json()["job_id"]
+        assert generate(owner, book).json()["job_id"] == funded_job
+        credential = owner.post(f"{BASE}/credentials", json={"provider": "fake", "api_key": KEY})
+        assert credential.status_code == 201
+        own_job = generate(owner, book, credential_id=credential.json()["id"]).json()["job_id"]
+        assert own_job != funded_job
+        assert generate(owner, book).json()["job_id"] == own_job
 
 
 def test_cross_user_resources_return_404(tmp_path):
