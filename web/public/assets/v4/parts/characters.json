@@ -1,0 +1,1919 @@
+{
+ "assets": [
+  {
+   "id": "body.male",
+   "category": "character",
+   "subcategory": "body",
+   "file": "chars/body_male.glb",
+   "bytes": 435336,
+   "hash": "d0b99fdc31f6b8c1",
+   "tris": 14318,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "256x256",
+    "256x256",
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "human",
+    "adult",
+    "base body"
+   ],
+   "description": "Stylised male human base body with eyes and eyebrows; skin is tinted per character.",
+   "sockets": {
+    "hand_r": "hand_r",
+    "hand_l": "hand_l",
+    "head": "Head",
+    "hips": "pelvis",
+    "spine": "spine_03"
+   },
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "body.female",
+   "category": "character",
+   "subcategory": "body",
+   "file": "chars/body_female.glb",
+   "bytes": 472332,
+   "hash": "8f7ea782213b128f",
+   "tris": 15060,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "256x256",
+    "256x256",
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "human",
+    "adult",
+    "base body"
+   ],
+   "description": "Stylised female human base body with eyes and eyebrows; skin is tinted per character.",
+   "sockets": {
+    "hand_r": "hand_r",
+    "hand_l": "hand_l",
+    "head": "Head",
+    "hips": "pelvis",
+    "spine": "spine_03"
+   },
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.simple_parted",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_simple_parted.glb",
+   "bytes": 79084,
+   "hash": "dee830819b466814",
+   "tris": 1301,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "short",
+    "parted",
+    "neat"
+   ],
+   "description": "Hairstyle: short, parted, neat; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.buzzed",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_buzzed.glb",
+   "bytes": 73996,
+   "hash": "93507e0757276e6a",
+   "tris": 830,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "short",
+    "buzzed",
+    "cropped"
+   ],
+   "description": "Hairstyle: short, buzzed, cropped; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.buzzed_female",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_buzzed_female.glb",
+   "bytes": 74604,
+   "hash": "15d6e54eb1620200",
+   "tris": 830,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "short",
+    "buzzed",
+    "pixie"
+   ],
+   "description": "Hairstyle: short, buzzed, pixie; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.long",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_long.glb",
+   "bytes": 124932,
+   "hash": "164091c2290bf26c",
+   "tris": 2906,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "long",
+    "loose",
+    "shoulder length"
+   ],
+   "description": "Hairstyle: long, loose, shoulder length; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.buns",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_buns.glb",
+   "bytes": 131480,
+   "hash": "438b9b1f688003af",
+   "tris": 3284,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "buns",
+    "tied up",
+    "updo"
+   ],
+   "description": "Hairstyle: buns, tied up, updo; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.beard",
+   "category": "character",
+   "subcategory": "facial_hair",
+   "file": "chars/hair_beard.glb",
+   "bytes": 76208,
+   "hash": "5d290aa6a16c0d1f",
+   "tris": 1034,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "beard",
+    "facial hair",
+    "full beard"
+   ],
+   "description": "Hairstyle: beard, facial hair, full beard; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_arms.glb",
+   "bytes": 284976,
+   "hash": "3d5f324d9860d2f2",
+   "tris": 6248,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "arms",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, arms piece (female body).",
+   "slot": "arms",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_body.glb",
+   "bytes": 231724,
+   "hash": "cf9e2e2e5e35a27a",
+   "tris": 2252,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "body",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, body piece (female body).",
+   "slot": "body",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.feet",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_feet.glb",
+   "bytes": 225868,
+   "hash": "a8fe88cbad221ff9",
+   "tris": 2588,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "feet",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, feet piece (female body).",
+   "slot": "feet",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_legs.glb",
+   "bytes": 213404,
+   "hash": "b56dcc54ec5bed8a",
+   "tris": 1984,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "legs",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, legs piece (female body).",
+   "slot": "legs",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.acc_pauldrons",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_acc_pauldrons.glb",
+   "bytes": 240260,
+   "hash": "85b091589c344e69",
+   "tris": 1376,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "acc",
+    "pauldrons",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, acc pauldrons piece (female body).",
+   "slot": "acc",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_arms.glb",
+   "bytes": 256152,
+   "hash": "f8ee73872a53a5d8",
+   "tris": 2224,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "arms",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms piece (female body).",
+   "slot": "arms",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.arms_bracer",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_arms_bracer.glb",
+   "bytes": 295108,
+   "hash": "9a642ebcdf9d1c4d",
+   "tris": 3636,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "arms",
+    "bracer",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms bracer piece (female body).",
+   "slot": "arms",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_body.glb",
+   "bytes": 286800,
+   "hash": "9ca59b8ab94c1a31",
+   "tris": 2864,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "body",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body piece (female body).",
+   "slot": "body",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.body_belts",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_body_belts.glb",
+   "bytes": 242500,
+   "hash": "4067e4c92af32e89",
+   "tris": 1028,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "body",
+    "belts",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body belts piece (female body).",
+   "slot": "body",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.feet",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_feet.glb",
+   "bytes": 369460,
+   "hash": "8aeb8344aff8eb8b",
+   "tris": 6932,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "feet",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet piece (female body).",
+   "slot": "feet",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.feet_kneepads",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_feet_kneepads.glb",
+   "bytes": 245572,
+   "hash": "f0806a29833648e3",
+   "tris": 968,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "feet",
+    "kneepads",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet kneepads piece (female body).",
+   "slot": "feet",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.head_hood",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_head_hood.glb",
+   "bytes": 244680,
+   "hash": "de42c73920f1f69b",
+   "tris": 2136,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "head",
+    "hood",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, head hood piece (female body).",
+   "slot": "head",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_legs.glb",
+   "bytes": 245096,
+   "hash": "d409dc95181c7a17",
+   "tris": 1548,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "legs",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, legs piece (female body).",
+   "slot": "legs",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_arms.glb",
+   "bytes": 207348,
+   "hash": "f75f4e13b0c70aaa",
+   "tris": 1476,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "arms",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, arms piece (male body).",
+   "slot": "arms",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_body.glb",
+   "bytes": 243376,
+   "hash": "e1bdcf113c597ecf",
+   "tris": 3292,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "body",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, body piece (male body).",
+   "slot": "body",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.feet",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_feet.glb",
+   "bytes": 226036,
+   "hash": "8de97f0d1fec2ed9",
+   "tris": 2588,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "feet",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, feet piece (male body).",
+   "slot": "feet",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_legs.glb",
+   "bytes": 202736,
+   "hash": "73745e7b991b6254",
+   "tris": 1164,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "legs",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, legs piece (male body).",
+   "slot": "legs",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.acc_pauldron",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_acc_pauldron.glb",
+   "bytes": 243604,
+   "hash": "3aad356735975d70",
+   "tris": 1376,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "acc",
+    "pauldron",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, acc pauldron piece (male body).",
+   "slot": "acc",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_arms.glb",
+   "bytes": 256900,
+   "hash": "b4d47d5afeb64bdb",
+   "tris": 2416,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "arms",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms piece (male body).",
+   "slot": "arms",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.arms_bracer",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_arms_bracer.glb",
+   "bytes": 293328,
+   "hash": "f4d5851c7c231e8b",
+   "tris": 6616,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "arms",
+    "bracer",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms bracer piece (male body).",
+   "slot": "arms",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_body.glb",
+   "bytes": 289628,
+   "hash": "fbb7df442c451201",
+   "tris": 2998,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "body",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body piece (male body).",
+   "slot": "body",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.body_belts",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_body_belts.glb",
+   "bytes": 246104,
+   "hash": "523f8a9b39aae04d",
+   "tris": 1028,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "body",
+    "belts",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body belts piece (male body).",
+   "slot": "body",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.feet_boots",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_feet_boots.glb",
+   "bytes": 345312,
+   "hash": "9a5945a51c4d9f61",
+   "tris": 7056,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "feet",
+    "boots",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet boots piece (male body).",
+   "slot": "feet",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.feet_kneepads",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_feet_kneepads.glb",
+   "bytes": 243324,
+   "hash": "c365380cfa2f2869",
+   "tris": 968,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "feet",
+    "kneepads",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet kneepads piece (male body).",
+   "slot": "feet",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.head_hood",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_head_hood.glb",
+   "bytes": 246032,
+   "hash": "b2f6abafe2d95231",
+   "tris": 2136,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "head",
+    "hood",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, head hood piece (male body).",
+   "slot": "head",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_legs.glb",
+   "bytes": 244400,
+   "hash": "6774b11bf833d140",
+   "tris": 1488,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "legs",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, legs piece (male body).",
+   "slot": "legs",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "anim.ual1",
+   "category": "animation",
+   "subcategory": "library",
+   "file": "anim/ual1.glb",
+   "bytes": 2168580,
+   "hash": "c6e175fbd5ed4799",
+   "tris": 0,
+   "textures": [],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-animation-library",
+    "license": "CC0-1.0",
+    "pack": "Universal Animation Library (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "animation library"
+   ],
+   "description": "Quaternius Universal Animation Library (Standard): humanoid clips for the ual rig.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "anim.ual2",
+   "category": "animation",
+   "subcategory": "library",
+   "file": "anim/ual2.glb",
+   "bytes": 2292364,
+   "hash": "b8c0106e85da1095",
+   "tris": 0,
+   "textures": [],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-animation-library-2",
+    "license": "CC0-1.0",
+    "pack": "Universal Animation Library 2 (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "animation library"
+   ],
+   "description": "Quaternius Universal Animation Library 2 (Standard): humanoid clips for the ual rig.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  }
+ ],
+ "clips": {
+  "Crouch_Fwd_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Crouch_Idle_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.933,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Dance_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Death01": {
+   "file": "anim/ual1.glb",
+   "duration": 2.4,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Driving_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.667,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Fixing_Kneeling": {
+   "file": "anim/ual1.glb",
+   "duration": 5.2,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Hit_Chest": {
+   "file": "anim/ual1.glb",
+   "duration": 0.333,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Hit_Head": {
+   "file": "anim/ual1.glb",
+   "duration": 0.433,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Idle_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Idle_Talking_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.933,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Idle_Torch_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.267,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Interact": {
+   "file": "anim/ual1.glb",
+   "duration": 2,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Jog_Fwd_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 0.933,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Jump_Land": {
+   "file": "anim/ual1.glb",
+   "duration": 1.267,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Jump_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Jump_Start": {
+   "file": "anim/ual1.glb",
+   "duration": 1.333,
+   "loop": false,
+   "source": "ual1"
+  },
+  "PickUp_Table": {
+   "file": "anim/ual1.glb",
+   "duration": 0.833,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Pistol_Aim_Down": {
+   "file": "anim/ual1.glb",
+   "duration": 0.167,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Pistol_Aim_Neutral": {
+   "file": "anim/ual1.glb",
+   "duration": 0.167,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Pistol_Aim_Up": {
+   "file": "anim/ual1.glb",
+   "duration": 0.167,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Pistol_Idle_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.667,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Pistol_Reload": {
+   "file": "anim/ual1.glb",
+   "duration": 1.667,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Pistol_Shoot": {
+   "file": "anim/ual1.glb",
+   "duration": 0.633,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Punch_Cross": {
+   "file": "anim/ual1.glb",
+   "duration": 1,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Punch_Jab": {
+   "file": "anim/ual1.glb",
+   "duration": 0.867,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Push_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.667,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Roll": {
+   "file": "anim/ual1.glb",
+   "duration": 1.467,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Sitting_Enter": {
+   "file": "anim/ual1.glb",
+   "duration": 1.3,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Sitting_Exit": {
+   "file": "anim/ual1.glb",
+   "duration": 1.033,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Sitting_Idle_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.667,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Sitting_Talking_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.933,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Spell_Simple_Enter": {
+   "file": "anim/ual1.glb",
+   "duration": 0.533,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Spell_Simple_Exit": {
+   "file": "anim/ual1.glb",
+   "duration": 0.433,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Spell_Simple_Idle_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 2.1,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Spell_Simple_Shoot": {
+   "file": "anim/ual1.glb",
+   "duration": 0.5,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Sprint_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 0.667,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Swim_Fwd_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.333,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Swim_Idle_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 3.333,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Sword_Attack": {
+   "file": "anim/ual1.glb",
+   "duration": 1.533,
+   "loop": false,
+   "source": "ual1"
+  },
+  "Sword_Idle": {
+   "file": "anim/ual1.glb",
+   "duration": 1.667,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Walk_Formal_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.333,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Walk_Loop": {
+   "file": "anim/ual1.glb",
+   "duration": 1.333,
+   "loop": true,
+   "source": "ual1"
+  },
+  "Chest_Open": {
+   "file": "anim/ual2.glb",
+   "duration": 1.367,
+   "loop": false,
+   "source": "ual2"
+  },
+  "ClimbUp_1m": {
+   "file": "anim/ual2.glb",
+   "duration": 0.667,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Consume": {
+   "file": "anim/ual2.glb",
+   "duration": 1.333,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Farm_Harvest": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Farm_PlantSeed": {
+   "file": "anim/ual2.glb",
+   "duration": 2.767,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Farm_Watering": {
+   "file": "anim/ual2.glb",
+   "duration": 3.8,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Hit_Knockback": {
+   "file": "anim/ual2.glb",
+   "duration": 0.833,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Idle_FoldArms_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Idle_Lantern_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Idle_No_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Idle_Rail_Call": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Idle_Rail_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Idle_Shield_Break": {
+   "file": "anim/ual2.glb",
+   "duration": 1.067,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Idle_Shield_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Idle_TalkingPhone_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2.933,
+   "loop": true,
+   "source": "ual2"
+  },
+  "LayToIdle": {
+   "file": "anim/ual2.glb",
+   "duration": 1.533,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Melee_Hook": {
+   "file": "anim/ual2.glb",
+   "duration": 0.467,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Melee_Hook_Rec": {
+   "file": "anim/ual2.glb",
+   "duration": 0.6,
+   "loop": false,
+   "source": "ual2"
+  },
+  "NinjaJump_Idle_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2,
+   "loop": true,
+   "source": "ual2"
+  },
+  "NinjaJump_Land": {
+   "file": "anim/ual2.glb",
+   "duration": 1.267,
+   "loop": false,
+   "source": "ual2"
+  },
+  "NinjaJump_Start": {
+   "file": "anim/ual2.glb",
+   "duration": 0.967,
+   "loop": false,
+   "source": "ual2"
+  },
+  "OverhandThrow": {
+   "file": "anim/ual2.glb",
+   "duration": 1.333,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Shield_Dash": {
+   "file": "anim/ual2.glb",
+   "duration": 1.1,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Shield_OneShot": {
+   "file": "anim/ual2.glb",
+   "duration": 0.833,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Slide_Exit": {
+   "file": "anim/ual2.glb",
+   "duration": 0.5,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Slide_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Slide_Start": {
+   "file": "anim/ual2.glb",
+   "duration": 0.833,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Block": {
+   "file": "anim/ual2.glb",
+   "duration": 1.233,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Dash": {
+   "file": "anim/ual2.glb",
+   "duration": 1.567,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Heavy_Combo": {
+   "file": "anim/ual2.glb",
+   "duration": 4.333,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Regular_A": {
+   "file": "anim/ual2.glb",
+   "duration": 0.433,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Regular_A_Rec": {
+   "file": "anim/ual2.glb",
+   "duration": 0.967,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Regular_B": {
+   "file": "anim/ual2.glb",
+   "duration": 0.533,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Regular_B_Rec": {
+   "file": "anim/ual2.glb",
+   "duration": 1.033,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Regular_C": {
+   "file": "anim/ual2.glb",
+   "duration": 2,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Sword_Regular_Combo": {
+   "file": "anim/ual2.glb",
+   "duration": 3,
+   "loop": false,
+   "source": "ual2"
+  },
+  "TreeChopping_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 0.967,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Walk_Carry_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 2,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Yes": {
+   "file": "anim/ual2.glb",
+   "duration": 2.5,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Zombie_Idle_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 1.333,
+   "loop": true,
+   "source": "ual2"
+  },
+  "Zombie_Scratch": {
+   "file": "anim/ual2.glb",
+   "duration": 1.8,
+   "loop": false,
+   "source": "ual2"
+  },
+  "Zombie_Walk_Fwd_Loop": {
+   "file": "anim/ual2.glb",
+   "duration": 1.333,
+   "loop": true,
+   "source": "ual2"
+  }
+ }
+}

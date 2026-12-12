@@ -7,6 +7,9 @@ export class FakeStage implements Stage {
   location: string | null = null;
   actors = new Map<string, unknown>();
   props = new Map<string, string>();
+  // World-state objects: who holds each (null = lying somewhere).
+  owners = new Map<string, string | null>();
+  seated = new Set<string>();
 
   async loadLocation(id: string) {
     this.location = id;
@@ -53,13 +56,47 @@ export class FakeStage implements Stage {
     this.log.push(`perform:${id}:${use}`);
   }
   takeProp(prop: string, actor: string) {
+    this.owners.set(prop, actor);
     this.log.push(`take:${actor}:${prop}`);
   }
   async giveProp(prop: string, from: string, to: string) {
+    this.owners.set(prop, to);
     this.log.push(`give:${prop}:${from}->${to}`);
   }
   putProp(prop: string, at: unknown) {
+    this.owners.set(prop, null);
     this.log.push(`put:${prop}@${String(at)}`);
+  }
+  async settle() {}
+  async sit(id: string, at: unknown, instant: boolean) {
+    this.seated.add(id);
+    this.log.push(`sit:${id}${at ? `@${String(at)}` : ""}${instant ? "!" : ""}`);
+  }
+  async stand(id: string) {
+    this.seated.delete(id);
+    this.log.push(`stand:${id}`);
+  }
+  async restyle(id: string, hair: string | null) {
+    this.log.push(`restyle:${id}:${hair}`);
+  }
+  emote(id: string, emotion: string) {
+    this.log.push(`emote:${id}:${emotion}`);
+  }
+  revealObject(id: string, visible: boolean) {
+    this.log.push(`${visible ? "reveal" : "hide"}:${id}`);
+  }
+  openObject(id: string, open: boolean) {
+    this.log.push(`${open ? "open" : "close"}:${id}`);
+  }
+  async shot(kind: string) {
+    this.log.push(`shot:${kind}`);
+  }
+  snapshotObjects() {
+    return new Map(this.owners);
+  }
+  restoreObjects(s: unknown) {
+    this.owners = new Map(s as Map<string, string | null>);
+    this.log.push("restore-objects");
   }
   sfx() {}
   music() {}

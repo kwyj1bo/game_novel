@@ -1,0 +1,9 @@
+SQLAlchemy>=2.0
+argon2-cffi
+cryptography
+rq>=3.1
+redis
+psycopg[binary]
+boto3
+filetype
+pydantic>=2

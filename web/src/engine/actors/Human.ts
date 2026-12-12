@@ -107,6 +107,8 @@ export class Human extends Actor {
   private readonly kneeL: THREE.Group;
   private readonly kneeR: THREE.Group;
   private readonly wandTip: THREE.Object3D;
+  // Hidden unless the character is a wand-carrier or casts a spell.
+  private readonly wand: THREE.Object3D;
   private readonly handR: THREE.Group;
   private readonly flute: THREE.Mesh;
   private readonly mouth: THREE.Mesh;
@@ -212,8 +214,11 @@ export class Human extends Actor {
     [this.shoulderR, this.elbowR, handR] = makeArm(-1);
     this.handR = handR;
 
-    // Wand in the right hand, angled forward out of the fist.
+    // A wand in the right hand, only for characters who carry one (spec.wand)
+    // or the moment they cast; everyone else has empty hands.
     const wand = joint(handR, [0, -0.02 * k, 0.01 * k]);
+    wand.visible = !!spec.wand;
+    this.wand = wand;
     wand.rotation.x = -1.25;
     const wandL = 0.3 * k;
     add(wand, new THREE.CylinderGeometry(0.006 * k, 0.011 * k, wandL, 6), mat("#3d2614", 0.6), [0, -wandL / 2, 0]);
@@ -454,8 +459,14 @@ export class Human extends Actor {
   }
 
   castPoint(out: THREE.Vector3): THREE.Vector3 {
-    this.wandTip.updateWorldMatrix(true, false);
-    return this.wandTip.getWorldPosition(out);
+    const from = this.wand.visible ? this.wandTip : this.handR;
+    from.updateWorldMatrix(true, false);
+    return from.getWorldPosition(out);
+  }
+
+  override play(name: AnimClip, hold: boolean, instant: boolean): Promise<void> {
+    if (name === "cast") this.wand.visible = true;
+    return super.play(name, hold, instant);
   }
 
   private static neutral(): Pose {

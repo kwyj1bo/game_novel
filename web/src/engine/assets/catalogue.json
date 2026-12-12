@@ -1,0 +1,336 @@
+{
+ "uses": {
+  "idle": [
+   "any"
+  ],
+  "idle_arms_folded": [
+   "any"
+  ],
+  "idle_lantern": [
+   "any"
+  ],
+  "talk": [
+   "any"
+  ],
+  "walk": [
+   "any"
+  ],
+  "walk_formal": [
+   "any"
+  ],
+  "walk_carry": [
+   "any"
+  ],
+  "run": [
+   "any"
+  ],
+  "sprint": [
+   "any"
+  ],
+  "crouch_idle": [
+   "any"
+  ],
+  "crouch_walk": [
+   "any"
+  ],
+  "sit_down": [
+   "any"
+  ],
+  "sit_idle": [
+   "any"
+  ],
+  "sit_talk": [
+   "any"
+  ],
+  "stand_up": [
+   "any"
+  ],
+  "nod": [
+   "any"
+  ],
+  "shake_head": [
+   "any"
+  ],
+  "pick_up": [
+   "any"
+  ],
+  "interact": [
+   "any"
+  ],
+  "give": [
+   "any"
+  ],
+  "receive": [
+   "any"
+  ],
+  "put_down": [
+   "any"
+  ],
+  "open_container": [
+   "any"
+  ],
+  "open_door": [
+   "any"
+  ],
+  "eat_drink": [
+   "any"
+  ],
+  "kneel_work": [
+   "any"
+  ],
+  "flinch": [
+   "any"
+  ],
+  "hit_head": [
+   "any"
+  ],
+  "knocked_back": [
+   "any"
+  ],
+  "collapse": [
+   "any"
+  ],
+  "get_up": [
+   "any"
+  ],
+  "celebrate": [
+   "any"
+  ],
+  "push": [
+   "any"
+  ],
+  "punch": [
+   "any"
+  ],
+  "throw": [
+   "any"
+  ],
+  "jump": [
+   "any"
+  ],
+  "roll": [
+   "any"
+  ],
+  "climb": [
+   "any"
+  ],
+  "sword_attack": [
+   "fantasy",
+   "historical",
+   "adventure"
+  ],
+  "sword_block": [
+   "fantasy",
+   "historical",
+   "adventure"
+  ],
+  "chop_wood": [
+   "any"
+  ],
+  "harvest": [
+   "any"
+  ],
+  "cast_spell": [
+   "fantasy"
+  ],
+  "phone_call": [
+   "contemporary"
+  ],
+  "point": [
+   "any"
+  ],
+  "wave": [
+   "any"
+  ],
+  "look_around": [
+   "any"
+  ],
+  "read": [
+   "any"
+  ],
+  "write": [
+   "any"
+  ],
+  "listen": [
+   "any"
+  ],
+  "think": [
+   "any"
+  ],
+  "sad": [
+   "any"
+  ],
+  "afraid": [
+   "any"
+  ],
+  "angry": [
+   "any"
+  ],
+  "surprised": [
+   "any"
+  ],
+  "hug": [
+   "any"
+  ]
+ },
+ "assets": {
+  "body.male": "character/body",
+  "body.female": "character/body",
+  "hair.simple_parted": "character/hair",
+  "hair.buzzed": "character/hair",
+  "hair.buzzed_female": "character/hair",
+  "hair.long": "character/hair",
+  "hair.buns": "character/hair",
+  "hair.beard": "character/facial_hair",
+  "outfit.female.peasant.arms": "character/outfit",
+  "outfit.female.peasant.body": "character/outfit",
+  "outfit.female.peasant.feet": "character/outfit",
+  "outfit.female.peasant.legs": "character/outfit",
+  "outfit.female.ranger.acc_pauldrons": "character/outfit",
+  "outfit.female.ranger.arms": "character/outfit",
+  "outfit.female.ranger.arms_bracer": "character/outfit",
+  "outfit.female.ranger.body": "character/outfit",
+  "outfit.female.ranger.body_belts": "character/outfit",
+  "outfit.female.ranger.feet": "character/outfit",
+  "outfit.female.ranger.feet_kneepads": "character/outfit",
+  "outfit.female.ranger.head_hood": "character/outfit",
+  "outfit.female.ranger.legs": "character/outfit",
+  "outfit.male.peasant.arms": "character/outfit",
+  "outfit.male.peasant.body": "character/outfit",
+  "outfit.male.peasant.feet": "character/outfit",
+  "outfit.male.peasant.legs": "character/outfit",
+  "outfit.male.ranger.acc_pauldron": "character/outfit",
+  "outfit.male.ranger.arms": "character/outfit",
+  "outfit.male.ranger.arms_bracer": "character/outfit",
+  "outfit.male.ranger.body": "character/outfit",
+  "outfit.male.ranger.body_belts": "character/outfit",
+  "outfit.male.ranger.feet_boots": "character/outfit",
+  "outfit.male.ranger.feet_kneepads": "character/outfit",
+  "outfit.male.ranger.head_hood": "character/outfit",
+  "outfit.male.ranger.legs": "character/outfit",
+  "anim.ual1": "animation/library",
+  "anim.ual2": "animation/library",
+  "village.Floor_WoodDark": "architecture/floor",
+  "village.Floor_WoodLight": "architecture/floor",
+  "village.Floor_Brick": "architecture/floor",
+  "village.Floor_RedBrick": "architecture/floor",
+  "village.Floor_UnevenBrick": "architecture/floor",
+  "village.Wall_Plaster_Straight": "architecture/wall",
+  "village.Wall_Plaster_WoodGrid": "architecture/wall",
+  "village.Wall_Plaster_Window_Wide_Flat": "architecture/wall_window",
+  "village.Wall_Plaster_Window_Wide_Round": "architecture/wall_window",
+  "village.Wall_Plaster_Window_Thin_Round": "architecture/wall_window",
+  "village.Wall_Plaster_Door_Flat": "architecture/wall_door",
+  "village.Wall_Plaster_Door_Round": "architecture/wall_door",
+  "village.Wall_UnevenBrick_Straight": "architecture/wall",
+  "village.Wall_UnevenBrick_Window_Wide_Flat": "architecture/wall_window",
+  "village.Wall_UnevenBrick_Door_Flat": "architecture/wall_door",
+  "village.Wall_Arch": "architecture/wall",
+  "village.Wall_BottomCover": "architecture/trim",
+  "village.Corner_Interior_Big": "architecture/corner",
+  "village.Corner_Exterior_Brick": "architecture/corner",
+  "village.Corner_Exterior_Wood": "architecture/corner",
+  "village.Door_1_Flat": "architecture/door",
+  "village.Door_2_Flat": "architecture/door",
+  "village.Door_4_Flat": "architecture/door",
+  "village.Door_1_Round": "architecture/door",
+  "village.DoorFrame_Flat_WoodDark": "architecture/door_frame",
+  "village.Window_Wide_Flat1": "architecture/window",
+  "village.Window_Thin_Round1": "architecture/window",
+  "village.WindowShutters_Wide_Flat_Open": "architecture/window",
+  "village.Stair_Interior_Simple": "architecture/stairs",
+  "village.Prop_Crate": "architecture/prop",
+  "village.Prop_Wagon": "architecture/prop",
+  "village.Prop_WoodenFence_Single": "architecture/fence",
+  "village.Prop_MetalFence_Simple": "architecture/fence",
+  "village.Prop_Vine2": "architecture/decor",
+  "village.Prop_Support": "architecture/beam",
+  "village.Prop_Chimney": "architecture/roof",
+  "village.Roof_RoundTiles_6x8": "architecture/roof",
+  "village.Roof_Front_Brick6": "architecture/roof",
+  "village.Stairs_Exterior_Straight": "architecture/stairs",
+  "village.Balcony_Simple_Straight": "architecture/balcony",
+  "props.Table_Large": "prop/furniture",
+  "props.Chair_1": "prop/furniture",
+  "props.Bench": "prop/furniture",
+  "props.Stool": "prop/furniture",
+  "props.Bed_Twin1": "prop/furniture",
+  "props.Bed_Twin2": "prop/furniture",
+  "props.Bookcase_2": "prop/furniture",
+  "props.Cabinet": "prop/furniture",
+  "props.Nightstand_Shelf": "prop/furniture",
+  "props.Shelf_Simple": "prop/furniture",
+  "props.Shelf_Arch": "prop/furniture",
+  "props.Workbench": "prop/furniture",
+  "props.Workbench_Drawers": "prop/furniture",
+  "props.Chest_Wood": "prop/container",
+  "props.Barrel": "prop/container",
+  "props.Barrel_Apples": "prop/container",
+  "props.Crate_Wooden": "prop/container",
+  "props.FarmCrate_Apple": "prop/container",
+  "props.Bag": "prop/container",
+  "props.Pouch_Large": "prop/container",
+  "props.Bucket_Wooden_1": "prop/container",
+  "props.Stall_Empty": "prop/furniture",
+  "props.Stall_Cart_Empty": "prop/furniture",
+  "props.Book_5": "prop/small",
+  "props.Book_7": "prop/small",
+  "props.Book_Stack_1": "prop/small",
+  "props.BookGroup_Medium_1": "prop/small",
+  "props.BookStand": "prop/small",
+  "props.Scroll_1": "prop/small",
+  "props.Scroll_2": "prop/small",
+  "props.Mug": "prop/small",
+  "props.Chalice": "prop/small",
+  "props.Bottle_1": "prop/small",
+  "props.Table_Plate": "prop/small",
+  "props.Table_Fork": "prop/small",
+  "props.Table_Knife": "prop/small",
+  "props.Candle_1": "prop/light",
+  "props.CandleStick": "prop/light",
+  "props.CandleStick_Triple": "prop/light",
+  "props.CandleStick_Stand": "prop/light",
+  "props.Chandelier": "prop/light",
+  "props.Lantern_Wall": "prop/light",
+  "props.Torch_Metal": "prop/light",
+  "props.Coin": "prop/small",
+  "props.Coin_Pile": "prop/small",
+  "props.Key_Metal": "prop/small",
+  "props.Key_Gold": "prop/small",
+  "props.Vase_2": "prop/decor",
+  "props.Pot_1": "prop/small",
+  "props.Rope_1": "prop/small",
+  "props.Peg_Rack": "prop/furniture",
+  "props.Banner_1": "prop/decor",
+  "props.Sword_Bronze": "prop/weapon",
+  "props.Shield_Wooden": "prop/weapon",
+  "props.Axe_Bronze": "prop/tool",
+  "props.Potion_1": "prop/small",
+  "props.Cauldron": "prop/furniture",
+  "nature.CommonTree_1": "nature/tree",
+  "nature.CommonTree_3": "nature/tree",
+  "nature.CommonTree_5": "nature/tree",
+  "nature.Pine_1": "nature/tree",
+  "nature.Pine_3": "nature/tree",
+  "nature.DeadTree_2": "nature/tree",
+  "nature.TwistedTree_2": "nature/tree",
+  "nature.Bush_Common": "nature/bush",
+  "nature.Bush_Common_Flowers": "nature/bush",
+  "nature.Fern_1": "nature/plant",
+  "nature.Grass_Common_Tall": "nature/grass",
+  "nature.Grass_Common_Short": "nature/grass",
+  "nature.Grass_Wispy_Tall": "nature/grass",
+  "nature.Flower_3_Group": "nature/plant",
+  "nature.Flower_4_Group": "nature/plant",
+  "nature.Plant_1_Big": "nature/plant",
+  "nature.Mushroom_Common": "nature/plant",
+  "nature.Rock_Medium_1": "nature/rock",
+  "nature.Rock_Medium_2": "nature/rock",
+  "nature.Rock_Medium_3": "nature/rock",
+  "nature.RockPath_Round_Wide": "nature/path",
+  "nature.RockPath_Square_Wide": "nature/path",
+  "nature.Pebble_Round_3": "nature/rock",
+  "hdri.kloofendal_48d_partly_cloudy_puresky": "lighting/hdri",
+  "hdri.lebombo": "lighting/hdri"
+ }
+}

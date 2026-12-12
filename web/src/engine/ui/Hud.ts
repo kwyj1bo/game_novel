@@ -1,5 +1,6 @@
 import type { AudioEngine } from "../audio/AudioEngine";
 import { Voices } from "../audio/Voices";
+import { Aborted } from "../story/Director";
 import type { EndingAction, Hud, Speaker } from "../story/ports";
 import type { Choice, Ending, Story } from "../story/schema";
 
@@ -19,6 +20,7 @@ export interface HudOptions {
   // Testing mode: instant text, short holds.
   fast: boolean;
   onChoiceMode(active: boolean): void;
+  playback?: { pause(paused: boolean): void; restart(): void; quit(): void };
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent?: HTMLElement, text?: string) {
@@ -40,6 +42,13 @@ export class DomHud implements Hud {
   private readonly card: HTMLElement;
   private readonly choiceEl: HTMLElement;
   private readonly letterbox: HTMLElement[];
+  private readonly listeners = new AbortController();
+  private run = new AbortController();
+  private pauseMenu?: HTMLDialogElement;
+  private pausedAt: number | null = null;
+  private pausedTime = 0;
+  private textSpeed = 1;
+  private speaking = false;
   private advanceFn: (() => void) | null = null;
   private pickFn: ((i: number) => void) | null = null;
   auto = true;
@@ -61,16 +70,24 @@ export class DomHud implements Hud {
     this.speakerEl = el("div", "speaker", this.subtitle);
     this.textEl = el("div", "line", this.subtitle);
     this.choiceEl = el("div", "choice", this.root);
+    this.choiceEl.inert = true;
     this.voices.enabled = !opts.fast;
     this.buildToolbar();
 
     host.addEventListener("pointerdown", (e) => {
-      if ((e.target as HTMLElement).closest("button")) return;
+      if (this.pausedAt !== null || (e.target as HTMLElement).closest("button, a, input, dialog")) return;
       this.advanceFn?.();
-    });
+    }, { signal: this.listeners.signal });
     window.addEventListener("keydown", (e) => {
       if (e.repeat) return;
+      if (e.key === "Escape" && this.pauseMenu) {
+        e.preventDefault();
+        this.setPaused(this.pausedAt === null);
+        return;
+      }
+      if (this.pausedAt !== null || (e.target instanceof Element && e.target.closest("input, select, textarea, dialog"))) return;
       if (e.key === " " || e.key === "Enter") {
+        if (e.target instanceof Element && e.target.closest("button, a")) return;
         if (this.state === "line") {
           e.preventDefault();
           this.advanceFn?.();
@@ -82,7 +99,7 @@ export class DomHud implements Hud {
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "q") this.pickFn(0);
         if (e.key === "ArrowRight" || e.key === "d" || e.key === "e") this.pickFn(1);
       }
-    });
+    }, { signal: this.listeners.signal });
   }
 
   private buildToolbar(): void {
@@ -93,21 +110,95 @@ export class DomHud implements Hud {
       this.auto = !this.auto;
       autoBtn.textContent = this.auto ? "Auto ●" : "Auto ○";
     };
-    const sndBtn = el("button", "tool", bar, "Sound ●");
+    const sndBtn = el("button", "tool", bar, this.audio.enabled ? "Sound ●" : "Sound ○");
     sndBtn.onclick = () => {
       this.audio.enabled = !this.audio.enabled;
       this.audio.setMuted(!this.audio.enabled);
       sndBtn.textContent = this.audio.enabled ? "Sound ●" : "Sound ○";
       if (!this.audio.enabled) this.voices.stop();
     };
-    if (!this.voices.available) return;
-    const voiceBtn = el("button", "tool", bar, "Voices ●");
-    voiceBtn.title = "Read lines aloud";
-    voiceBtn.onclick = () => {
-      this.voices.enabled = !this.voices.enabled;
-      if (!this.voices.enabled) this.voices.stop();
-      voiceBtn.textContent = this.voices.enabled ? "Voices ●" : "Voices ○";
+    if (this.voices.available) {
+      const voiceBtn = el("button", "tool", bar, "Voices ●");
+      voiceBtn.title = "Read lines aloud";
+      voiceBtn.onclick = () => {
+        this.voices.enabled = !this.voices.enabled;
+        if (!this.voices.enabled) this.voices.stop();
+        voiceBtn.textContent = this.voices.enabled ? "Voices ●" : "Voices ○";
+      };
+    }
+    if (this.opts.playback) {
+      this.buildPauseMenu(bar, this.opts.playback);
+      el("button", "tool", bar, "Back to library").onclick = this.opts.playback.quit;
+    }
+  }
+
+  private buildPauseMenu(bar: HTMLElement, playback: NonNullable<HudOptions["playback"]>): void {
+    el("button", "tool", bar, "Pause").onclick = () => this.setPaused(true);
+    const dialog = this.pauseMenu = el("dialog", "pause-menu", this.root);
+    dialog.setAttribute("aria-label", "Game paused");
+    dialog.oncancel = (event) => {
+      event.preventDefault();
+      this.setPaused(false);
     };
+    const panel = el("div", "pause-panel", dialog);
+    el("h2", "pause-title", panel, "Game paused");
+    for (const channel of ["master", "music", "voice"] as const) {
+      const label = channel.charAt(0).toUpperCase() + channel.slice(1);
+      this.slider(panel, `${label} volume`, 0, 100, 100, (value) => this.audio.setVolume(channel, value / 100));
+    }
+    this.slider(panel, "Text speed", 50, 200, 100, (value) => { this.textSpeed = value / 100; });
+    const row = el("div", "actions", panel);
+    const resume = el("button", "primary", row, "Resume");
+    resume.autofocus = true;
+    resume.onclick = () => this.setPaused(false);
+    el("button", "secondary", row, "Restart chapter").onclick = playback.restart;
+    el("button", "secondary", row, "Quit to library").onclick = playback.quit;
+  }
+
+  private slider(parent: HTMLElement, title: string, min: number, max: number, value: number, change: (value: number) => void): void {
+    const label = el("label", "pause-slider", parent, title);
+    const input = el("input", "", label);
+    input.type = "range";
+    input.min = String(min);
+    input.max = String(max);
+    input.value = String(value);
+    input.oninput = () => change(input.valueAsNumber);
+  }
+
+  private setPaused(paused: boolean): void {
+    if (!this.pauseMenu || paused === (this.pausedAt !== null)) return;
+    const now = performance.now();
+    if (paused) {
+      this.pausedAt = now;
+      this.pauseMenu.showModal();
+      if (this.speaking) speechSynthesis.pause();
+    } else {
+      this.pausedTime += now - this.pausedAt!;
+      this.pausedAt = null;
+      this.pauseMenu.close();
+      if (this.speaking) speechSynthesis.resume();
+    }
+    this.root.classList.toggle("is-paused", paused);
+    this.audio.setPaused(paused);
+    this.opts.playback?.pause(paused);
+  }
+
+  interrupt(): void {
+    this.setPaused(false);
+    this.run.abort();
+  }
+
+  resetPlayback(): void {
+    this.run = new AbortController();
+    this.state = "idle";
+    this.setLetterbox(true);
+  }
+
+  dispose(): void {
+    this.interrupt();
+    this.listeners.abort();
+    this.voices.stop();
+    this.root.remove();
   }
 
   setLetterbox(on: boolean): void {
@@ -256,10 +347,11 @@ export class DomHud implements Hud {
     this.card.classList.remove("show");
     void this.card.offsetWidth;
     this.card.classList.add("show");
-    return new Promise((r) => setTimeout(r, this.opts.fast ? 0 : 500));
+    return this.delay(this.opts.fast ? 0 : 500);
   }
 
-  showLine(speaker: Speaker | null, text: string, mood?: string): Promise<void> {
+  async showLine(speaker: Speaker | null, text: string, mood?: string): Promise<void> {
+    if (this.pausedAt !== null) await this.delay(0);
     this.state = "line";
     this.lastLine = text;
     this.subtitle.classList.add("show");
@@ -269,123 +361,179 @@ export class DomHud implements Hud {
     this.speakerEl.style.color = speaker?.color ?? "";
     this.textEl.textContent = "";
     const cps = this.opts.fast ? 10000 : speaker ? 42 : 34;
-    // A spoken line holds until it has been said, instead of for a reading time.
-    const voiced = this.audio.enabled && this.voices.available;
-    const spoken = voiced ? this.voices.speak(text, speaker, mood) : null;
+    let shown = 0;
+    let typing = true;
+    let finished = false;
+    let spoken = false;
+    let typedAt = Infinity;
+    let speechEndsAt = Infinity;
+    const speechLimit = this.now + 2000 + text.split(/\s+/).length * 450;
 
-    return new Promise((resolve) => {
-      let shown = 0;
-      let typing = true;
-      let finished = false;
-      let holdTimer = 0;
-      const start = performance.now();
-      const finishTyping = () => {
-        typing = false;
-        this.textEl.textContent = text;
-        const hold = this.opts.fast ? 60 : 1100 + text.length * 32;
-        if (!this.auto && !this.opts.fast) return;
-        if (spoken) void spoken.then(() => !finished && (holdTimer = window.setTimeout(done, 500)));
-        else holdTimer = window.setTimeout(done, hold);
-      };
-      const done = () => {
-        if (finished) return;
-        finished = true;
-        if (spoken) this.voices.stop();
-        clearTimeout(holdTimer);
-        this.advanceFn = null;
-        this.state = "idle";
-        this.subtitle.classList.remove("show");
-        resolve();
-      };
-      this.advanceFn = () => (typing ? finishTyping() : done());
-      const tick = () => {
-        if (!typing) return;
-        const n = Math.min(text.length, Math.floor(((performance.now() - start) / 1000) * cps));
+    if (this.audio.enabled && this.voices.available && !this.run.signal.aborted) {
+      const onSpoken = () => { speechEndsAt = this.now; };
+      if (this.opts.playback) {
+        spoken = this.audio.speak(text, speaker, mood, onSpoken);
+      } else {
+        spoken = true;
+        void this.voices.speak(text, speaker, mood).then(onSpoken);
+      }
+    }
+    this.speaking = spoken;
+
+    const finishTyping = () => {
+      typing = false;
+      this.textEl.textContent = text;
+      if (!this.auto && !this.opts.fast) return;
+      typedAt = this.now;
+    };
+    this.advanceFn = () => {
+      if (typing) finishTyping();
+      else finished = true;
+    };
+    let characters = 0;
+    let previous = 0;
+    try {
+      await this.animate((elapsed) => {
+        if (finished) return true;
+        if (!typing) {
+          if (spoken) return this.now >= Math.max(typedAt, Math.min(speechEndsAt, speechLimit)) + 500;
+          const hold = this.opts.fast ? 60 : (1100 + text.length * 32) / this.textSpeed;
+          return this.now >= typedAt + hold;
+        }
+        characters += (elapsed - previous) * cps * this.textSpeed / 1000;
+        previous = elapsed;
+        const n = Math.min(text.length, Math.floor(characters));
         if (n > shown) {
           if (speaker && !spoken && Math.floor(n / 3) > Math.floor(shown / 3) && text[n - 1] !== " ") this.audio.blip(speaker.voice);
           shown = n;
           this.textEl.textContent = text.slice(0, n);
         }
         if (n >= text.length) finishTyping();
-        else requestAnimationFrame(tick);
-      };
-      tick();
-    });
+      });
+    } finally {
+      if (spoken) this.voices.stop();
+      this.speaking = false;
+      this.advanceFn = null;
+      this.state = "idle";
+      this.hideLine();
+    }
   }
 
   hideLine(): void {
     this.subtitle.classList.remove("show");
   }
 
-  showChoice(choice: Choice): Promise<number> {
+  async showChoice(choice: Choice): Promise<number> {
+    if (this.pausedAt !== null) await this.delay(0);
     this.state = "choice";
     this.opts.onChoiceMode(true);
     this.audio.sfx("choice");
     this.audio.heartbeat(true);
     const box = this.choiceEl;
-    box.innerHTML = "";
+    box.inert = false;
+    box.replaceChildren();
     el("div", "prompt", box, choice.prompt);
     const timer = el("div", "timer", box);
     const fill = el("div", "fill", timer);
     const row = el("div", "options", box);
-    const keys = ["1", "2", "3"];
     const buttons = choice.options.map((o, i) => {
       const b = el("button", "option", row);
-      el("span", "key", b, keys[i]);
+      el("span", "key", b, String(i + 1));
       el("span", "label", b, o.label);
       return b;
     });
     box.classList.add("show");
-    const seconds = this.opts.fast ? 30 : choice.seconds;
-    fill.style.transition = "none";
-    fill.style.transform = "scaleX(1)";
-    void fill.offsetWidth;
-    fill.style.transition = `transform ${seconds}s linear`;
-    fill.style.transform = "scaleX(0)";
+    const duration = (this.opts.fast ? 30 : choice.seconds) * 1000;
+    let picked = -1;
+    const finish = (i: number) => {
+      if (!this.pickFn || i >= buttons.length) return;
+      this.pickFn = null;
+      picked = i;
+      this.state = "idle";
+      this.audio.heartbeat(false);
+      if (i >= 0) {
+        this.audio.sfx("select");
+        buttons[i].classList.add("picked");
+        buttons.forEach((b, j) => j !== i && b.classList.add("faded"));
+      } else {
+        box.classList.add("timeout");
+      }
+    };
+    this.pickFn = finish;
+    buttons.forEach((b, i) => (b.onclick = () => finish(i)));
+    try {
+      await this.animate((elapsed) => {
+        if (!this.pickFn) return true;
+        fill.style.transform = `scaleX(${Math.max(0, 1 - elapsed / duration)})`;
+        if (elapsed >= duration) finish(-1);
+        return !this.pickFn;
+      });
+      await this.delay(this.opts.fast ? 0 : 750);
+      return picked;
+    } finally {
+      this.pickFn = null;
+      this.audio.heartbeat(false);
+      box.classList.remove("show", "timeout");
+      box.inert = true;
+      this.opts.onChoiceMode(false);
+    }
+  }
 
-    return new Promise((resolve) => {
-      const finish = (i: number) => {
-        if (!this.pickFn) return;
-        this.pickFn = null;
-        this.state = "idle";
-        clearTimeout(timeout);
-        this.audio.heartbeat(false);
-        if (i >= 0) {
-          this.audio.sfx("select");
-          buttons[i].classList.add("picked");
-          buttons.forEach((b, j) => j !== i && b.classList.add("faded"));
-        } else {
-          box.classList.add("timeout");
-        }
-        const computed = getComputedStyle(fill).transform;
-        fill.style.transition = "none";
-        fill.style.transform = computed;
-        setTimeout(
-          () => {
-            box.classList.remove("show", "timeout");
-            this.opts.onChoiceMode(false);
-            resolve(i);
-          },
-          this.opts.fast ? 0 : 750,
-        );
+  private get now(): number {
+    return (this.pausedAt ?? performance.now()) - this.pausedTime;
+  }
+
+  private delay(ms: number): Promise<void> {
+    return this.animate((elapsed) => elapsed >= ms);
+  }
+
+  private animate(update: (elapsed: number) => boolean | void): Promise<void> {
+    const { signal } = this.run;
+    if (signal.aborted) return Promise.reject(new Aborted());
+    const start = this.now;
+    return new Promise((resolve, reject) => {
+      let frame = 0;
+      const abort = () => {
+        cancelAnimationFrame(frame);
+        reject(new Aborted());
       };
-      this.pickFn = finish;
-      buttons.forEach((b, i) => (b.onclick = () => finish(i)));
-      const timeout = window.setTimeout(() => finish(-1), seconds * 1000);
+      const tick = () => {
+        if (this.pausedAt === null && update(this.now - start)) {
+          signal.removeEventListener("abort", abort);
+          resolve();
+        } else {
+          frame = requestAnimationFrame(tick);
+        }
+      };
+      signal.addEventListener("abort", abort, { once: true });
+      tick();
     });
   }
 
-  showEnding(ending: Ending, canRetry: boolean): Promise<EndingAction> {
+  async showEnding(ending: Ending, canRetry: boolean): Promise<EndingAction> {
+    if (this.pausedAt !== null) await this.delay(0);
     this.state = "ending";
     this.setLetterbox(false);
     this.audio.music(ending.kind === "victory" ? "triumph" : "sorrow");
     const screen = el("div", `screen ending ${ending.kind}`, this.root);
+    if (this.opts.playback && ending.kind === "victory") screen.classList.add("chapter-complete");
     el("div", "eyebrow", screen, ending.kind === "victory" ? "Chapter complete" : ending.kind === "death" ? "You died" : "The story ends here");
     el("h1", "title", screen, ending.title);
     el("p", "body", screen, ending.text);
     const row = el("div", "actions", screen);
-    return new Promise((resolve) => {
+    const { signal } = this.run;
+    return new Promise((resolve, reject) => {
+      const abort = () => {
+        screen.remove();
+        reject(new Aborted());
+      };
+      if (signal.aborted) {
+        abort();
+        return;
+      }
+      signal.addEventListener("abort", abort, { once: true });
       const go = (a: EndingAction) => {
+        signal.removeEventListener("abort", abort);
         screen.classList.add("leaving");
         setTimeout(() => screen.remove(), 700);
         this.state = "idle";
@@ -394,7 +542,7 @@ export class DomHud implements Hud {
       };
       if (canRetry) el("button", "primary", row, "Try again").onclick = () => go("retry");
       el("button", canRetry ? "secondary" : "primary", row, ending.kind === "victory" ? "Play again" : "Restart chapter").onclick = () => go("restart");
-      el("button", "secondary", row, "Chapters").onclick = () => go("menu");
+      el("button", "secondary", row, this.opts.playback ? "Back to library" : "Chapters").onclick = () => go("menu");
     });
   }
 
