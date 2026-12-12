@@ -3,7 +3,7 @@
 No model is called here. The same inputs always give the same story.
 
 - casting:      a Look becomes a rigged actor (kit body, outfit parts, hair,
-                palette, height, build, manner)
+                palette, height, build, manner, age proportions)
 - layout:       a PlaceDesign becomes a PlaceSpec: pieces go along walls,
                 in corners or on the table without overlapping; named pieces
                 give the marks the screenplay uses (at_table, seat_bench)
@@ -63,6 +63,11 @@ def actor(look: Look, name: str, age: str, i: int) -> dict:
         rigged["beard"] = "hair.beard"
     if look.manner == "reserved":
         rigged["manner"] = "reserved"
+    # The plan's age shapes the body (a child's proportions, an older person's stoop).
+    # "young" means a young adult: adult proportions.
+    body_age = {"child": "child", "old": "older"}.get(age)
+    if body_age:
+        rigged["age"] = body_age
     voice = {"child": 1.25, "young": 1.1, "adult": 1.0, "old": 0.85}[age] * (1.05 if sex == "female" else 1.0)
     return {"name": name, "height": round(look.height, 2), "gender": "m" if sex == "male" else "f",
             "voice": round(voice, 2), "subtitleColor": SUBTITLE[i % len(SUBTITLE)], "rigged": rigged}  # fmt: skip
@@ -74,6 +79,10 @@ def actor(look: Look, name: str, age: str, i: int) -> dict:
 def footprint(asset: str) -> tuple[float, float, float]:
     s = kit_assets().get(asset, {}).get("size_m") or [0.8, 0.8, 0.8]
     return float(s[0]), float(s[1]), float(s[2])
+
+
+# Pieces longer than this (large tables, beds, benches) never stand across a corner.
+LONG = 1.6
 
 
 def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
@@ -90,6 +99,9 @@ def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
     corners = {"back_left": (-hw + 0.8, -hd + 0.8, math.pi / 4), "back_right": (hw - 0.8, -hd + 0.8, -math.pi / 4),
                "front_left": (-hw + 0.8, hd - 1.6, 3 * math.pi / 4), "front_right": (hw - 0.8, hd - 1.6, -3 * math.pi / 4)}  # fmt: skip
     taken: list[tuple[float, float, float, float]] = []  # x, z, half width, half depth (axis-aligned)
+    if kind == "interior":
+        # Keep the way in clear: nothing stands inside the door (the right wall's middle).
+        taken.append((hw - 0.6, 0.0, 0.6, 0.9))
     table: dict | None = None
     on_table = 0
 
@@ -107,6 +119,7 @@ def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
     for pc in pd.pieces:
         sx, sy, sz = footprint(pc.asset)
         y, yaw = 0.0, 0.0
+        on = pc.where  # where the piece ended up (a wall, a corner or the centre)
         if pc.where == "on_table" and table is not None:
             tx, tz = table["at"]
             x, z, y = tx - 0.35 + 0.35 * (on_table % 3), tz + (0.12 if on_table % 2 else -0.12), footprint(table["asset"])[1]
@@ -116,10 +129,15 @@ def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
         if kind == "exterior":
             x, z, yaw = _exterior_spot(len(spec["pieces"]), w, d, max(sx, sz) / 2, lambda x, z, r: free(x, z, r, r))
         elif pc.where in cursor:
-            x, z, yaw = _along(pc.where, cursor, sx, sz, hw, hd)
-            if pc.where == "right_wall" and -0.9 < z + sx / 2 and z - sx / 2 < 0.9:  # leave the door free
-                cursor["right_wall"] = 0.9
-                x, z, yaw = _along(pc.where, cursor, sx, sz, hw, hd)
+            spot = _wall_spot(pc.where, cursor, sx, sz, hw, hd)
+            x, z, yaw = spot[:3] if spot else (0.0, -0.6, 0.0)
+            on = spot[3] if spot else "center"
+        elif pc.where in corners and max(sx, sz) > LONG:
+            # A long piece turned across a corner blocks the room: put it along the nearer wall.
+            wall = {"back_left": "back_wall", "back_right": "back_wall", "front_left": "left_wall", "front_right": "right_wall"}[pc.where]
+            spot = _wall_spot(wall, cursor, sx, sz, hw, hd)
+            x, z, yaw = spot[:3] if spot else (0.0, -0.6, 0.0)
+            on = spot[3] if spot else "center"
         elif pc.where in corners:
             x, z, yaw = corners[pc.where]
             m = (sx + sz) / (2 * math.sqrt(2))
@@ -129,7 +147,7 @@ def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
             x, z = 0.0, -0.6
         hx, hz = half(sx, sz, yaw)
         # Slide along the wall (or outward from the centre) until nothing overlaps.
-        step = (0.3, 0.0) if pc.where == "back_wall" else (0.0, 0.3) if pc.where in ("left_wall", "right_wall") else (0.3, 0.2)
+        step = (0.3, 0.0) if on == "back_wall" else (0.0, 0.3) if on in ("left_wall", "right_wall") else (0.3, 0.2)
         x0, z0 = x, z
         for k in range(1, 30):
             if free(x, z, hx, hz):
@@ -159,8 +177,11 @@ def layout(pd: PlaceDesign, title: str, kind: str, time: str) -> dict:
         spec["anchors"][f"spot_{i + 1}"] = {"at": [round(x, 2), round(z, 2)]}
     if kind == "interior":
         # In front of the back wall, where the windows are, clear of furniture.
-        z = -hd + 0.9
-        x = next((x for x in (0.0, 1.2, -1.2, 2.4, -2.4) if all(abs(x - px) > ax + 0.4 or abs(z - pz) > az + 0.4 for px, pz, ax, az in taken)), 0.0)
+        # With the back wall full (a long table there), stand in front of the furniture.
+        def clear_at(x: float, z: float) -> bool:
+            return all(abs(x - px) > ax + 0.4 or abs(z - pz) > az + 0.4 for px, pz, ax, az in taken)
+
+        x, z = next(((x, z) for z in (-hd + 0.9 + 0.3 * k for k in range(8)) for x in (0.0, 1.2, -1.2, 2.4, -2.4) if clear_at(x, z)), (0.0, -hd + 0.9))
         spec["anchors"]["window"] = {"at": [round(x, 2), round(z, 2)]}
     return spec
 
@@ -185,6 +206,21 @@ def _along(where, cursor, width, depth, hw, hd):
     if where == "left_wall":
         return -hw + depth / 2 + 0.2, c + width / 2, math.pi / 2
     return hw - depth / 2 - 0.2, c + width / 2, -math.pi / 2
+
+
+def _wall_spot(where, cursor, width, depth, hw, hd):
+    """A place along a wall that fits: the right wall skips the door, and a piece
+    too long for the space left moves to the left wall, then the back wall.
+    None when no wall has room."""
+    for wall in dict.fromkeys([where, "left_wall", "back_wall"]):
+        end = hw - 0.2 if wall == "back_wall" else hd - 0.2
+        c = cursor[wall]
+        if wall == "right_wall" and -0.9 < c + width and c < 0.9:  # leave the door free
+            c = 0.9
+        if c + width <= end:
+            cursor[wall] = c
+            return (*_along(wall, cursor, width, depth, hw, hd), wall)
+    return None  # no wall has room: the caller puts it in the middle of the room
 
 
 def _exterior_spot(i, w, d, r, free):

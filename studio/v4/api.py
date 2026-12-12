@@ -131,3 +131,11 @@ def build_chapter(req: BuildRequest, progress: Progress, cancelled: Cancellation
 
     story, report = run_build(req, progress, cancelled)
     return BuildResult(story, report)
+
+
+def reassemble_chapter(req: BuildRequest) -> BuildResult:
+    """Rebuild a built chapter from its checkpoint with no model call (after an engine or layout fix)."""
+    from .graph import reassemble
+
+    story, report = reassemble(req)
+    return BuildResult(story, report)

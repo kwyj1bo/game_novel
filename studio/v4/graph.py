@@ -228,6 +228,35 @@ def run_build(req: BuildRequest, progress, cancelled) -> tuple[dict, dict]:
     return story, report
 
 
+def reassemble(req: BuildRequest) -> tuple[dict, dict]:
+    """Rebuild a finished chapter from its checkpoint with the current
+    deterministic code (casting, layout, choreography), without any model call.
+    For engine and layout fixes after a build: the plan, screenplay, cast and
+    set designs stay exactly as the models wrote them."""
+    path = req.checkpoint_dir / "graph.sqlite"
+    if not path.exists():
+        raise BuildFailed("no checkpoint for this chapter: build it first", {})
+    conn = sqlite3.connect(path, check_same_thread=False)
+    try:
+        config: Any = {"configurable": {"thread_id": f"{req.tenant}-ch{req.chapter}-{req.preset}", "checkpoint_ns": ""}}
+        saved = SqliteSaver(conn).get_tuple(config)
+    finally:
+        conn.close()
+    values = saved.checkpoint["channel_values"] if saved else {}
+    if not all(values.get(k) for k in ("plan", "screenplay", "cast", "sets", "story")):
+        raise BuildFailed("the checkpoint has no finished chapter to reassemble", {})
+    old = values["story"]
+    meta = {k: old[k] for k in ("id", "subtitle", "meta") if k in old}
+    plan = Plan(**values["plan"])
+    sp = Screenplay(**values["screenplay"])
+    story, stats = assemble(plan, sp, CastDesign(**values["cast"]), SetDesign(**values["sets"]), meta)
+    issues = validate(story)
+    if issues:
+        raise BuildFailed(f"the reassembled story has {len(issues)} validation issue(s)", {"issues": issues[:20]})
+    return story, {"reassembled": True, "model_calls": 0, "choreography": stats, "grounding": grounding(plan, sp, values["cast"]),
+                   "validation": {"issues": 0, "validator": "engine (vite-node scripts/validate-story.ts)"}}  # fmt: skip
+
+
 def grounding(plan: Plan, sp: Screenplay, cast: dict) -> dict:
     """How much of the output points back at the source text."""
     beats = [b for sc in sp.scenes for b in sc.beats]

@@ -3,6 +3,9 @@
     python -m studio.v4 BOOK_DIR --chapter 1 --provider fake|claude_code|anthropic \\
         --preset standard --out story.json --report report.json
 
+With --reassemble, a chapter already built is rebuilt from its checkpoint with
+the current casting, layout and choreography code, and no model is called.
+
 BOOK_DIR holds chapters.json and book.json (see demos/books/). The book is
 copied to a work directory first, so its memory files do not change the
 source. The anthropic provider reads ANTHROPIC_API_KEY; claude_code uses the
@@ -31,10 +34,11 @@ def main(argv=None) -> int:
     ap.add_argument("--work", type=Path, default=Path(".studio-v4"))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--report", type=Path)
+    ap.add_argument("--reassemble", action="store_true", help="rebuild from the checkpoint without model calls")
     a = ap.parse_args(argv)
 
     key = os.environ.get("ANTHROPIC_API_KEY") if a.provider == "anthropic" else None
-    if a.provider == "anthropic" and not key:
+    if a.provider == "anthropic" and not key and not a.reassemble:
         ap.error("set ANTHROPIC_API_KEY for the anthropic provider")
     budget = api.PRESETS[a.preset]
     if a.max_seconds:
@@ -54,7 +58,7 @@ def main(argv=None) -> int:
               f"tokens={u.get('input_tokens', 0)}/{u.get('output_tokens', 0)} ~${u.get('cost_usd', 0):.2f}", flush=True)  # fmt: skip
 
     try:
-        result = api.build_chapter(req, progress, lambda: False)
+        result = api.reassemble_chapter(req) if a.reassemble else api.build_chapter(req, progress, lambda: False)
     except api.StudioError as e:
         print(f"failed: {e}", file=sys.stderr)
         if a.report:

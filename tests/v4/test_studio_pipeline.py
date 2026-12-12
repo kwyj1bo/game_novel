@@ -5,6 +5,7 @@ runs for real on the assembled story.
 """
 
 import json
+import math
 import re
 import shutil
 from pathlib import Path
@@ -13,7 +14,7 @@ import pytest
 
 from studio.v4 import api
 from studio.v4.agents import check_plan, check_screenplay, check_sets, complete_sets, furniture_name, search_assets, uses_for
-from studio.v4.assemble import assemble, layout
+from studio.v4.assemble import assemble, footprint, layout
 from studio.v4.gateway import Gateway, Reply, clean_schema, source
 from studio.v4.schemas import CastDesign, Plan, PlaceDesign, Screenplay, SetDesign, Step
 
@@ -486,3 +487,52 @@ def test_service_runner_calls_the_studio_through_its_contract(book, tmp_path):
                                budget=runners.budget_for("preview", 1.0), checkpoint_dir=tmp_path / "c", chapter=1, preset="preview")  # fmt: skip
     result = runners.StudioRunner().build_chapter(req, lambda *_: None, lambda: False)
     assert result.story["version"] == 4 and result.report["usage"]["calls"] > 0
+
+
+def test_the_plans_age_shapes_the_body_and_young_adults_keep_adult_proportions():
+    from studio.v4.assemble import actor
+    from studio.v4.schemas import Look
+
+    look = Look(id="x", body="male", outfit="peasant", outfit_style=1, skin="#e0b090", hair_color="#553322", height=1.4, build=0.9)
+    assert actor(look, "Jim", "child", 0)["rigged"]["age"] == "child"
+    assert actor(look, "Pew", "old", 0)["rigged"]["age"] == "older"
+    assert "age" not in actor(look, "Della", "young", 0)["rigged"]
+    assert "age" not in actor(look, "Jim", "adult", 0)["rigged"]
+
+
+def test_layout_keeps_long_pieces_out_of_corners_and_the_door_clear():
+    from studio.v4.schemas import PieceChoice
+
+    pd = PlaceDesign(id="flat", size="medium", lighting="warm_interior", style="wood",
+                     pieces=[PieceChoice(asset="props.Table_Large", name="table", where="front_right"),
+                             PieceChoice(asset="props.Cabinet", name="stove", where="right_wall"),
+                             PieceChoice(asset="props.Bench", name="couch", where="left_wall", seat=True)])  # fmt: skip
+    spec = layout(pd, "Flat", "interior", "evening")
+    w, d = spec["size"]
+    table = next(p for p in spec["pieces"] if p["name"] == "table")
+    # Not turned across the corner.
+    assert round(table["yaw"] / (math.pi / 2)) * (math.pi / 2) == pytest.approx(table["yaw"], abs=1e-3)
+    # Nothing stands in the doorway on the right wall.
+    for p in spec["pieces"]:
+        x, z = p["at"]
+        assert not (x > w / 2 - 1.2 and abs(z) < 0.9), p
+
+
+def test_layout_marks_stay_clear_of_furniture_when_a_long_table_fills_the_back_wall():
+    from studio.v4.schemas import PieceChoice
+
+    pd = PlaceDesign(id="flat", size="small", lighting="warm_interior", style="wood",
+                     pieces=[PieceChoice(asset="props.Bench", name="couch", where="left_wall", seat=True),
+                             PieceChoice(asset="props.Cabinet", name="pier_glass", where="back_wall"),
+                             PieceChoice(asset="props.Cabinet", name="stove", where="right_wall"),
+                             PieceChoice(asset="props.Table_Large", name="table", where="front_right")])  # fmt: skip
+    spec = layout(pd, "Flat", "interior", "evening")
+    boxes = []
+    for p in spec["pieces"]:
+        sx, _, sz = footprint(p["asset"])
+        turned = abs(abs(p.get("yaw") or 0) - math.pi / 2) < 0.1
+        hx, hz = (sz / 2, sx / 2) if turned else (sx / 2, sz / 2)
+        boxes.append((p["at"][0], p["at"][1], hx, hz))
+    for name, a in spec["anchors"].items():
+        x, z = a["at"]
+        assert all(abs(x - bx) > hx or abs(z - bz) > hz for bx, bz, hx, hz in boxes), name
