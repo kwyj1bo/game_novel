@@ -92,7 +92,8 @@ The graph state is plain JSON. A `SqliteSaver` in the job's checkpoint directory
 | `story/validate.ts` | Static checks before play: known actors and marks, kit assets and uses, and continuity per branch (who holds what, what is hidden, who is seated). |
 | `story/Director.ts` | Plays beats in order. It saves world objects at each scene start, so "Try again" restores them. |
 | `world/ThreeStage.ts` | The 3D stage: actors, world objects (owner, hand attachment, hand-overs), shots, environment maps. |
-| `world/compose.ts` | Builds a place from a PlaceSpec: kit floor, walls with windows and a door, furniture, lighting preset, HDRI, a cutaway front wall. |
+| `world/compose.ts` | Builds a place from a PlaceSpec: kit floor, walls with windows and a door, furniture, lighting preset, HDRI, a cutaway front wall. Records each piece's floor footprint. |
+| `world/navigate.ts` | Walking paths around furniture: A* on a floor grid around the footprints, cut down to the corners. Pure and deterministic. |
 | `actors/RiggedActor.ts` | A kit character: body, outfit parts bound to one skeleton, hair, palette, height and build. It has an animation state machine, posture layers by emotion, gaze, sit and stand, and restyle. |
 | `assets/registry.ts` | Loads the asset registry and the merged animation clips. |
 

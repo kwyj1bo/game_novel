@@ -63,15 +63,34 @@ Known faults seen while playing:
 - The street scene has no buildings in the middle distance. The kit's village backdrop is far away, and some shots frame furniture rather than people.
 - The kit has no couch, mirror or stove, so stand-ins are used (a bench, cabinets).
 
-## Tests
+### Walking through furniture, and Jim's age (fixed after review, 2026-12-12)
+
+The owner found two faults while playing: people walked through tables, and in Demo A Jim looked as old as his mother.
+
+Walking through furniture. Actors walked in a straight line between marks. Walks now use a path on a grid of the floor around each piece's footprint (A*, then only the corners are kept), with a body's width of space. Footprints turn with the piece. Each place was checked in the browser: every pair of marks, the straight line against the footprints, and the planned path.
+
+| Place | Mark pairs | Straight line crosses furniture | Planned path clear |
+| --- | --- | --- | --- |
+| Demo A, captain's room | 105 | 60 | 60 |
+| Demo B, flat (before the layout fix) | 153 | 131 | 107 (24 blocked: the table's end was at the entrance) |
+| Demo B, flat (after) | 153 | 77 | 77 |
+| Demo B, hair shop | 55 | 10 | 10 |
+| Demo B, street | 91 | 60 | 60 |
+
+"Clear" leaves out the first step off a seat and the last step onto one. The flat's table was in the way because the set designer put it in a corner, and the layout turned every corner piece 45 degrees. Long pieces now go along a wall, or in the middle of the room when no wall has space, and the doorway stays clear. Demo B was reassembled from its checkpoint with no model call (`--reassemble`). Only the table, three standing spots and the window mark moved.
+
+In a live run of Demo B's opening (auto-advance), Della walked 4.5 m. Of 1,144 position samples, the only ones inside a footprint were her steps onto the couch and off it.
+
+Jim's age. The kit has one adult body for each sex, and Jim was an adult scaled to 1.52 m. Characters now have an `age`. A child has a larger head, shorter legs and narrower shoulders. These are bone scales over every animation frame, and the figure is then scaled to its height. An older person stoops a little and walks more slowly. Jim is a `child` at 1.45 m. Pew is `older`, since the book describes him as hunched "as if with age or weakness". The studio sets the age from its plan (`child` and `old`; `young` adults keep adult proportions). The face is still the kit's adult face, so Jim reads as a boy mainly by his build.
+
 
 | Suite | Command | Result (2026-12-12) |
 | --- | --- | --- |
-| Python (all) | `./venv/bin/python -m pytest tests -q` | 159 passed |
-| Studio V4 | `./venv/bin/python -m pytest tests/v4/test_studio_pipeline.py -q` | 31 passed |
-| Web unit | `cd web && npx vitest run` | 91 passed |
+| Python (all) | `./venv/bin/python -m pytest tests -q` | 162 passed |
+| Studio V4 | `./venv/bin/python -m pytest tests/v4/test_studio_pipeline.py -q` | 34 passed |
+| Web unit | `cd web && npx vitest run` | 101 passed |
 | Type check | `cd web && npx tsc --noEmit` | no errors |
-| V4 end to end | `cd web && npm run test:e2e:v4` | 3 passed, twice in a row |
+| V4 end to end | `cd web && npm run test:e2e:v4` | 3 passed |
 
 The V4 end-to-end suite (`web/tests/e2e-v4/v4.spec.ts`) runs its own Vite server and V4 API with the fake pipeline and a throwaway database:
 
