@@ -13,7 +13,7 @@ export default defineConfig({
     baseURL: "http://localhost:5181",
     viewport: { width: 1280, height: 720 },
     trace: "on-first-retry",
-    launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] },
+    launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--mute-audio"] },
   },
   webServer: [
     {

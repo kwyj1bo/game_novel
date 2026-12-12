@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "../silent";
 
 // Spacing audit: plays every branch of both V4 demos (each wrong option, Try
 // again, then the right one) and checks every frame that

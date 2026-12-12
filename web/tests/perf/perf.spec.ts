@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { test } from "@playwright/test";
+import { test } from "../silent";
 
 // Measures each demo while it plays at normal speed: one run, one machine.
 // The numbers depend on the GPU, the window size and the browser, so the

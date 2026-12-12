@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "../silent";
 
 // V4 end to end: the hand-made Demo A in the player (wrong choice, retry,
 // right path to the end), and the product flow on the V4 service with the
