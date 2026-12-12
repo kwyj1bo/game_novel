@@ -247,3 +247,20 @@ def test_main_mount_does_not_expose_v4_database_through_legacy_library(tmp_path,
         assert client.get("/api/library/V4/V4.DB").status_code == 404
         assert client.get("/api/library").status_code == 200
         assert client.get("/api/v4/auth/me").status_code == 200
+
+
+def test_key_filter_keeps_access_log_arguments():
+    # uvicorn's access formatter unpacks exactly five arguments from the record.
+    args = ("127.0.0.1:5000", "GET", "/api/v4/health", "1.1", 200)
+    record = logging.LogRecord("uvicorn.access", logging.INFO, "", 1, '%s - "%s %s HTTP/%s" %d', args, None)
+    assert KeyFilter().filter(record)
+    assert record.args == args
+    client_addr, method, path, version, status = record.args
+    assert status == 200
+
+
+def test_key_filter_redacts_a_key_split_across_message_and_argument():
+    record = logging.LogRecord("test", logging.ERROR, "", 1, "token sk-%s", ("ant-synthetic-private",), None)
+    assert KeyFilter().filter(record)
+    assert "synthetic-private" not in record.getMessage()
+    assert "[redacted]" in record.getMessage()
