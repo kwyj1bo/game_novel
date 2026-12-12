@@ -17,6 +17,8 @@ export interface ShotRequest {
   wide: { pos: THREE.Vector3; look: THREE.Vector3 };
 }
 
+// From the point a shot looks at (about head height) down to the chest.
+const CHEST = new THREE.Vector3(0, -0.4, 0);
 const UP = new THREE.Vector3(0, 1, 0);
 
 // Cinematic camera: computes framing for named shots, blends between them,
@@ -129,16 +131,23 @@ export class CameraRig {
     }
   }
 
+  // Something solid between the camera and the subject's head, or its chest:
+  // furniture right beside someone (a bed end beside a stool) hides the body
+  // even when the face shows.
   private blocked(pos: THREE.Vector3, look: THREE.Vector3): boolean {
     const p = pos.clone();
     if (this.bounds) p.clamp(this.bounds.min, this.bounds.max);
-    const dir = p.clone().sub(look);
-    const dist = dir.length();
-    if (dist < 0.05) return false;
-    this.ray.set(look, dir.normalize());
-    this.ray.far = dist;
-    // Ignore hits right at the subject (its own body or the object it stands on).
-    return this.ray.intersectObjects(this.occluders, false).some((h) => h.distance > 0.45);
+    for (const target of [look, look.clone().add(CHEST)]) {
+      const dir = p.clone().sub(target);
+      const dist = dir.length();
+      if (dist < 0.05) continue;
+      this.ray.set(target, dir.normalize());
+      this.ray.far = dist;
+      // Ignore hits right at the subject (people are not occluders; this
+      // skips the piece they sit or lean on).
+      if (this.ray.intersectObjects(this.occluders, false).some((h) => h.distance > 0.2)) return true;
+    }
+    return false;
   }
 
   private compute(req: ShotRequest): { pos: THREE.Vector3; look: THREE.Vector3 } {
@@ -187,8 +196,10 @@ export class CameraRig {
         return { pos, look: p.clone().add(new THREE.Vector3(0, 0.15 * scale, 0)) };
       }
       case "high": {
-        const pos = p.clone().addScaledVector(fwd, 2.2 * scale).add(new THREE.Vector3(0, 3.2 * scale, 0));
-        return { pos, look: p.clone().add(new THREE.Vector3(0, -0.8 * scale, 0)) };
+        // Looking down at about 40 degrees: high enough to read as a high
+        // angle, low enough that a person lying down still reads as a person.
+        const pos = p.clone().addScaledVector(fwd, 3.0 * scale).add(new THREE.Vector3(0, 2.2 * scale, 0));
+        return { pos, look: p.clone().add(new THREE.Vector3(0, -0.6 * scale, 0)) };
       }
       case "orbit": {
         const pos = p.clone().addScaledVector(fwd, 3.4 * scale).add(new THREE.Vector3(0, 0.5 * scale, 0));

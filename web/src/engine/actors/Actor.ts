@@ -106,15 +106,23 @@ export abstract class Actor {
   moveTo(p: THREE.Vector3, run: boolean, instant: boolean, via: THREE.Vector3[] = []): Promise<void> {
     this.cancelMove();
     if (instant) {
-      this.face(p, true);
+      if (!this.posed) this.face(p, true);
       this.root.position.copy(p);
       return Promise.resolve();
     }
     const [first, ...rest] = [...via.map((v) => v.clone()), p.clone()];
-    this.face(first, false);
+    // Someone lying down or frozen in a pose is being carried or dragged:
+    // they keep their orientation and move at a dragging pace.
+    const dragged = this.posed;
+    if (!dragged) this.face(first, false);
     return new Promise((resolve) => {
-      this.move = { to: first, rest, speed: run ? this.runSpeed() : this.walkSpeed(), resolve };
+      this.move = { to: first, rest, speed: dragged ? 0.55 : run ? this.runSpeed() : this.walkSpeed(), resolve };
     });
+  }
+
+  // True while a held pose (lying, kneeling…) is on: such a body does not walk.
+  get posed(): boolean {
+    return this.held !== null;
   }
 
   protected walkSpeed(): number {
@@ -193,14 +201,14 @@ export abstract class Actor {
       prev = r;
     }
     // Turn mostly in place before stepping off when the target is behind.
-    const facingError = Math.abs(angleDelta(this.yaw, this.targetYaw));
+    const facingError = this.posed ? 0 : Math.abs(angleDelta(this.yaw, this.targetYaw));
     const want = facingError > 1.2 ? m.speed * 0.15 : m.speed * Math.min(1, remaining / 0.6 + 0.25);
     this.speed = damp(this.speed, want, 6, dt);
     const step = this.speed * dt * this.pace;
     if (m.rest.length && dist <= Math.max(step, 0.12)) {
       // A corner: turn toward the next one without stopping.
       m.to = m.rest.shift()!;
-      this.face(m.to, false);
+      if (!this.posed) this.face(m.to, false);
       return;
     }
     if (dist <= Math.max(step, 0.02)) {
@@ -210,6 +218,7 @@ export abstract class Actor {
       return;
     }
     this.root.position.addScaledVector(TMP.normalize(), step);
+    if (this.posed) return;
     this.face(m.to, false);
     this.gait += step;
   }

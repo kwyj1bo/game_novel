@@ -192,3 +192,9 @@ The failures involve the Node validator. Vite cannot write its cache through the
 A direct validator run confirmed the `EPERM` cache-write error.
 The request to rerun the suite outside the sandbox returned `approval request failed`.
 The full suite is not verified as passing in this environment.
+
+## Frame-by-frame review of the demo recordings
+
+Both demos were recorded at normal speed and read frame by frame against a
+per-frame log of every actor. The faults found, their causes and the fixes are
+in [recording_review.md](recording_review.md).

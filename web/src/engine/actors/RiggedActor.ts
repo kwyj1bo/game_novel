@@ -87,6 +87,10 @@ export class RiggedActor extends Actor {
   private base: { key: string; action: THREE.AnimationAction } | null = null;
   private oneShot: { action: THREE.AnimationAction; hold: boolean; resolve: () => void } | null = null;
   private heldShot: THREE.AnimationAction | null = null;
+
+  override get posed(): boolean {
+    return this.heldShot !== null || super.posed;
+  }
   private readonly layers = new Map<string, Layer>();
   private readonly rand: () => number;
   private scale = 1;
@@ -551,8 +555,18 @@ export class RiggedActor extends Actor {
     const cur = c.getWorldPosition(new THREE.Vector3()).sub(from).normalize();
     Q2.setFromUnitVectors(cur, dir.clone().normalize());
     Q2.slerp(Q3.identity(), 1 - clamp(w, 0, 1));
+    this.turnWorld(b, Q2);
+  }
+
+  // Applies a world-space turn to a bone. The result is normalized: these
+  // turns stack on the animation every frame, and a quaternion that drifts
+  // off unit length scales the bone, which then grows frame after frame (an
+  // arm metres long). A turn that is not finite is dropped.
+  private turnWorld(b: THREE.Object3D, turn: THREE.Quaternion): void {
+    if (!b.parent || ![turn.x, turn.y, turn.z, turn.w].every(Number.isFinite)) return;
     b.parent.getWorldQuaternion(Q1);
-    b.quaternion.premultiply(Q3.copy(Q1).invert().multiply(Q2).multiply(Q1));
+    Q1.normalize();
+    b.quaternion.premultiply(Q3.copy(Q1).invert().multiply(turn.normalize()).multiply(Q1)).normalize();
     b.updateMatrixWorld(true);
   }
 
@@ -601,12 +615,8 @@ export class RiggedActor extends Actor {
   private rotateWorld(name: string, axis: THREE.Vector3, angle: number): void {
     const b = this.bones.get(name);
     if (!b || !b.parent) return;
-    b.parent.getWorldQuaternion(Q1);
-    Q2.setFromAxisAngle(axis, angle);
     // local' = parent^-1 * q * parent * local
-    Q3.copy(Q1).invert().multiply(Q2).multiply(Q1);
-    b.quaternion.premultiply(Q3);
-    b.updateMatrixWorld(true);
+    this.turnWorld(b, Q2.setFromAxisAngle(axis.clone().normalize(), angle));
   }
 
   private gaze(target: THREE.Vector3, w: number): void {
@@ -630,13 +640,11 @@ export class RiggedActor extends Actor {
       if (!b || !c || !b.parent) continue;
       const from = b.getWorldPosition(new THREE.Vector3());
       const cur = c.getWorldPosition(new THREE.Vector3()).sub(from).normalize();
-      const want = target.clone().sub(from).normalize();
-      Q2.setFromUnitVectors(cur, want);
+      const want = target.clone().sub(from);
+      if (want.lengthSq() < 1e-8 || cur.lengthSq() < 0.5) continue;
+      Q2.setFromUnitVectors(cur, want.normalize());
       Q2.slerp(Q3.identity(), 1 - clamp(w * amount, 0, 1));
-      b.parent.getWorldQuaternion(Q1);
-      const local = Q3.copy(Q1).invert().multiply(Q2).multiply(Q1);
-      b.quaternion.premultiply(local);
-      b.updateMatrixWorld(true);
+      this.turnWorld(b, Q2);
     }
   }
 

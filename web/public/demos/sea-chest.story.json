@@ -14,11 +14,11 @@
   "actors": {
     "jim": {
       "name": "Jim",
-      "height": 1.52,
+      "height": 1.45,
       "gender": "m",
       "voice": 1.15,
       "subtitleColor": "#f2d7a0",
-      "rigged": { "body": "male", "outfit": ["outfit.male.peasant.body", "outfit.male.peasant.legs", "outfit.male.peasant.arms", "outfit.male.peasant.feet"], "outfitStyle": 2, "hair": "hair.simple_parted", "palette": { "skin": "#e9bf98", "hair": "#6b4423" }, "build": 0.9 }
+      "rigged": { "body": "male", "outfit": ["outfit.male.peasant.body", "outfit.male.peasant.legs", "outfit.male.peasant.arms", "outfit.male.peasant.feet"], "outfitStyle": 2, "hair": "hair.simple_parted", "palette": { "skin": "#e9bf98", "hair": "#6b4423" }, "build": 0.9, "age": "child" }
     },
     "mother": {
       "name": "Mrs Hawkins",
@@ -34,7 +34,7 @@
       "gender": "m",
       "voice": 0.8,
       "subtitleColor": "#c9d2d6",
-      "rigged": { "body": "male", "outfit": ["outfit.male.ranger.body", "outfit.male.ranger.legs", "outfit.male.ranger.arms", "outfit.male.ranger.feet_boots", "outfit.male.ranger.head_hood"], "outfitStyle": 3, "beard": "hair.beard", "palette": { "skin": "#c4a184", "hair": "#8a8a84" }, "build": 1.05, "manner": "reserved" }
+      "rigged": { "body": "male", "outfit": ["outfit.male.ranger.body", "outfit.male.ranger.legs", "outfit.male.ranger.arms", "outfit.male.ranger.feet_boots", "outfit.male.ranger.head_hood"], "outfitStyle": 3, "beard": "hair.beard", "palette": { "skin": "#c4a184", "hair": "#8a8a84" }, "build": 1.05, "age": "older", "manner": "reserved" }
     }
   },
   "places": {
@@ -101,8 +101,8 @@
     }
   },
   "objects": {
-    "coins": { "asset": "props.Coin_Pile", "name": "the captain's money", "size": 0.2, "at": "in_chest", "place": "captains_room", "y": 0.6, "hidden": true },
-    "packet": { "asset": "props.Scroll_2", "name": "the oilskin packet", "size": 0.24, "at": "in_chest_2", "place": "captains_room", "y": 0.62, "hidden": true },
+    "coins": { "asset": "props.Coin_Pile", "name": "the captain's money", "size": 0.11, "at": "in_chest", "place": "captains_room", "y": 0.6, "hidden": true },
+    "packet": { "asset": "props.Scroll_2", "name": "the oilskin packet", "size": 0.2, "at": "in_chest_2", "place": "captains_room", "y": 0.62, "hidden": true },
     "light": { "asset": "props.Candle_1", "name": "a candle", "size": 0.14, "owner": "jim" }
   },
   "scenes": {
@@ -193,8 +193,7 @@
         { "move": "jim", "to": "mother", "run": true },
         { "perform": "jim", "use": "kneel_work", "target": "mother" },
         { "narrate": "Somehow Jim drags her down the bank, half under the bushes, out of the moonlight." },
-        { "move": "mother", "to": "ditch" },
-        { "move": "jim", "to": "ditch_side" },
+        { "together": [{ "move": "mother", "to": "ditch" }, { "move": "jim", "to": "ditch_side" }] },
         { "perform": "jim", "use": "crouch_idle", "hold": true },
         { "emote": "jim", "emotion": "tense" },
         { "shot": "close", "on": "jim" },

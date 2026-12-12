@@ -111,4 +111,9 @@ describe("freeSpot", () => {
     expect(Math.hypot(p[0], p[1] - 3)).toBeCloseTo(1.1, 5);
     expect(p[1]).toBeLessThan(3);
   });
+  it("in a crowded room, takes the clear spot with the most room rather than an occupied one", () => {
+    const tight = { minX: 0, minZ: 0, maxX: 1.6, maxZ: 1.6 };
+    const p = freeSpot([0.8, 0.8], [], { area: tight, others: [[0.8, 0.8]], space: 3 });
+    expect(Math.hypot(p[0] - 0.8, p[1] - 0.8)).toBeGreaterThan(0.3);
+  });
 });

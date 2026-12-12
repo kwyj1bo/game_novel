@@ -296,10 +296,20 @@ export function freeSpot(want: XZ, obstacles: Footprint[], opts: SpotOptions = {
   const others = opts.others ?? [];
   const area = opts.area;
   const grown = obstacles.map((o) => ({ minX: o.minX - radius, minZ: o.minZ - radius, maxX: o.maxX + radius, maxZ: o.maxZ + radius, yaw: o.yaw }));
-  const ok = (p: XZ) =>
+  const clear = (p: XZ) =>
     !inside(p[0], p[1], grown) &&
-    (!area || (p[0] > area.minX + radius && p[0] < area.maxX - radius && p[1] > area.minZ + radius && p[1] < area.maxZ - radius)) &&
-    others.every((o) => Math.hypot(p[0] - o[0], p[1] - o[1]) >= space - 1e-6);
+    (!area || (p[0] > area.minX + radius && p[0] < area.maxX - radius && p[1] > area.minZ + radius && p[1] < area.maxZ - radius));
+  const room = (p: XZ) => Math.min(Infinity, ...others.map((o) => Math.hypot(p[0] - o[0], p[1] - o[1])));
+  // When no spot has full personal space: the clear spot with the most room.
+  let fallback: XZ | null = null;
+  let fallbackRoom = -1;
+  const ok = (p: XZ) => {
+    if (!clear(p)) return false;
+    const r = room(p);
+    if (r >= space - 1e-6) return true;
+    if (r > fallbackRoom) [fallback, fallbackRoom] = [p, r];
+    return false;
+  };
   if (opts.facing) {
     const { at, distance, from } = opts.facing;
     const base = Math.atan2(from[0] - at[0], from[1] - at[1]);
@@ -311,7 +321,7 @@ export function freeSpot(want: XZ, obstacles: Footprint[], opts: SpotOptions = {
         if (ok(p)) return p;
       }
     }
-    return want;
+    return fallback ?? want;
   }
   if (ok(want)) return want;
   // Rings around the wanted point, nearest first.
@@ -321,5 +331,5 @@ export function freeSpot(want: XZ, obstacles: Footprint[], opts: SpotOptions = {
       const p: XZ = [want[0] + Math.sin(a) * r, want[1] + Math.cos(a) * r];
       if (ok(p)) return p;
     }
-  return want;
+  return fallback ?? want;
 }

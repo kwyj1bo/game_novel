@@ -87,6 +87,8 @@ const WINDOW_VIEW: Record<Lighting, string> = {
   warm_interior: "#cfe0f0", candlelit: "#1a2238", daylight: "#bcd8f2", overcast: "#c9d0d8", dusk: "#f0a878", moonlit: "#1c2a4c", modern_indoor: "#d8e6f2",
 };
 const OPENABLE = /Chest|Cabinet/;
+// Ground you walk on, not round: paths, paving, rugs.
+const WALKABLE = /RockPath|Path_|Paving|Cobble|Rug|Carpet|Floor/i;
 const SEG = 2;
 
 export function placeMarks(spec: PlaceSpec): Record<string, [number, number]> {
@@ -251,7 +253,7 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
         }
         const fp = footprint(m, p.at, p.yaw, p.y);
         root.add(place(m, p.at, p.yaw, p.y));
-        if (fp) obstacles.push(fp);
+        if (fp && !WALKABLE.test(p.asset)) obstacles.push(fp);
         if (fp && p.name && !p.seat) halfDepth.set(p.name, (fp.maxZ - fp.minZ) / 2);
         if (p.name && OPENABLE.test(p.asset)) {
           let lid: THREE.Object3D | null = null;

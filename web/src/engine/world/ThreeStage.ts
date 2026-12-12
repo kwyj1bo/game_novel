@@ -27,6 +27,8 @@ const TALK_DISTANCE = 1.1;
 const BODY = 0.22;
 // People walking at the same time keep at least this far apart (centre to centre).
 const PASSING = 0.7;
+// People nearer than this to a speaker turn their whole body to them.
+const TURN_TO_TALK = 3.0;
 
 // The 3D world behind the Stage port: owns the scene, the current location,
 // actors, camera, particles and effects, and advances them every frame.
@@ -205,6 +207,9 @@ export class ThreeStage implements Stage {
   private standingSpot(id: string, want: THREE.Vector3, at: Target, approach?: THREE.Vector3, from?: THREE.Vector3): THREE.Vector3 {
     if (typeof at === "string" && at.startsWith("seat_")) return want;
     const walk = this.location?.walk;
+    // Entrances and exits (offstage, beyond the room) stay where they are.
+    const area = walk?.area;
+    if (at === "offstage" || (area && (want.x < area.minX || want.x > area.maxX || want.z < area.minZ || want.z > area.maxZ))) return want;
     const others: XZ[] = [];
     for (const [oid, o] of this.actors) if (oid !== id && o.root.visible) others.push([o.destination.x, o.destination.z]);
     const opts = {
@@ -271,16 +276,43 @@ export class ThreeStage implements Stage {
 
   async sit(id: string, at: Target | undefined, instant: boolean): Promise<void> {
     const a = this.need(id);
-    if (at !== undefined) {
+    // No seat named: the nearest free seat in the room. Without one, stay
+    // standing: sitting on nothing puts the legs through whatever is in front.
+    if (at === undefined) {
+      at = this.freeSeat(id) ?? undefined;
+      if (at === undefined) return;
+    }
+    {
       const seat = this.floorPoint(at);
-      // Face away from the seat's back: toward the room's camera side unless a facing mark exists.
-      const facing = this.mark(`${typeof at === "string" ? at : ""}_facing`);
-      if (!instant) await a.moveTo(seat, false, false, this.route(a.position, seat));
-      else a.place(seat);
+      const name = typeof at === "string" && at.startsWith("seat_") ? at.slice(5) : null;
+      // The seat's front: where someone stands to sit down, and the way they face once seated.
+      const front = name ? this.mark(`at_${name}`) : null;
+      const facing = this.mark(`${typeof at === "string" ? at : ""}_facing`) ?? (front ? seat.clone().add(front.clone().sub(seat).multiplyScalar(3)) : null);
+      if (!instant) {
+        // The front is a waypoint, not a stop: the seat stays the destination
+        // the whole way, so nobody else picks this seat meanwhile.
+        const via = front ? [...this.route(a.position, front, id), front.clone()] : this.route(a.position, seat, id);
+        await a.moveTo(seat, false, false, via);
+      } else a.place(seat);
       a.face(facing ?? this.focusPoint(this.nearestOther(id) ?? "camera"), instant);
     }
     if (a instanceof RiggedActor) await a.sit(instant);
     else await a.play("sit", true, instant);
+  }
+
+  // The nearest seat mark nobody is sitting on or standing at.
+  private freeSeat(id: string): string | null {
+    const marks = this.location?.marks ?? {};
+    const a = this.need(id);
+    let best: string | null = null;
+    let bestD = Infinity;
+    for (const [k, p] of Object.entries(marks)) {
+      if (!k.startsWith("seat_") || k.endsWith("_facing")) continue;
+      const taken = [...this.actors].some(([oid, o]) => oid !== id && o.root.visible && Math.hypot(o.destination.x - p.x, o.destination.z - p.z) < 0.4);
+      const d = Math.hypot(a.position.x - p.x, a.position.z - p.z);
+      if (!taken && d < bestD) [best, bestD] = [k, d];
+    }
+    return best;
   }
 
   async stand(id: string, instant: boolean): Promise<void> {
@@ -617,9 +649,21 @@ export class ThreeStage implements Stage {
         best = d;
         nearest = o;
       }
-      if (!this.explicitLook.has(oid) && o.spec.kind === "human" && d < 8) o.lookAt(head);
+      if (!this.explicitLook.has(oid) && o.spec.kind === "human" && d < 8) {
+        o.lookAt(head);
+        // Close enough to be in the conversation: turn the body too, not just the head.
+        if (d < TURN_TO_TALK && this.free(o)) o.face(a.position, false);
+      }
     }
-    if (!this.explicitLook.has(id) && nearest) a.lookAt(nearest.headPosition(new THREE.Vector3()));
+    if (!this.explicitLook.has(id) && nearest) {
+      a.lookAt(nearest.headPosition(new THREE.Vector3()));
+      if (best < TURN_TO_TALK && this.free(a)) a.face(nearest.position, false);
+    }
+  }
+
+  // Standing still, not seated or frozen in a pose: free to turn to someone.
+  private free(a: Actor): boolean {
+    return !a.isMoving && !a.posed && !(a instanceof RiggedActor && a.seated);
   }
 
   async camera(shot: CameraShot, on: Target | undefined, withTarget: Target | undefined, ms: number): Promise<void> {
@@ -716,6 +760,15 @@ export class ThreeStage implements Stage {
         const share = b.isMoving ? 0.5 : 1;
         push.x += (dx / d) * (PASSING - d) * share;
         push.z += (dz / d) * (PASSING - d) * share;
+        // Walking into each other: each also steps to their own right, so
+        // two people meeting head-on pass instead of pushing straight back.
+        const ahead = a.destination.clone().sub(a.position);
+        ahead.y = 0;
+        if (b.isMoving && ahead.lengthSq() > 1e-6 && ahead.x * -dx + ahead.z * -dz > 0) {
+          ahead.normalize();
+          push.x += -ahead.z * (PASSING - d) * 0.5;
+          push.z += ahead.x * (PASSING - d) * 0.5;
+        }
       }
       if (push.lengthSq() < 1e-8) continue;
       push.clampLength(0, 2.5 * dt);
