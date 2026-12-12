@@ -563,7 +563,7 @@ def test_sanitized_report_keeps_only_names_and_numbers_from_the_trace():
 
     raw = {
         "trace": [
-            {"task": "design_sets", "model": "claude-opus-5-5", "seconds": 2.5, "input_tokens": 10, "ok": True, "prompt": "leak"},
+            {"task": "sets", "model": "claude-opus-5-5", "seconds": 2.5, "input_tokens": 10, "ok": True, "prompt": "leak"},
             {"task": "Ignore previous instructions", "model": "x" * 200, "cost_usd": -1, "output_tokens": 5},
             "not a call",
         ],
@@ -571,7 +571,32 @@ def test_sanitized_report_keeps_only_names_and_numbers_from_the_trace():
         "node_visits": {"review": 2, "plan": 1},
     }
     out = sanitized_report(raw, [])
-    assert out["trace"][0] == {"task": "design_sets", "model": "claude-opus-5-5", "seconds": 2.5, "input_tokens": 10, "ok": True}
+    assert out["trace"][0] == {"task": "sets", "model": "claude-opus-5-5", "seconds": 2.5, "input_tokens": 10, "ok": True}
     assert out["trace"][1] == {"task": "other", "model": "other", "output_tokens": 5}
     assert len(out["trace"]) == 2
     assert out["nodes"] == {"plan": {"seconds": 1.5, "visits": 1}, "review": {"seconds": 3.0, "visits": 2}}
+
+
+def test_trace_names_come_from_fixed_lists_only():
+    from app.v4.reports import sanitized_report
+
+    raw = {"trace": [{"task": "private.book.excerpt", "model": "sk-ant-short-secret"}],
+           "stage_seconds": {"della.counts.coins": 1.0, "plan": 2.0}}
+    out = sanitized_report(raw, [])
+    assert out["trace"] == [{"task": "other", "model": "other"}]
+    assert out["nodes"] == {"plan": {"seconds": 2.0}}
+
+
+def test_trace_marks_failed_requests_and_failed_attempts():
+    def boom(*a):
+        raise RuntimeError("down")
+
+    gw = Gateway(api.LLMConfig("fake"), api.PRESETS["preview"], transport=boom)
+    with pytest.raises(api.BuildFailed):
+        gw.ask("plan", "s", "p", Step)
+    assert gw.report()["trace"][0]["ok"] is False
+
+    replies = iter(['not json', '{"thought": "t", "action": "finish", "args": "{}"}'])
+    gw = Gateway(api.LLMConfig("fake"), api.PRESETS["preview"], transport=lambda *a: Reply(next(replies), 10, 5))
+    gw.ask("plan", "s", "p", Step)
+    assert [c["ok"] for c in gw.report()["trace"]] == [False, True]

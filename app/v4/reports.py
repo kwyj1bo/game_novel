@@ -10,8 +10,12 @@ VALIDATION_FIELDS = ("passed", "errors", "warnings", "issues", "checks", "repair
 REPAIR_FIELDS = ("attempts", "fixed", "remaining", "total", "applied")
 TRACE_FIELDS = ("seconds", "input_tokens", "output_tokens", "cache_read_tokens", "cost_usd", "repairs", "tool_calls", "cached", "ok")
 MAX_TRACE = 200
-# Names in a trace: short identifiers only (a task such as "design_sets", a model id).
-NAME = re.compile(r"[a-z][a-z0-9_.:-]{0,59}")
+# Names in a trace come from fixed lists: the studio's tasks and graph nodes,
+# and model ids. Anything else (free text, a key) is shown as "other".
+TASKS = frozenset({"plan", "screenplay", "repair", "review", "cast", "sets", "queries", "fake"})
+NODES = frozenset({"plan", "retrieve", "write", "review", "rewrite", "design_cast", "design_sets",
+                   "choreograph", "validate", "fix", "publish"})
+MODEL = re.compile(r"(claude-(opus|sonnet|haiku|fable|mythos)-\d(-\d)?|fake)")
 
 
 def count(value) -> int:
@@ -37,15 +41,19 @@ def metrics(raw, fields):
     }
 
 
-def name(value) -> str:
-    return value if isinstance(value, str) and NAME.fullmatch(value) else "other"
+def name(value, allowed) -> str:
+    return value if isinstance(value, str) and value in allowed else "other"
+
+
+def model_name(value) -> str:
+    return value if isinstance(value, str) and MODEL.fullmatch(value) else "other"
 
 
 def trace(raw) -> list[dict]:
     """Per-call records: identifier names and numbers, nothing else."""
     if not isinstance(raw, list):
         return []
-    return [{"task": name(item.get("task")), "model": name(item.get("model")), **metrics(item, TRACE_FIELDS)}
+    return [{"task": name(item.get("task"), TASKS), "model": model_name(item.get("model")), **metrics(item, TRACE_FIELDS)}
             for item in raw[-MAX_TRACE:] if isinstance(item, dict)]
 
 
@@ -58,7 +66,7 @@ def node_times(raw) -> dict:
     visits = visits if isinstance(visits, dict) else {}
     out = {}
     for node in list(seconds)[:40] + [k for k in list(visits)[:40] if k not in seconds]:
-        if name(node) == node:
+        if node in NODES:
             out[node] = {k: v for k, v in (("seconds", seconds.get(node)), ("visits", visits.get(node)))
                          if type(v) in (int, float) and 0 <= v <= MAX_METRIC}
     return out

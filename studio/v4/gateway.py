@@ -203,6 +203,7 @@ class Gateway:
                 errors = check(answer) if check else []
             except ValidationError as e:
                 answer, errors = None, [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:25]]
+            call.ok = not errors  # each attempt's own outcome, for the trace
             if not errors:
                 return answer
         call.ok = False
@@ -230,10 +231,15 @@ class Gateway:
         try:
             reply = self.transport(model, system, prompt, js, effort) if not self.fake else self.transport(call.task, system, prompt, js, effort)
         except (BudgetExceeded, Cancelled):
+            call.ok = False
             raise
         except Exception as e:  # provider errors: no prompt or key in the message
+            call.ok = False
+            call.seconds += time.time() - t0
             raise BuildFailed(f"{call.task}: model call failed ({type(e).__name__})", self.report()) from None
-        call.seconds += time.time() - t0
+        finally:
+            if call.ok:
+                call.seconds += time.time() - t0
         call.input_tokens += reply.input_tokens
         call.output_tokens += reply.output_tokens
         call.cache_read_tokens += reply.cache_read_tokens
