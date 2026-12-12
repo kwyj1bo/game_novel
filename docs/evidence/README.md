@@ -124,3 +124,71 @@ Codex (GPT-6.2 Sol, high reasoning effort) reviewed the branch read-only on 2026
 | Engine | A haircut was lost in the next room | Hairstyle kept as stage state and restored on retry (598e7bf0) |
 | Engine | A saved game resumed with the initial world state | The right path is replayed instantly first (598e7bf0) |
 | Tests | The resume test did not interrupt a real graph; the key-masking test checked an empty string | Real interruption test; masking tested on `LLMConfig` (9e348204) |
+
+## Retrieval quality on The Gift of the Magi
+
+Command: `./venv/bin/python scripts/v4_rag_eval.py`.
+Results and full rankings: [rag_eval.json](rag_eval.json).
+Queries, labels, and supporting text: [rag_eval_queries.json](rag_eval_queries.json).
+
+One annotator (Codex) read `chapters.json` and labelled 25 queries on one short book.
+The labels were fixed before the retrieval run. There was no independent annotation or adjudication.
+The queries cover named entities, paraphrases, events, and objects.
+Each query has one directly relevant paragraph. This makes the highest possible Precision@5 equal to 0.200.
+
+| Ranker | Precision@1 | Precision@5 | Recall@5 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 only | 0.680 | 0.160 | 0.800 | 0.733 |
+| MiniLM only | 0.600 | 0.168 | 0.840 | 0.702 |
+| BM25 + MiniLM, RRF | 0.560 | 0.168 | 0.840 | 0.684 |
+
+The run used the cached `sentence-transformers/all-MiniLM-L6-v2` encoder with offline mode enabled.
+There were no remote model calls or paid services. MiniLM computed embeddings locally.
+The book contains 45 paragraphs and 156 indexed sentences.
+The JSON records the model revision and hashes of the book and labels.
+
+All modes use `BookStore.search` with the same chapter scope, sentence expansion, and paragraph deduplication.
+Each labelled query is one search query. This does not evaluate generated query expansion or cross-chapter continuity.
+Precision and recall are macro averages across queries. Missing results count as nonrelevant.
+MRR uses the full returned ranking, with zero when the relevant paragraph is absent.
+The production candidate limit remains 30 sentences per query, so MRR also has that retrieval limit.
+
+On this sample, fusion has lower Precision@1 and MRR than BM25.
+Its Recall@5 equals MiniLM and exceeds BM25. These labels do not establish performance on other books.
+
+## Local API load test
+
+Command: `./venv/bin/python scripts/v4_load_test.py --clients 20`.
+Run record: [load_test.json](load_test.json).
+
+**Not measured in this environment.** The sandbox refused the loopback socket bind with `PermissionError: [Errno 1] Operation not permitted`.
+The request to run outside the sandbox returned `approval request failed`.
+No server started, so this file has no HTTP success counts, endpoint latencies, or jobs per minute.
+The elapsed time in the run record measures the failed setup, not API performance.
+
+The script starts its own uvicorn process on an unused loopback port.
+It creates a temporary SQLite database, storage directory, and work directory, then removes them after the run.
+It forces local mode and the fake pipeline. It excludes inherited provider keys, Redis, and developer data settings.
+Each client registers, saves a fake credential, uploads the public-domain source, waits for indexing, builds a chapter, and fetches its story.
+Origin headers match Host. HTTP errors and failed jobs remain in the output. The script does not retry requests.
+
+After an allowed run, the script reports endpoint success counts and p50, p95, and maximum latency.
+Percentiles use nearest rank over all attempts, including failed requests.
+Jobs per minute counts index and chapter jobs observed ready over client workflow wall time.
+It also reports chapter jobs per minute separately. Total wall time includes startup, shutdown, and temporary data deletion.
+
+Machine caveat: this is one laptop with SQLite WAL, thread workers, and a fake pipeline.
+Even a successful run would measure local service overhead, not production capacity or model throughput.
+
+## Measurement checks
+
+The new ranker tests first failed because the mode parameters were absent.
+After the change, `./venv/bin/python -m pytest -q tests/v4/test_measurements.py tests/pipeline/test_rag.py` passed: 17 passed.
+The tests cover separate rankers, the default mode, chapter scope, missing encoders, metric arithmetic, percentiles, and temporary data settings.
+
+The required `./venv/bin/python -m pytest -q tests` run reported 158 passed and 9 failed.
+Full output: [python_tests.txt](python_tests.txt).
+The failures involve the Node validator. Vite cannot write its cache through the shared `web/node_modules` symlink under the sandbox.
+A direct validator run confirmed the `EPERM` cache-write error.
+The request to rerun the suite outside the sandbox returned `approval request failed`.
+The full suite is not verified as passing in this environment.
