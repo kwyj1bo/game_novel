@@ -88,6 +88,20 @@ export abstract class Actor {
     this.lookTarget = p ? p.clone() : null;
   }
 
+  // Set by the stage each frame: below 1 when giving way to someone crossing.
+  pace = 1;
+
+  get isMoving(): boolean {
+    return this.move !== null;
+  }
+
+  // Where this actor will stand: the end of its walk, or where it is.
+  get destination(): THREE.Vector3 {
+    const m = this.move;
+    if (!m) return this.root.position;
+    return m.rest.length ? m.rest[m.rest.length - 1] : m.to;
+  }
+
   // Walks to p, through the corners in `via` first (a path around furniture).
   moveTo(p: THREE.Vector3, run: boolean, instant: boolean, via: THREE.Vector3[] = []): Promise<void> {
     this.cancelMove();
@@ -182,7 +196,7 @@ export abstract class Actor {
     const facingError = Math.abs(angleDelta(this.yaw, this.targetYaw));
     const want = facingError > 1.2 ? m.speed * 0.15 : m.speed * Math.min(1, remaining / 0.6 + 0.25);
     this.speed = damp(this.speed, want, 6, dt);
-    const step = this.speed * dt;
+    const step = this.speed * dt * this.pace;
     if (m.rest.length && dist <= Math.max(step, 0.12)) {
       // A corner: turn toward the next one without stopping.
       m.to = m.rest.shift()!;

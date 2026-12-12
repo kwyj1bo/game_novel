@@ -15,9 +15,18 @@ import type { ActorSpec, AnimClip, CameraShot, FxKind, PropModel, Target, WorldO
 import { ClipActor, loadGltf } from "../actors/GltfActor";
 import { buildParts } from "../actors/procedural";
 import type { LocationContext, LocationDef, LocationInstance } from "./Location";
-import { findPath } from "./navigate";
+import { findPath, freeSpot, inside, type XZ } from "./navigate";
+import { holdPose } from "./grip";
 
 const FOCUS_LIFT = 1.3;
+// People standing still keep at least this far apart (centre to centre, metres).
+const PERSONAL_SPACE = 1.0;
+// Walking up to someone to talk or hand something over stops this far from them.
+const TALK_DISTANCE = 1.1;
+// Half a body's width, for walking around people.
+const BODY = 0.22;
+// People walking at the same time keep at least this far apart (centre to centre).
+const PASSING = 0.7;
 
 // The 3D world behind the Stage port: owns the scene, the current location,
 // actors, camera, particles and effects, and advances them every frame.
@@ -154,7 +163,7 @@ export class ThreeStage implements Stage {
   placeActor(id: string, spec: ActorSpec, at: Target): void {
     this.removeActor(id);
     const a = createActor(id, spec);
-    a.place(this.floorPoint(at));
+    a.place(this.standingSpot(id, this.floorPoint(at), at));
     // Face the room's camera side by default so entrances read well.
     a.face(this.location?.wide.pos ?? new THREE.Vector3(0, 0, 10), true);
     this.actors.set(id, a);
@@ -184,22 +193,42 @@ export class ThreeStage implements Stage {
 
   moveActor(id: string, to: Target, run: boolean, instant: boolean): Promise<void> {
     const a = this.need(id);
-    const dest = this.floorPoint(to);
-    // Moving to another actor stops at arm's length instead of walking into them.
+    // Walking up to someone stops at conversation distance, not in their face.
     const other = typeof to === "string" && to !== id ? this.actors.get(to) : undefined;
-    if (other) {
-      const back = a.position.clone().sub(other.position).setY(0);
-      if (back.lengthSq() < 1e-4) back.set(0, 0, 1);
-      dest.copy(other.position).addScaledVector(back.normalize(), 0.7 + other.height * 0.2).setY(0);
-    }
-    return a.moveTo(dest, run, instant, instant ? [] : this.route(a.position, dest));
+    const dest = this.standingSpot(id, this.floorPoint(to), to, other ? other.destination : undefined, a.position);
+    return a.moveTo(dest, run, instant, instant ? [] : this.route(a.position, dest, id));
   }
 
-  // The corners to walk through between two floor points, around the place's furniture.
-  private route(from: THREE.Vector3, to: THREE.Vector3): THREE.Vector3[] {
+  // Where an actor can actually stand near `want`: out of the furniture,
+  // inside the room, and at least PERSONAL_SPACE from everyone else (where
+  // they stand or are walking to). Seats are exempt: sitting is on the piece.
+  private standingSpot(id: string, want: THREE.Vector3, at: Target, approach?: THREE.Vector3, from?: THREE.Vector3): THREE.Vector3 {
+    if (typeof at === "string" && at.startsWith("seat_")) return want;
     const walk = this.location?.walk;
-    if (!walk || !walk.obstacles.length) return [];
-    const path = findPath([from.x, from.z], [to.x, to.z], walk.obstacles, { area: walk.area });
+    const others: XZ[] = [];
+    for (const [oid, o] of this.actors) if (oid !== id && o.root.visible) others.push([o.destination.x, o.destination.z]);
+    const opts = {
+      others: approach ? others.filter(([x, z]) => Math.hypot(x - approach.x, z - approach.z) > 0.01) : others,
+      space: PERSONAL_SPACE,
+      area: walk?.area,
+      facing: approach ? { at: [approach.x, approach.z] as XZ, distance: TALK_DISTANCE, from: [(from ?? want).x, (from ?? want).z] as XZ } : undefined,
+    };
+    // The approached person still counts for spacing, at conversation distance.
+    if (approach) opts.others.push([approach.x, approach.z]);
+    const [x, z] = freeSpot([want.x, want.z], walk?.obstacles ?? [], opts);
+    return new THREE.Vector3(x, want.y, z);
+  }
+
+  // The corners to walk through between two floor points, around the place's
+  // furniture and the other people standing in it.
+  private route(from: THREE.Vector3, to: THREE.Vector3, id?: string): THREE.Vector3[] {
+    const walk = this.location?.walk;
+    const people = [...this.actors]
+      .filter(([oid, o]) => oid !== id && o.root.visible && !o.isMoving)
+      .map(([, o]) => ({ minX: o.position.x - BODY, minZ: o.position.z - BODY, maxX: o.position.x + BODY, maxZ: o.position.z + BODY }));
+    const obstacles = [...(walk?.obstacles ?? []), ...people];
+    if (!obstacles.length) return [];
+    const path = findPath([from.x, from.z], [to.x, to.z], obstacles, { area: walk?.area });
     return path.slice(0, -1).map(([x, z]) => new THREE.Vector3(x, to.y, z));
   }
 
@@ -310,6 +339,12 @@ export class ThreeStage implements Stage {
         const c = b2.getCenter(new THREE.Vector3());
         m.position.sub(new THREE.Vector3(c.x, b2.min.y, c.z));
         node.add(m);
+        const sz = b2.getSize(new THREE.Vector3());
+        node.userData.size = sz;
+        node.userData.center = new THREE.Vector3(0, sz.y / 2, 0);
+        // Taken before its model loaded: now its size is known, rest it in the palm properly.
+        const holder = node.userData.holder as Actor | undefined;
+        if (holder && node.parent === holder.socket("hand_r")) this.placeInHand(node, holder);
       });
       this.objects.set(id, { node, owner: null, hidden: spec.hidden, loaded });
     }
@@ -359,10 +394,41 @@ export class ThreeStage implements Stage {
       if (o.node === node) o.node.visible = !o.hidden;
       else if (o.node.parent === hand) o.node.visible = false;
     }
+    this.placeInHand(node, actor);
+  }
+
+  // Rests an object in the palm, turned by its shape (see grip.ts). Before its
+  // model has loaded the size is unknown: the load places it again.
+  private placeInHand(node: THREE.Object3D, actor: Actor): void {
+    const hand = node.parent;
+    if (!hand) return;
     const s = hand.getWorldScale(new THREE.Vector3()).x || 1;
     node.scale.setScalar(1 / s);
-    node.position.set(0.09 / s, 0.02 / s, 0);
-    node.rotation.set(0, 0, 0);
+    const frame = actor instanceof RiggedActor ? actor.handFrame() : null;
+    const size = node.userData.size as THREE.Vector3 | undefined;
+    if (frame && size) {
+      const pose = holdPose(size, node.userData.center as THREE.Vector3, frame, s);
+      node.position.copy(pose.position);
+      node.quaternion.copy(pose.quaternion);
+      node.userData.grip = pose.kind;
+      node.userData.gripped = true;
+    } else {
+      node.userData.gripped = false;
+      node.position.set(0.09 / s, 0.02 / s, 0);
+      node.rotation.set(0, 0, 0);
+      node.userData.grip = "small";
+    }
+    node.userData.holder = actor;
+  }
+
+  // Each rigged actor knows what its right hand visibly holds (for the grip and carry pose).
+  private updateHolds(): void {
+    const held = new Map<Actor, string>();
+    for (const o of this.objects.values()) {
+      const holder = o.node.userData.holder as Actor | undefined;
+      if (holder && o.owner && o.node.visible && !o.hidden && o.node.parent === holder.socket("hand_r")) held.set(holder, o.node.userData.grip);
+    }
+    for (const a of this.actors.values()) if (a instanceof RiggedActor) a.hold = (held.get(a) as RiggedActor["hold"]) ?? null;
   }
 
   snapshotObjects(): unknown {
@@ -603,11 +669,60 @@ export class ThreeStage implements Stage {
     this.time += dt;
     this.timeline.update(dt);
     this.location?.update(dt, this.time);
+    this.updateHolds();
+    this.giveWay();
     for (const a of this.actors.values()) a.update(dt);
+    this.separate(dt);
     this.fxs.update(dt);
     this.particles.update(dt);
     this.rig.update(dt);
     this.location?.cutaway?.(this.rig.camera.position);
+  }
+
+  // Two people whose walks cross: the one who started later slows and lets
+  // the other pass, as people do in a doorway.
+  private giveWay(): void {
+    const on = [...this.actors.values()].filter((a) => a.root.visible && a.root.parent);
+    for (const a of on) a.pace = 1;
+    for (let i = 0; i < on.length; i++)
+      for (let j = i + 1; j < on.length; j++) {
+        const a = on[i];
+        const b = on[j];
+        if (!a.isMoving || !b.isMoving) continue;
+        const d = Math.hypot(a.position.x - b.position.x, a.position.z - b.position.z);
+        if (d > 1.4) continue;
+        // Closing in: both heading towards where the other is.
+        const ta = a.destination.clone().sub(a.position);
+        const tb = b.destination.clone().sub(b.position);
+        const ab = b.position.clone().sub(a.position);
+        if (ta.dot(ab) > 0 || tb.dot(ab) < 0) b.pace = Math.min(b.pace, Math.max(0.05, (d - PASSING) / 0.7));
+      }
+  }
+
+  // Walkers step aside from anyone closer than PASSING: a walker takes the
+  // whole step around someone standing, two walkers share it. Never into furniture.
+  private separate(dt: number): void {
+    const on = [...this.actors.values()].filter((a) => a.root.visible && a.root.parent);
+    const obstacles = this.location?.walk?.obstacles ?? [];
+    for (const a of on) {
+      if (!a.isMoving) continue;
+      const push = new THREE.Vector3();
+      for (const b of on) {
+        if (b === a) continue;
+        const dx = a.position.x - b.position.x;
+        const dz = a.position.z - b.position.z;
+        const d = Math.hypot(dx, dz);
+        if (d >= PASSING || d < 1e-4) continue;
+        const share = b.isMoving ? 0.5 : 1;
+        push.x += (dx / d) * (PASSING - d) * share;
+        push.z += (dz / d) * (PASSING - d) * share;
+      }
+      if (push.lengthSq() < 1e-8) continue;
+      push.clampLength(0, 2.5 * dt);
+      const x = a.root.position.x + push.x;
+      const z = a.root.position.z + push.z;
+      if (!inside(x, z, obstacles)) a.root.position.set(x, a.root.position.y, z);
+    }
   }
 
   // ---- target resolution ---------------------------------------------------

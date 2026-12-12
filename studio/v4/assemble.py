@@ -454,6 +454,19 @@ class Choreographer:
 # ---- the whole story --------------------------------------------------------------------
 
 
+# Longest side, in metres, of things people carry: real sizes, so a coin is a
+# coin and a key fits in the hand. Matched in order against the kit asset id.
+HAND_SIZES = [
+    ("Coin_Pile", 0.09), ("Coin", 0.045), ("Key", 0.09), ("Pouch_Large", 0.16), ("Pouch", 0.11), ("Bag", 0.3),
+    ("Scroll", 0.2), ("Book_Stack", 0.25), ("Book", 0.22), ("Candle_1", 0.13), ("CandleStick", 0.2), ("Mug", 0.11),
+    ("Bottle", 0.24), ("Potion", 0.13), ("Table_Knife", 0.2), ("Table_Plate", 0.24), ("Lantern", 0.3),
+]  # fmt: skip
+
+
+def object_size(asset: str) -> float:
+    return next((size for key, size in HAND_SIZES if key in asset), 0.18)
+
+
 def assemble(plan: Plan, sp: Screenplay, cast: CastDesign, sets: SetDesign, meta: dict) -> tuple[dict, dict]:
     looks = {l.id: l for l in cast.looks}
     actors = {c.id: actor(looks[c.id], c.name, c.age, i) for i, c in enumerate(plan.cast) if c.id in looks}
@@ -468,7 +481,7 @@ def assemble(plan: Plan, sp: Screenplay, cast: CastDesign, sets: SetDesign, meta
     for o in plan.objects:
         if o.id not in assets:
             continue
-        spec: dict = {"asset": assets[o.id], "name": o.name, "size": 0.22}
+        spec: dict = {"asset": assets[o.id], "name": o.name, "size": object_size(assets[o.id])}
         if o.starts_with and o.starts_with in actors:
             spec["owner"] = o.starts_with
         else:

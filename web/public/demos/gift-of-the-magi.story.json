@@ -92,25 +92,25 @@
   "coins": {
    "asset": "props.Coin_Pile",
    "name": "One dollar and eighty-seven cents",
-   "size": 0.22,
+   "size": 0.09,
    "owner": "della"
   },
   "hair": {
    "asset": "props.Pouch_Large",
    "name": "Della's hair",
-   "size": 0.22,
+   "size": 0.16,
    "owner": "della"
   },
   "twenty_dollars": {
    "asset": "props.Coin",
    "name": "Twenty dollars",
-   "size": 0.22,
+   "size": 0.045,
    "owner": "sofronie"
   },
   "fob_chain": {
    "asset": "props.Key_Gold",
    "name": "Platinum fob chain",
-   "size": 0.22,
+   "size": 0.09,
    "place": "street_stores",
    "at": "center",
    "hidden": true
@@ -118,13 +118,13 @@
   "watch": {
    "asset": "props.Key_Metal",
    "name": "Jim's gold watch",
-   "size": 0.22,
+   "size": 0.09,
    "owner": "jim"
   },
   "combs": {
    "asset": "props.Pouch_Large",
    "name": "The Combs",
-   "size": 0.22,
+   "size": 0.16,
    "owner": "jim"
   }
  },

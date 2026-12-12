@@ -101,8 +101,8 @@
     }
   },
   "objects": {
-    "coins": { "asset": "props.Coin_Pile", "name": "the captain's money", "size": 0.2, "at": "in_chest", "place": "captains_room", "y": 0.6, "hidden": true },
-    "packet": { "asset": "props.Scroll_2", "name": "the oilskin packet", "size": 0.24, "at": "in_chest_2", "place": "captains_room", "y": 0.62, "hidden": true },
+    "coins": { "asset": "props.Coin_Pile", "name": "the captain's money", "size": 0.11, "at": "in_chest", "place": "captains_room", "y": 0.6, "hidden": true },
+    "packet": { "asset": "props.Scroll_2", "name": "the oilskin packet", "size": 0.2, "at": "in_chest_2", "place": "captains_room", "y": 0.62, "hidden": true },
     "light": { "asset": "props.Candle_1", "name": "a candle", "size": 0.14, "owner": "jim" }
   },
   "scenes": {

@@ -273,3 +273,53 @@ class MinHeap {
     [this.keys[a], this.keys[b]] = [this.keys[b], this.keys[a]];
   }
 }
+
+export interface SpotOptions {
+  // Other people's standing points: keep `space` metres from each.
+  others?: XZ[];
+  space?: number;
+  // Half a body's width: how far to keep from furniture.
+  radius?: number;
+  area?: Footprint;
+  // Stand this far from a person being approached (conversation distance),
+  // on the side of `from` if possible.
+  facing?: { at: XZ; distance: number; from: XZ };
+}
+
+// The nearest point to `want` where a person can stand: out of furniture,
+// inside the room, and at least `space` from everyone else. With `facing`,
+// the point is on the circle at conversation distance around that person,
+// nearest the approach direction. Returns `want` when nothing better exists.
+export function freeSpot(want: XZ, obstacles: Footprint[], opts: SpotOptions = {}): XZ {
+  const radius = opts.radius ?? RADIUS;
+  const space = opts.space ?? 1.0;
+  const others = opts.others ?? [];
+  const area = opts.area;
+  const grown = obstacles.map((o) => ({ minX: o.minX - radius, minZ: o.minZ - radius, maxX: o.maxX + radius, maxZ: o.maxZ + radius, yaw: o.yaw }));
+  const ok = (p: XZ) =>
+    !inside(p[0], p[1], grown) &&
+    (!area || (p[0] > area.minX + radius && p[0] < area.maxX - radius && p[1] > area.minZ + radius && p[1] < area.maxZ - radius)) &&
+    others.every((o) => Math.hypot(p[0] - o[0], p[1] - o[1]) >= space - 1e-6);
+  if (opts.facing) {
+    const { at, distance, from } = opts.facing;
+    const base = Math.atan2(from[0] - at[0], from[1] - at[1]);
+    // Around the person, starting from the side the walker comes from.
+    for (let k = 0; k <= 24; k++) {
+      const a = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 12);
+      for (const d of [distance, distance + 0.25, distance + 0.5]) {
+        const p: XZ = [at[0] + Math.sin(a) * d, at[1] + Math.cos(a) * d];
+        if (ok(p)) return p;
+      }
+    }
+    return want;
+  }
+  if (ok(want)) return want;
+  // Rings around the wanted point, nearest first.
+  for (let r = 0.15; r <= 3.0; r += 0.15)
+    for (let k = 0; k < 24; k++) {
+      const a = (k / 24) * Math.PI * 2;
+      const p: XZ = [want[0] + Math.sin(a) * r, want[1] + Math.cos(a) * r];
+      if (ok(p)) return p;
+    }
+  return want;
+}

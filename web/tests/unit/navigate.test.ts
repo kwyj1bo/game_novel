@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clear, findPath, inside, type Footprint, type XZ } from "../../src/engine/world/navigate";
+import { clear, findPath, freeSpot, inside, type Footprint, type XZ } from "../../src/engine/world/navigate";
 
 // Walking around furniture: a path never crosses a footprint, except to step
 // off a seat at the start or onto one at the end.
@@ -84,5 +84,31 @@ describe("findPath", () => {
   it("falls back to a straight walk when no way round exists", () => {
     const wall: Footprint = { minX: -0.2, minZ: -2.5, maxX: 0.2, maxZ: 2.5 };
     expect(findPath([-2, 0], [2, 0], [wall], { area: room })).toEqual([[2, 0]]);
+  });
+});
+
+describe("freeSpot", () => {
+  const table: Footprint = { minX: -0.5, minZ: -0.5, maxX: 0.5, maxZ: 0.5 };
+  const room: Footprint = { minX: -4, minZ: -4, maxX: 4, maxZ: 4 };
+
+  it("keeps a free point as it is", () => {
+    expect(freeSpot([2, 2], [table], { area: room })).toEqual([2, 2]);
+  });
+
+  it("moves a point out of the furniture", () => {
+    const p = freeSpot([0, 0], [table], { area: room });
+    expect(inside(p[0], p[1], [table])).toBe(false);
+    expect(Math.hypot(p[0], p[1])).toBeLessThan(1.2);
+  });
+
+  it("keeps personal space from people already standing", () => {
+    const p = freeSpot([2, 2], [], { area: room, others: [[2.2, 2]], space: 1 });
+    expect(Math.hypot(p[0] - 2.2, p[1] - 2)).toBeGreaterThanOrEqual(1 - 1e-6);
+  });
+
+  it("stops at conversation distance, on the side the walker comes from", () => {
+    const p = freeSpot([0, 3], [], { area: room, facing: { at: [0, 3], distance: 1.1, from: [0, -3] } });
+    expect(Math.hypot(p[0], p[1] - 3)).toBeCloseTo(1.1, 5);
+    expect(p[1]).toBeLessThan(3);
   });
 });

@@ -538,6 +538,16 @@ def test_layout_marks_stay_clear_of_furniture_when_a_long_table_fills_the_back_w
         assert all(abs(x - bx) > hx or abs(z - bz) > hz for bx, bz, hx, hz in boxes), name
 
 
+def test_objects_get_hand_sizes_not_one_size_for_all():
+    from studio.v4.assemble import object_size
+
+    assert object_size("props.Coin") < 0.06
+    assert object_size("props.Coin_Pile") < 0.12
+    assert object_size("props.Key_Gold") < 0.12
+    assert object_size("props.Scroll_2") == 0.2
+    assert object_size("props.Unknown_Thing") == 0.18
+
+
 def test_gateway_trace_has_one_entry_per_request_and_no_text():
     gw = Gateway(api.LLMConfig("fake"), api.PRESETS["preview"],
                  transport=lambda *a: Reply('{"thought": "secret answer text", "action": "finish", "args": "{}"}', 1200, 300))  # fmt: skip

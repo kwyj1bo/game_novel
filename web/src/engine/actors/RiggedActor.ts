@@ -3,6 +3,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import { loadAsset, loadClips, loadRegistry, loadTexture, type Registry, type UseDef } from "../assets/registry";
 import { angleDelta, clamp, damp, rng } from "../core/math";
 import type { ActorSpec, Age, AnimClip } from "../story/schema";
+import type { GripKind, HandFrame } from "../world/grip";
 import { Actor } from "./Actor";
 
 // A character assembled from the V4 asset kit: a base body, outfit and hair
@@ -66,6 +67,13 @@ const PROPORTIONS: Record<Age, Record<string, number>> = {
   adult: {},
   older: {},
 };
+// Finger bends (radians) for each phalanx 1-3, and the thumb, by grip.
+const CURL: Record<GripKind, [number, number, number, number]> = {
+  long: [1.15, 1.25, 0.85, 0.5],
+  small: [0.75, 0.9, 0.6, 0.35],
+  flat: [0.3, 0.4, 0.25, 0.2],
+};
+
 // An older person's resting stoop, in degrees of spine pitch.
 const STOOP: Record<Age, number> = { child: 0, teen: 0, adult: 0, older: 9 };
 
@@ -88,6 +96,11 @@ export class RiggedActor extends Actor {
   private legLift = 0;
   private seatLift = 0;
   seated = false;
+  // What the right hand holds, by shape (set by the stage): it curls the
+  // fingers around the object and raises the forearm to carry it.
+  hold: GripKind | null = null;
+  private carry = 0;
+  private handFrameCache: HandFrame | null = null;
   emotion: Emotion = "calm";
   // Where arm layers aim (a person or object the action is about).
   attention: THREE.Vector3 | null = null;
@@ -496,6 +509,18 @@ export class RiggedActor extends Actor {
       this.aimArm("l", p.clone().add(side), a.w);
     }
 
+    // Carrying: the right forearm comes up in front of the body (not during a
+    // clip of its own, which moves the arm itself).
+    this.carry = damp(this.carry, this.hold && !this.oneShot && !this.heldShot ? 1 : 0, 6, dt);
+    if (this.carry > 0.01) {
+      // (Own vectors: fwd is a shared scratch vector.) `left` is the character's left.
+      const ahead = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+      const left = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+      // Upper arm hangs a little forward and out; the forearm points ahead, slightly in, near level.
+      this.swingBone("upperarm_r", "lowerarm_r", ahead.clone().multiplyScalar(0.3).add(new THREE.Vector3(0, -1, 0)).addScaledVector(left, -0.1), this.carry * 0.8);
+      this.swingBone("lowerarm_r", "hand_r", ahead.clone().add(new THREE.Vector3(0, -0.2, 0)).addScaledVector(left, 0.25), this.carry * 0.85);
+    }
+
     // Arm toward the attention point: point, give, receive, hug.
     const target = this.attention;
     for (const [name, arm] of [["point_target", "r"], ["reach_target", "r"], ["hug", "both"]] as const) {
@@ -514,6 +539,56 @@ export class RiggedActor extends Actor {
       p.y += 0.25;
       this.aimArm("r", p, wave.weight);
     }
+    if (this.hold) this.curlFingers(this.hold);
+  }
+
+  // Turns a bone so the direction to its child points along `dir` (weighted).
+  private swingBone(name: string, child: string, dir: THREE.Vector3, w: number): void {
+    const b = this.bones.get(name);
+    const c = this.bones.get(child);
+    if (!b || !c || !b.parent) return;
+    const from = b.getWorldPosition(new THREE.Vector3());
+    const cur = c.getWorldPosition(new THREE.Vector3()).sub(from).normalize();
+    Q2.setFromUnitVectors(cur, dir.clone().normalize());
+    Q2.slerp(Q3.identity(), 1 - clamp(w, 0, 1));
+    b.parent.getWorldQuaternion(Q1);
+    b.quaternion.premultiply(Q3.copy(Q1).invert().multiply(Q2).multiply(Q1));
+    b.updateMatrixWorld(true);
+  }
+
+  // Closes the right hand's fingers around what it holds: a fist for long
+  // things, a cupped hand for small ones, a light hold for flat ones.
+  private curlFingers(kind: GripKind): void {
+    const hand = this.bones.get("hand_r");
+    const f = this.handFrame();
+    if (!hand || !f) return;
+    const curl = CURL[kind];
+    // Bend about the knuckle line (the hand's across axis), toward the palm.
+    const axis = f.across.clone().transformDirection(hand.matrixWorld);
+    const tip = f.finger.clone().transformDirection(hand.matrixWorld);
+    const toward = f.normal.clone().transformDirection(hand.matrixWorld);
+    // A positive turn about `axis` takes the fingers toward the palm, or the other way: check once.
+    const sign = new THREE.Vector3().crossVectors(axis, tip).dot(toward) >= 0 ? 1 : -1;
+    for (const finger of ["index", "middle", "ring", "pinky"])
+      for (let k = 1; k <= 3; k++) this.rotateWorld(`${finger}_0${k}_r`, axis, sign * curl[k - 1]);
+    // The thumb closes over the object.
+    this.rotateWorld("thumb_02_r", tip, sign * curl[3]);
+    this.rotateWorld("thumb_03_r", tip, sign * curl[3] * 0.6);
+  }
+
+  // The right hand's frame in the hand bone's space (palm centre and axes), from the rig.
+  handFrame(): HandFrame | null {
+    if (this.handFrameCache) return this.handFrameCache;
+    const [m, i, p, t] = ["middle_01_r", "index_01_r", "pinky_01_r", "thumb_01_r"].map((n) => this.bones.get(n));
+    if (!m || !i || !p || !t) return null;
+    const finger = m.position.clone().normalize();
+    const across = i.position.clone().sub(p.position);
+    across.addScaledVector(finger, -across.dot(finger)).normalize();
+    const normal = new THREE.Vector3().crossVectors(finger, across).normalize();
+    if (normal.dot(t.position) < 0) normal.negate();
+    const palm = m.position.clone().multiplyScalar(0.6);
+    this.handFrameCache = { palm, finger, across, normal };
+    return this.handFrameCache;
   }
 
   private bonePos(name: string, out: THREE.Vector3): THREE.Vector3 {

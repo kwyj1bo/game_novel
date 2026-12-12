@@ -239,6 +239,9 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
       // Furniture and props. Named chests and cabinets can open (their lid bone turns).
       const lids = new Map<string, THREE.Object3D>();
       const obstacles: Footprint[] = [];
+      // Half each named piece's depth, once its model is known: the mark in
+      // front of it goes just past its edge, not a fixed distance from its centre.
+      const halfDepth = new Map<string, number>();
       for (const p of spec.pieces) {
         const m = get(p.asset);
         if (!m) continue;
@@ -249,6 +252,7 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
         const fp = footprint(m, p.at, p.yaw, p.y);
         root.add(place(m, p.at, p.yaw, p.y));
         if (fp) obstacles.push(fp);
+        if (fp && p.name && !p.seat) halfDepth.set(p.name, (fp.maxZ - fp.minZ) / 2);
         if (p.name && OPENABLE.test(p.asset)) {
           let lid: THREE.Object3D | null = null;
           m.traverse((o) => {
@@ -290,6 +294,13 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
 
       const marks: Record<string, THREE.Vector3> = {};
       for (const [k, v] of Object.entries(marks2d)) marks[k] = new THREE.Vector3(v[0], 0, v[1]);
+      // Standing marks just past each piece's front edge, by its real depth.
+      for (const p of spec.pieces) {
+        const h = p.name ? halfDepth.get(p.name) : undefined;
+        if (h === undefined || p.seat) continue;
+        const off = Math.max(0.95, h + 0.45);
+        marks[`at_${p.name}`] = new THREE.Vector3(p.at[0] + Math.sin(p.yaw) * off, 0, p.at[1] + Math.cos(p.yaw) * off);
+      }
       // Legacy marks so v1-v3 beats still resolve.
       const r = Math.min(1.8, Math.min(w, d) * 0.2);
       [0, -28, 28, -56, 56].forEach((deg, i) => {
