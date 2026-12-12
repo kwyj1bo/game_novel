@@ -72,3 +72,106 @@ One run of each on the same laptop:
   |---|---|---|---|---|---|
   | A | 3,951 | 0 | 0 | 0 | 1.0 m |
   | B | 12,163 | 0 | 0 | 0 | 1.0 m |
+
+## Sitting: legs through the seat
+
+Reported after the review: in Demo B, Della sat with her thighs and shins
+through the bench. The causes, measured in the browser:
+
+- Every seat put the actor's origin on the seat's centre. The sit clip puts the
+  hips 0.27 m behind the origin and 0.50 m up, so on this bench (top 0.53 m,
+  0.53 m deep) the hips, thighs and knees were inside the plank.
+- A seated actor who then did a standing action (`interact` in `s4_waiting`)
+  played the full standing clip. The body stood up through the bench.
+- At the start of a sit, the walk and idle stances put one leg behind the body,
+  into the seat's front edge.
+
+The fix applies to every seat in every location, with nothing set per scene
+(`web/src/engine/world/seating.ts`):
+
+1. The engine measures the actor's own body: it poses a copy of the body with the
+   sit clips and reads the hip and leg skin, seated and while sitting down.
+2. It measures the furniture round the seat: rays down and up in 13 lanes
+   across the body's width give the solid layers of each column (seat, its
+   underside, a chair back, a table top above, a wall).
+3. It puts the actor at the deepest spot where the thighs rest on the seat
+   top and no leg or hip skin is inside anything once seated. If a seat cannot
+   take the body facing its own way, it tries a quarter turn and a half turn.
+   If no way is clean, the actor stays standing (with a console warning).
+4. The actor walks to the seat's front, turns, and steps back onto the seat in
+   the sit clip's first stance.
+5. While seated, a standing action moves only the upper body. The hips and
+   legs keep the sitting pose.
+
+An independent check reads the live skin of every seated actor. It counts a
+point as inside furniture when the first face above it and the first face
+below it are both seen from behind:
+
+Final run, after every fix below:
+
+| Scene | Seated: points inside (of about 1,300) | While sitting down |
+|---|---|---|
+| B `s4_waiting`, Della on the bench | 0 (was 95, from the standing action) | 38, up to 5 cm: the calf against the front edge |
+| B `s5_gifts`, Jim on the bench | 0 | 0 |
+| B `wrong_0_1`, Della on the bench | 0 | not sampled |
+| A `chest`, the mother on the stool | 0 | 37, up to 12 cm: at the start of the sit, for about 0.1 s, the right foot passes a stool leg |
+
+The sampled moments while sitting down change from run to run. In an earlier
+run the same sits gave 14, 2 and 4 points.
+
+A test room with every seat-like model in the kit (not committed):
+
+| Seat | Result |
+|---|---|
+| Chair, bench, stool, barrel, bench side-on | seated; at most 4 points, up to 1.1 cm deep |
+| Stool and chair pulled up to a table | seated; at most 8 points, up to 1.5 cm deep |
+| Twin bed | stays standing: the mattress overhangs its base, and the sit clip starts with the calves under that overhang |
+| Crate (1.06 m tall) | stays standing: too tall to sit on |
+
+Points less than 2 cm deep are clothing resting on the seat; they do not show.
+
+Codex reviewed the change twice. It found these faults, and all of them are fixed:
+
+- Fits with skin still inside were accepted.
+- Three sample lanes missed the outer leg.
+- A table top could hide a stool under it.
+- Walls taller than the ray start were invisible.
+- Only the final pose was checked.
+- A stand could be overtaken by a sit still on its way.
+- An action during the step back could leave the sit waiting forever.
+- Removing an actor did not cancel its sit.
+- Overlapping meshes left a false gap between them.
+
+The unit tests (`web/tests/unit/seating.test.ts`) cover:
+
+- the bench;
+- a stool under a table's edge;
+- a chair back;
+- a seat that is too tall;
+- a wall behind a seat;
+- overlapping meshes;
+- a seat where the legs cannot hang clear.
+
+One more fault came out of the spacing check. In `flee`, two people sent off
+in the same beat plan their walks in turn. The mother's walk was planned before
+Jim's stop was known, and it passed 0.49 m from him (the limit is 0.5 m). Now,
+when someone is sent to a spot, anyone already walking near that spot is
+re-routed round it. Their walk does not end early.
+
+The older browser suite then found a story that stopped (an uploaded book,
+"Diagon Alley"). The re-route sent Hagrid round a corner inside another
+person's passing distance. Each frame, stepping aside pushed him back from
+that corner as far as he walked towards it, so the walk never ended. Now every
+walk has a safety net: a walker that gets no closer to its next point for
+1.5 s goes on to the next point, or stops where it is at the end. A story beat
+can no longer wait for ever on a walk.
+
+
+Checks after the seating work, one run each:
+
+- Unit tests (vitest): 116 passed (7 new in `seating.test.ts`).
+- V4 browser suite: 5 passed. This includes the spacing check over every
+  branch of both demos, which found 0 frames touching, too close or inside
+  furniture.
+- Older browser suite: 16 passed.
+- No Python code changed, so pytest was not run again.

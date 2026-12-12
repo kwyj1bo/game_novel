@@ -25,7 +25,7 @@ const OUT = "test-results/spacing";
 interface Audit {
   frames: number;
   tooClose: { scene: string; a: string; b: string; d: number }[];
-  touching: { scene: string; a: string; b: string; d: number }[];
+  touching: { scene: string; a: string; b: string; d: number; at: number[]; state: string[] }[];
   inFurniture: { scene: string; actor: string; x: number; z: number; moving: boolean }[];
   closest: number;
   holding: string[];
@@ -83,7 +83,8 @@ async function install(page: Page) {
             const [ia, a] = on[i];
             const [ib, b] = on[j];
             const d = Math.hypot(a.position.x - b.position.x, a.position.z - b.position.z);
-            if (d < TOUCH) audit.touching.push({ scene, a: ia, b: ib, d: +d.toFixed(2) });
+            if (d < TOUCH)
+              audit.touching.push({ scene, a: ia, b: ib, d: +d.toFixed(2), at: [a.position.x, a.position.z, b.position.x, b.position.z].map((n) => +n.toFixed(2)), state: [a.move ? "moving" : a.seated ? "seated" : "still", b.move ? "moving" : b.seated ? "seated" : "still"] });
             if (!a.move && !b.move && !a.seated && !b.seated) {
               audit.closest = Math.min(audit.closest, d);
               if (d < TALK) audit.tooClose.push({ scene, a: ia, b: ib, d: +d.toFixed(2) });
@@ -167,7 +168,7 @@ async function playAllBranches(page: Page, story: Story, start: string, name: st
     frames_touching: audit.touching.length,
     frames_in_furniture: audit.inFurniture.length,
     too_close_pairs: [...new Set(audit.tooClose.map((v) => `${v.scene} ${v.a}-${v.b}`))],
-    touching_pairs: [...new Set(audit.touching.map((v) => `${v.scene} ${v.a}-${v.b}`))],
+    touching_pairs: audit.touching.map((v) => `${v.scene} ${v.a}-${v.b} ${v.d} m at (${v.at[0]}, ${v.at[1]}) ${v.state[0]} and (${v.at[2]}, ${v.at[3]}) ${v.state[1]}`),
     in_furniture: Object.entries(
       audit.inFurniture.reduce<Record<string, number>>((m, v) => {
         const k = `${v.scene} ${v.actor}${v.moving ? " (walking)" : ""}`;

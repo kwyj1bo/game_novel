@@ -17,6 +17,8 @@ import { buildParts } from "../actors/procedural";
 import type { LocationContext, LocationDef, LocationInstance } from "./Location";
 import { findPath, freeSpot, inside, type XZ } from "./navigate";
 import { holdPose } from "./grip";
+import { angleDelta } from "../core/math";
+import { fitSeat, seatProfile, type SeatFit, type SeatProfile } from "./seating";
 
 const FOCUS_LIFT = 1.3;
 // People standing still keep at least this far apart (centre to centre, metres).
@@ -29,6 +31,10 @@ const BODY = 0.22;
 const PASSING = 0.7;
 // People nearer than this to a speaker turn their whole body to them.
 const TURN_TO_TALK = 3.0;
+const UP = new THREE.Vector3(0, 1, 0);
+// The share of leg skin that may brush furniture for a moment while sitting
+// down (heels against the side of a bed); none may end up inside.
+const SWEEP_GRAZE = 0.05;
 
 // The 3D world behind the Stage port: owns the scene, the current location,
 // actors, camera, particles and effects, and advances them every frame.
@@ -115,6 +121,9 @@ export class ThreeStage implements Stage {
       disposeTree(this.location.root);
     }
     this.particles.clear();
+    this.seats.clear();
+    this.ops.clear();
+    this.profiles.clear();
     const loc = def.build(this.ctx);
     for (const m of def.info.marks) {
       if (!loc.marks[m]) throw new Error(`location ${id} declares mark "${m}" but does not build it`);
@@ -185,6 +194,9 @@ export class ThreeStage implements Stage {
   removeActor(id: string): void {
     const a = this.actors.get(id);
     if (!a) return;
+    // A sit still on its way gives up, and the seat is free again.
+    this.bump(id);
+    this.seats.delete(id);
     a.dispose();
     this.actors.delete(id);
   }
@@ -198,7 +210,24 @@ export class ThreeStage implements Stage {
     // Walking up to someone stops at conversation distance, not in their face.
     const other = typeof to === "string" && to !== id ? this.actors.get(to) : undefined;
     const dest = this.standingSpot(id, this.floorPoint(to), to, other ? other.destination : undefined, a.position);
-    return a.moveTo(dest, run, instant, instant ? [] : this.route(a.position, dest, id));
+    const walk = a.moveTo(dest, run, instant, instant ? [] : this.route(a.position, dest, id));
+    if (!instant) this.clearWay(id, dest);
+    return walk;
+  }
+
+  // Someone already walking, whose way passes close to where `id` will now
+  // stand, goes round that spot (two people sent off at once plan in turn).
+  private clearWay(id: string, spot: THREE.Vector3): void {
+    for (const [oid, o] of this.actors) {
+      if (oid === id || !o.isMoving || o.posed || !o.root.visible) continue;
+      let from = o.position;
+      let near = false;
+      for (const p of o.pathAhead) {
+        if (segmentDistance(spot, from, p) < PASSING) near = true;
+        from = p;
+      }
+      if (near && o.destination.distanceTo(spot) > BODY * 2) o.reroute(this.route(o.position, o.destination, oid));
+    }
   }
 
   // Where an actor can actually stand near `want`: out of the furniture,
@@ -228,9 +257,12 @@ export class ThreeStage implements Stage {
   // furniture and the other people standing in it.
   private route(from: THREE.Vector3, to: THREE.Vector3, id?: string): THREE.Vector3[] {
     const walk = this.location?.walk;
+    // Around everyone standing, and around where anyone walking will stand:
+    // two people sent off together must not plan through each other's stops.
     const people = [...this.actors]
-      .filter(([oid, o]) => oid !== id && o.root.visible && !o.isMoving)
-      .map(([, o]) => ({ minX: o.position.x - BODY, minZ: o.position.z - BODY, maxX: o.position.x + BODY, maxZ: o.position.z + BODY }));
+      .filter(([oid, o]) => oid !== id && o.root.visible)
+      .map(([, o]) => o.destination)
+      .map((p) => ({ minX: p.x - BODY, minZ: p.z - BODY, maxX: p.x + BODY, maxZ: p.z + BODY }));
     const obstacles = [...(walk?.obstacles ?? []), ...people];
     if (!obstacles.length) return [];
     const path = findPath([from.x, from.z], [to.x, to.z], obstacles, { area: walk?.area });
@@ -276,28 +308,104 @@ export class ThreeStage implements Stage {
 
   async sit(id: string, at: Target | undefined, instant: boolean): Promise<void> {
     const a = this.need(id);
+    // A later stand, or a new room, cancels a sit still on its way.
+    const op = this.bump(id);
     // No seat named: the nearest free seat in the room. Without one, stay
     // standing: sitting on nothing puts the legs through whatever is in front.
     if (at === undefined) {
       at = this.freeSeat(id) ?? undefined;
       if (at === undefined) return;
     }
-    {
-      const seat = this.floorPoint(at);
-      const name = typeof at === "string" && at.startsWith("seat_") ? at.slice(5) : null;
-      // The seat's front: where someone stands to sit down, and the way they face once seated.
-      const front = name ? this.mark(`at_${name}`) : null;
-      const facing = this.mark(`${typeof at === "string" ? at : ""}_facing`) ?? (front ? seat.clone().add(front.clone().sub(seat).multiplyScalar(3)) : null);
-      if (!instant) {
-        // The front is a waypoint, not a stop: the seat stays the destination
-        // the whole way, so nobody else picks this seat meanwhile.
-        const via = front ? [...this.route(a.position, front, id), front.clone()] : this.route(a.position, seat, id);
-        await a.moveTo(seat, false, false, via);
-      } else a.place(seat);
-      a.face(facing ?? this.focusPoint(this.nearestOther(id) ?? "camera"), instant);
+    if (typeof at === "string" && at.startsWith("seat_")) this.seats.set(id, at);
+    const seat = this.floorPoint(at);
+    const name = typeof at === "string" && at.startsWith("seat_") ? at.slice(5) : null;
+    // The seat's front: where someone stands to sit down, and the way they face once seated.
+    const front = name ? this.mark(`at_${name}`) : null;
+    const facing = this.mark(`${typeof at === "string" ? at : ""}_facing`) ?? (front ? seat.clone().add(front.clone().sub(seat).multiplyScalar(3)) : null) ?? this.focusPoint(this.nearestOther(id) ?? "camera");
+    let forward = facing.clone().sub(seat).setY(0);
+    if (forward.lengthSq() < 1e-6) forward = new THREE.Vector3(Math.sin(a.facing), 0, Math.cos(a.facing));
+    forward.normalize();
+    // Where to stop, which way to face and how high to sit: from this body and
+    // this seat's real shape. With no clean fit any way round, stay standing.
+    let stop = seat;
+    if (a instanceof RiggedActor) {
+      // Walk to the seat's front while the fit is worked out.
+      const [fit] = await Promise.all([this.fitSeat(a, seat, forward), !instant && front ? a.moveTo(front, false, false, this.route(a.position, front, id)) : null]);
+      if (op !== this.ops.get(id)) return;
+      if (!fit) {
+        console.warn(`${id} cannot sit at ${typeof at === "string" ? at : "that spot"} without going through the furniture: standing instead`);
+        this.seats.delete(id);
+        a.face(facing, instant);
+        return;
+      }
+      forward = fit.forward;
+      stop = seat.clone().addScaledVector(forward, fit.t);
+      a.seatRaise = fit.lift;
     }
+    if (!instant) {
+      // From the seat's front: turn round, then step back onto the seat
+      // (walking at it would swing a foot into it).
+      const backing = !!front && a.position.distanceTo(stop) < 1.0;
+      if (backing) {
+        a.face(stop.clone().add(forward), false);
+        await this.turned(a);
+        if (op !== this.ops.get(id)) return;
+        if (a instanceof RiggedActor) a.readySit(true);
+      }
+      await a.moveTo(stop, false, false, backing ? [] : this.route(a.position, stop, id), backing);
+    } else a.place(stop);
+    if (op !== this.ops.get(id)) {
+      if (a instanceof RiggedActor) a.readySit(false);
+      return;
+    }
+    a.face(stop.clone().add(forward), instant);
     if (a instanceof RiggedActor) await a.sit(instant);
     else await a.play("sit", true, instant);
+  }
+
+  // Sampled seat surroundings, by seat and direction, for the current room.
+  private readonly profiles = new Map<string, Promise<SeatProfile | null>>();
+  // Resolves once the actor faces where it is turning to (or after a second).
+  private async turned(a: Actor): Promise<void> {
+    const t0 = performance.now();
+    while (performance.now() - t0 < 1000) {
+      if (Math.abs(angleDelta(a.yaw, a.facing)) < 0.15) return;
+      await new Promise((resolve) => setTimeout(resolve, 16));
+    }
+  }
+
+  // Seat marks taken, by actor: kept until that actor stands or the room changes.
+  private readonly seats = new Map<string, string>();
+  // The latest sit or stand of each actor (an older one still running gives way).
+  private readonly ops = new Map<string, number>();
+  private opCount = 0;
+  private bump(id: string): number {
+    const op = ++this.opCount;
+    this.ops.set(id, op);
+    return op;
+  }
+
+  // The seat fit facing the seat's own way, else turned a quarter or half
+  // round (the side of a bed, not its foot). Only a fit with no skin inside
+  // furniture, seated or while sitting down, is used.
+  private async fitSeat(a: RiggedActor, seat: THREE.Vector3, forward: THREE.Vector3): Promise<(SeatFit & { forward: THREE.Vector3 }) | null> {
+    const root = this.location?.root;
+    const body = root ? await a.seatedBody() : null;
+    if (!root || !body) return null;
+    for (const turn of [0, Math.PI / 2, -Math.PI / 2, Math.PI]) {
+      const dir = forward.clone().applyAxisAngle(UP, turn);
+      // Furniture does not move: each seat and direction is sampled once per room.
+      const key = `${seat.x.toFixed(2)},${seat.z.toFixed(2)},${Math.atan2(dir.x, dir.z).toFixed(2)}`;
+      let profile = this.profiles.get(key);
+      if (!profile) this.profiles.set(key, (profile = seatProfile(root, seat, dir)));
+      const prof = await profile;
+      if (this.location?.root !== root) return null;
+      const fit = prof ? fitSeat(body, prof, SWEEP_GRAZE) : null;
+      if (!fit || fit.inside > 0 || fit.sweep > SWEEP_GRAZE * body.points.length / 3) continue;
+      // Brushing an edge for a moment while sitting down is allowed; ending inside furniture is not.
+      return { ...fit, forward: dir };
+    }
+    return null;
   }
 
   // The nearest seat mark nobody is sitting on or standing at.
@@ -308,7 +416,7 @@ export class ThreeStage implements Stage {
     let bestD = Infinity;
     for (const [k, p] of Object.entries(marks)) {
       if (!k.startsWith("seat_") || k.endsWith("_facing")) continue;
-      const taken = [...this.actors].some(([oid, o]) => oid !== id && o.root.visible && Math.hypot(o.destination.x - p.x, o.destination.z - p.z) < 0.4);
+      const taken = [...this.actors].some(([oid, o]) => oid !== id && o.root.visible && (this.seats.get(oid) === k || Math.hypot(o.destination.x - p.x, o.destination.z - p.z) < 0.4));
       const d = Math.hypot(a.position.x - p.x, a.position.z - p.z);
       if (!taken && d < bestD) [best, bestD] = [k, d];
     }
@@ -317,6 +425,8 @@ export class ThreeStage implements Stage {
 
   async stand(id: string, instant: boolean): Promise<void> {
     const a = this.need(id);
+    this.bump(id);
+    this.seats.delete(id);
     if (a instanceof RiggedActor) await a.stand(instant);
     else await a.play("idle", false, instant);
   }
@@ -862,4 +972,13 @@ function disposeTree(root: THREE.Object3D): void {
       }
     }
   });
+}
+
+// Distance on the floor from p to the segment a-b.
+function segmentDistance(p: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3): number {
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  const len = dx * dx + dz * dz;
+  const t = len > 1e-9 ? Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.z - a.z) * dz) / len)) : 0;
+  return Math.hypot(p.x - (a.x + dx * t), p.z - (a.z + dz * t));
 }

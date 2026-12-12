@@ -4,6 +4,7 @@ import { loadAsset, loadClips, loadRegistry, loadTexture, type Registry, type Us
 import { angleDelta, clamp, damp, rng } from "../core/math";
 import type { ActorSpec, Age, AnimClip } from "../story/schema";
 import type { GripKind, HandFrame } from "../world/grip";
+import type { SeatedBody } from "../world/seating";
 import { Actor } from "./Actor";
 
 // A character assembled from the V4 asset kit: a base body, outfit and hair
@@ -16,6 +17,12 @@ import { Actor } from "./Actor";
 export type Emotion = "calm" | "happy" | "sad" | "angry" | "afraid" | "surprised" | "tense";
 
 const FADE = 0.28;
+// Bones of the hips and legs: the skin that sits on a seat or hangs from it.
+const LEG_BONES = /pelvis|hips|thigh|calf|shin|knee|foot|ball|toe/i;
+// The bones a seated body keeps in the sitting pose while its upper body acts.
+const SEATED_LEGS = /^(root|pelvis|thigh_[lr]|calf_[lr]|foot_[lr]|ball_[lr]|ball_leaf_[lr]|thigh_twist\w*|calf_twist\w*)$/;
+// How fast a seated body rises onto (or sinks off) its seat, per second.
+const SEAT_LIFT_RATE = 6;
 const UP = new THREE.Vector3(0, 1, 0);
 const V1 = new THREE.Vector3();
 const V2 = new THREE.Vector3();
@@ -100,6 +107,15 @@ export class RiggedActor extends Actor {
   private legLift = 0;
   private seatLift = 0;
   seated = false;
+  // Set by the stage before a sit: how far this seat raises the body above
+  // where the sit clip has it (a bench higher than the clip's chair).
+  seatRaise = 0;
+  // Stepping back onto a seat: stand in the sit clip's first frame until the sit.
+  private sitReady = false;
+  readySit(on: boolean): void {
+    this.sitReady = on;
+  }
+  private seatedBodyCache: SeatedBody | null = null;
   // What the right hand holds, by shape (set by the stage): it curls the
   // fingers around the object and raises the forearm to carry it.
   hold: GripKind | null = null;
@@ -301,7 +317,7 @@ export class RiggedActor extends Actor {
     if (use === "stand_up") return this.stand(instant);
     const d = this.useDef(use);
     if (!d || !this.mixer) return;
-    this.endShot(false);
+    this.endShot(false, this.seated);
     for (const l of this.layers.values()) l.target = 0;
     if (d.layer) this.layer(d.layer, 1, instant);
     const clip = this.clipFor(use);
@@ -316,7 +332,10 @@ export class RiggedActor extends Actor {
       if (!hold && d.layer) this.layer(d.layer, 0, false);
       return;
     }
-    const action = this.mixer.clipAction(clip);
+    // Seated, a standing clip moves only the upper body: the hips and legs
+    // keep the sitting pose, so nothing stands up through the seat.
+    if (this.seated) this.holdSeatedLegs();
+    const action = this.mixer.clipAction(this.seated ? this.partClip(clip, "upper") : clip);
     action.reset();
     action.setLoop(d.once ? THREE.LoopRepeat : THREE.LoopOnce, d.once ? 1 : 1);
     action.clampWhenFinished = true;
@@ -346,11 +365,50 @@ export class RiggedActor extends Actor {
     else {
       action.fadeOut(FADE);
       this.base = null;
+      this.releaseSeatedLegs();
     }
     s.resolve();
   }
 
-  private endShot(clearLayers: boolean): void {
+  // The sitting pose on the hips and legs alone, under an upper-body clip.
+  private seatedLegs: THREE.AnimationAction | null = null;
+  private readonly parts = new Map<string, THREE.AnimationClip>();
+
+  // At full weight at once, and the same clip as the seated base: the legs
+  // never blend towards a standing pose while the clips above them change.
+  private holdSeatedLegs(): void {
+    const sit = this.clipFor("sit_idle");
+    if (!sit || !this.mixer) return;
+    const legs = this.mixer.clipAction(this.partClip(sit, "legs"));
+    legs.stopFading();
+    if (!legs.isRunning()) {
+      legs.reset().setLoop(THREE.LoopRepeat, Infinity).play();
+      if (this.base?.action.getClip() === sit) legs.time = this.base.action.time;
+    }
+    legs.enabled = true;
+    legs.setEffectiveWeight(1);
+    this.seatedLegs = legs;
+  }
+
+  private releaseSeatedLegs(): void {
+    this.seatedLegs?.fadeOut(FADE);
+    this.seatedLegs = null;
+  }
+
+  // A clip cut down to the hips and legs, or to everything above them.
+  private partClip(clip: THREE.AnimationClip, part: "legs" | "upper"): THREE.AnimationClip {
+    const key = `${clip.uuid}:${part}`;
+    let out = this.parts.get(key);
+    if (!out) {
+      const legs = (t: THREE.KeyframeTrack) => SEATED_LEGS.test(t.name.split(".")[0]);
+      out = new THREE.AnimationClip(`${clip.name}:${part}`, clip.duration, clip.tracks.filter((t) => (part === "legs" ? legs(t) : !legs(t))));
+      this.parts.set(key, out);
+    }
+    return out;
+  }
+
+  private endShot(clearLayers: boolean, keepLegs = false): void {
+    if (!keepLegs) this.releaseSeatedLegs();
     if (this.oneShot) {
       const s = this.oneShot;
       this.oneShot = null;
@@ -365,25 +423,110 @@ export class RiggedActor extends Actor {
     if (clearLayers) for (const l of this.layers.values()) l.target = 0;
   }
 
+  // This character's body when seated and while sitting down, measured once:
+  // the sit clips are posed on a copy of the body and the lower-body skin is
+  // read back, in the actor's own frame (x to the side, z forward, y up).
+  async seatedBody(): Promise<SeatedBody | null> {
+    await this.ready;
+    if (this.seatedBodyCache) return this.seatedBodyCache;
+    const idle = this.clipFor("sit_idle");
+    const down = this.clipFor("sit_down");
+    if (!(idle ?? down) || !this.model) return null;
+    // Cloning copies userData through JSON, and some of it points back at this actor.
+    const kept: [THREE.Object3D, Record<string, unknown>][] = [];
+    this.model.traverse((o) => {
+      kept.push([o, o.userData]);
+      o.userData = {};
+    });
+    let copy: THREE.Object3D;
+    try {
+      copy = cloneSkinned(this.model);
+    } finally {
+      for (const [o, d] of kept) o.userData = d;
+    }
+    copy.position.set(this.model.position.x, this.model.userData.groundY as number, this.model.position.z);
+    const bones = new Map<string, THREE.Bone>();
+    copy.traverse((o) => {
+      if ((o as THREE.Bone).isBone) bones.set(o.name, o as THREE.Bone);
+    });
+    const pelvis = bones.get("pelvis");
+    if (!pelvis) return null;
+    const hair = new Set(this.hairMeshes.map((m) => m.name));
+    const meshes: THREE.SkinnedMesh[] = [];
+    copy.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (m.isSkinnedMesh && !hair.has(m.name)) meshes.push(m);
+    });
+    const mixer = new THREE.AnimationMixer(copy);
+    const v = new THREE.Vector3();
+    // The skin that moves with the hips and legs (not hands resting on the lap).
+    const pose = (clip: THREE.AnimationClip, time: number): Float32Array => {
+      mixer.stopAllAction();
+      mixer.clipAction(clip).reset().play();
+      mixer.setTime(time);
+      for (const [b, f] of this.proportions) bones.get(b.name)?.scale.setScalar(f);
+      copy.updateMatrixWorld(true);
+      const out: number[] = [];
+      for (const m of meshes) {
+        const pos = m.geometry.getAttribute("position");
+        const si = m.geometry.getAttribute("skinIndex");
+        const sw = m.geometry.getAttribute("skinWeight");
+        if (!pos || !si || !sw) continue;
+        const step = Math.max(1, Math.floor(pos.count / 3000));
+        for (let i = 0; i < pos.count; i += step) {
+          let top = 0;
+          for (let k = 1; k < 4; k++) if (sw.getComponent(i, k) > sw.getComponent(i, top)) top = k;
+          if (!LEG_BONES.test(m.skeleton.bones[si.getComponent(i, top)]?.name ?? "")) continue;
+          m.getVertexPosition(i, v);
+          v.applyMatrix4(m.matrixWorld);
+          out.push(v.x, v.z, v.y);
+        }
+      }
+      return new Float32Array(out);
+    };
+    const points = idle ? pose(idle, 0) : pose(down!, down!.duration - 1e-3);
+    const hip = pelvis.getWorldPosition(new THREE.Vector3());
+    const sweep = down ? [0, 0.08, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9].map((f) => ({ at: f * down.duration, points: pose(down, f * down.duration) })) : [];
+    mixer.stopAllAction();
+    mixer.uncacheRoot(copy);
+    if (!points.length) return null;
+    this.seatedBodyCache = { pelvis: [hip.z, hip.y], points, sweep, legLift: this.legLift, liftRate: SEAT_LIFT_RATE };
+    return this.seatedBodyCache;
+  }
+
   async sit(instant: boolean): Promise<void> {
     await this.ready;
     if (this.seated) return;
     this.endShot(false);
     this.seated = true;
+    if (instant) this.seatLift = this.legLift + this.seatRaise;
+    this.sitReady = false;
     const clip = this.clipFor("sit_down");
     if (instant || !clip || !this.mixer) {
       this.base = null;
       return;
     }
     const action = this.mixer.clipAction(clip);
-    action.reset().setLoop(THREE.LoopOnce, 1);
-    action.clampWhenFinished = true;
-    action.fadeIn(0.2).play();
-    this.base?.action.fadeOut(0.2);
+    if (this.base?.key === "sit_ready" && this.base.action === action) {
+      // Already standing in its first frame: carry on from there (at full
+      // weight, even if something faded it out meanwhile).
+      action.stopFading();
+      action.enabled = true;
+      action.setEffectiveWeight(1);
+      action.paused = false;
+      action.play();
+      this.base = null;
+    } else {
+      action.reset().setLoop(THREE.LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.fadeIn(0.2).play();
+      this.base?.action.fadeOut(0.2);
+    }
     await new Promise<void>((resolve) => (this.oneShot = { action, hold: false, resolve }));
   }
 
   async stand(instant: boolean): Promise<void> {
+    this.sitReady = false;
     await this.ready;
     if (!this.seated) return;
     this.endShot(false);
@@ -423,8 +566,20 @@ export class RiggedActor extends Actor {
 
   protected pose(dt: number): void {
     if (!this.mixer || !this.model) return;
-    const key = this.baseKey();
-    if (!this.oneShot && !this.heldShot && this.base?.key !== key) {
+    const key = this.sitReady && !this.seated ? "sit_ready" : this.baseKey();
+    if (!this.oneShot && !this.heldShot && this.base?.key !== key && key === "sit_ready") {
+      // About to sit: hold the sit clip's first frame (feet together, under the hips).
+      const clip = this.clipFor("sit_down");
+      if (clip) {
+        const action = this.mixer.clipAction(clip);
+        action.reset().setLoop(THREE.LoopOnce, 1);
+        action.clampWhenFinished = true;
+        action.paused = true;
+        action.fadeIn(FADE).play();
+        if (this.base && this.base.action !== action) this.base.action.fadeOut(FADE);
+        this.base = { key, action };
+      }
+    } else if (!this.oneShot && !this.heldShot && this.base?.key !== key) {
       const clip = this.clipFor(key) ?? this.clipFor("idle");
       if (clip) {
         const action = this.mixer.clipAction(clip);
@@ -444,7 +599,7 @@ export class RiggedActor extends Actor {
     this.mixer.update(dt);
     this.applyProportions();
     // Seated, the hips rest on the seat: undo the standing lift from shorter legs (the feet dangle).
-    this.seatLift = damp(this.seatLift, this.seated ? this.legLift : 0, 6, dt);
+    this.seatLift = damp(this.seatLift, this.seated ? this.legLift + this.seatRaise : 0, SEAT_LIFT_RATE, dt);
     this.model.position.y = (this.model.userData.groundY as number) + this.seatLift;
     this.applyLayers(dt);
   }
@@ -455,7 +610,7 @@ export class RiggedActor extends Actor {
 
   private baseKey(): string {
     if (this.seated) return this.speaking ? "sit_talk" : "sit_idle";
-    if (this.speed > 0.2) return this.speed > this.walkSpeed() * 1.5 ? "run" : this.walkUse;
+    if (this.speed > 0.2 && !this.steppingBack) return this.speed > this.walkSpeed() * 1.5 ? "run" : this.walkUse;
     if (this.speaking) {
       const reserved = this.spec.rigged?.manner === "reserved" || this.emotion === "sad" || this.emotion === "afraid";
       return reserved ? this.idleUse : "talk";
@@ -664,6 +819,9 @@ export class RiggedActor extends Actor {
   }
 
   override dispose(): void {
+    // Anything waiting on this actor (a walk, a sit) finishes now.
+    this.cancelMove();
+    this.sitReady = false;
     this.endShot(true);
     this.mixer?.stopAllAction();
     this.root.removeFromParent();

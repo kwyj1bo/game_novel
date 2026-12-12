@@ -16,9 +16,18 @@ interface Move {
   rest: THREE.Vector3[];
   speed: number;
   resolve: () => void;
+  // A step back, still facing the same way (no walk cycle).
+  back?: boolean;
+  // Closest yet to `to`, and seconds since it last got closer.
+  best?: number;
+  stalled?: number;
 }
 
 const TMP = new THREE.Vector3();
+// Speed of a step back onto a seat, in metres per second.
+const BACK_STEP = 0.5;
+// Seconds a walker may get no closer to its next point before giving it up.
+const STALL = 1.5;
 
 // Shared behaviour for every actor: placement, walking to a point, turning,
 // head look-at and a clip player. Subclasses build the mesh and turn the
@@ -95,6 +104,11 @@ export abstract class Actor {
     return this.move !== null;
   }
 
+  // Stepping back without turning: the legs stay in the standing pose.
+  get steppingBack(): boolean {
+    return !!this.move?.back;
+  }
+
   // Where this actor will stand: the end of its walk, or where it is.
   get destination(): THREE.Vector3 {
     const m = this.move;
@@ -103,7 +117,8 @@ export abstract class Actor {
   }
 
   // Walks to p, through the corners in `via` first (a path around furniture).
-  moveTo(p: THREE.Vector3, run: boolean, instant: boolean, via: THREE.Vector3[] = []): Promise<void> {
+  // With `back`, a short step back without turning round (onto a seat behind).
+  moveTo(p: THREE.Vector3, run: boolean, instant: boolean, via: THREE.Vector3[] = [], back = false): Promise<void> {
     this.cancelMove();
     if (instant) {
       if (!this.posed) this.face(p, true);
@@ -114,10 +129,29 @@ export abstract class Actor {
     // Someone lying down or frozen in a pose is being carried or dragged:
     // they keep their orientation and move at a dragging pace.
     const dragged = this.posed;
-    if (!dragged) this.face(first, false);
+    if (!dragged && !back) this.face(first, false);
     return new Promise((resolve) => {
-      this.move = { to: first, rest, speed: dragged ? 0.55 : run ? this.runSpeed() : this.walkSpeed(), resolve };
+      this.move = { to: first, rest, speed: dragged ? 0.55 : back ? BACK_STEP : run ? this.runSpeed() : this.walkSpeed(), resolve, back };
     });
+  }
+
+  // The corners still ahead, ending at the destination (empty when standing).
+  get pathAhead(): THREE.Vector3[] {
+    const m = this.move;
+    return m ? [m.to, ...m.rest] : [];
+  }
+
+  // A new way to the same destination, without ending the walk (its promise
+  // still resolves on arrival).
+  reroute(via: THREE.Vector3[]): void {
+    const m = this.move;
+    if (!m || m.back) return;
+    const dest = this.destination.clone();
+    const [first, ...rest] = [...via.map((v) => v.clone()), dest];
+    m.to = first;
+    m.rest = rest;
+    m.best = undefined;
+    if (!this.posed) this.face(first, false);
   }
 
   // True while a held pose (lying, kneeling…) is on: such a body does not walk.
@@ -132,7 +166,7 @@ export abstract class Actor {
     return this.walkSpeed() * 2.6;
   }
 
-  private cancelMove(): void {
+  protected cancelMove(): void {
     if (this.move) {
       const r = this.move.resolve;
       this.move = null;
@@ -193,6 +227,20 @@ export abstract class Actor {
     }
     TMP.subVectors(m.to, this.root.position);
     const dist = TMP.length();
+    // A walk always ends: held off a corner (stepping aside from someone
+    // keeps pushing back), take the next one; held off the end, stop there.
+    if (m.best === undefined || dist < m.best - 0.01) {
+      m.best = dist;
+      m.stalled = 0;
+    } else if ((m.stalled = (m.stalled ?? 0) + dt) > STALL) {
+      m.best = undefined;
+      if (m.rest.length) m.to = m.rest.shift()!;
+      else {
+        this.move = null;
+        m.resolve();
+      }
+      return;
+    }
     // Slow down only for the last stretch, not at each corner.
     let remaining = dist;
     let prev = m.to;
@@ -201,14 +249,16 @@ export abstract class Actor {
       prev = r;
     }
     // Turn mostly in place before stepping off when the target is behind.
-    const facingError = this.posed ? 0 : Math.abs(angleDelta(this.yaw, this.targetYaw));
+    const steady = this.posed || m.back;
+    const facingError = steady ? 0 : Math.abs(angleDelta(this.yaw, this.targetYaw));
     const want = facingError > 1.2 ? m.speed * 0.15 : m.speed * Math.min(1, remaining / 0.6 + 0.25);
     this.speed = damp(this.speed, want, 6, dt);
     const step = this.speed * dt * this.pace;
     if (m.rest.length && dist <= Math.max(step, 0.12)) {
       // A corner: turn toward the next one without stopping.
       m.to = m.rest.shift()!;
-      if (!this.posed) this.face(m.to, false);
+      m.best = undefined;
+      if (!steady) this.face(m.to, false);
       return;
     }
     if (dist <= Math.max(step, 0.02)) {
@@ -218,7 +268,7 @@ export abstract class Actor {
       return;
     }
     this.root.position.addScaledVector(TMP.normalize(), step);
-    if (this.posed) return;
+    if (steady) return;
     this.face(m.to, false);
     this.gait += step;
   }
