@@ -600,3 +600,18 @@ def test_trace_marks_failed_requests_and_failed_attempts():
     gw = Gateway(api.LLMConfig("fake"), api.PRESETS["preview"], transport=lambda *a: Reply(next(replies), 10, 5))
     gw.ask("plan", "s", "p", Step)
     assert [c["ok"] for c in gw.report()["trace"]] == [False, True]
+
+
+def test_someone_who_comes_in_through_the_door_starts_offstage():
+    from studio.v4.assemble import enter_from_offstage
+
+    beats = [
+        {"narrate": "She heard his step on the stair."},
+        {"say": "della", "text": "Please God."},
+        {"together": [{"perform": "jim", "use": "open_door", "target": "door"}, {"open": "door"}]},
+        {"move": "jim", "to": "center"},
+    ]
+    assert enter_from_offstage({"della": "spot_1", "jim": "spot_2"}, beats) == {"della": "spot_1", "jim": "offstage"}
+    # Someone already inside who later opens the door to leave stays where they were.
+    later = [{"move": "jim", "to": "door"}, {"perform": "jim", "use": "open_door", "target": "door"}]
+    assert enter_from_offstage({"jim": "spot_2"}, later) == {"jim": "spot_2"}

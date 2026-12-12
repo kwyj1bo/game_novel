@@ -451,6 +451,27 @@ class Choreographer:
         return out
 
 
+def first_beats(beats: list[dict]) -> dict[str, dict]:
+    """Each person's first beat in a scene (beats inside `together` count in order)."""
+    out: dict[str, dict] = {}
+    for b in beats:
+        for one in b.get("together", [b]):
+            for key in ("perform", "move", "say", "emote", "sit", "stand", "look", "take", "give", "restyle"):
+                who = one.get(key)
+                if isinstance(who, str) and key == "give":
+                    who = one.get("from")
+                if isinstance(who, str):
+                    out.setdefault(who, one)
+    return out
+
+
+def enter_from_offstage(marks: dict[str, str], beats: list[dict]) -> dict[str, str]:
+    """Someone whose first act in a scene is opening the door comes in from
+    outside: they wait offstage, not in the room they are about to enter."""
+    first = first_beats(beats)
+    return {who: "offstage" if first.get(who, {}).get("use") == "open_door" else m for who, m in marks.items()}
+
+
 # ---- the whole story --------------------------------------------------------------------
 
 
@@ -502,7 +523,8 @@ def assemble(plan: Plan, sp: Screenplay, cast: CastDesign, sets: SetDesign, meta
     used_choices: set[int] = set()
     for k, sc in enumerate(sp.scenes):
         marks = ch.cast_marks(sc.cast, sc.place)
-        scene = {"title": sc.title or None, "location": sc.place, "cast": marks, "beats": ch.scene(sc, marks)}
+        beats = ch.scene(sc, marks)
+        scene = {"title": sc.title or None, "location": sc.place, "cast": enter_from_offstage(marks, beats), "beats": beats}
         if not scene["title"]:
             scene.pop("title")
         hit = next((choice_after[e] for e in sc.events if e in choice_after and choice_after[e][0] not in used_choices), None)
