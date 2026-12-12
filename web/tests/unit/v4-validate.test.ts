@@ -115,3 +115,16 @@ describe("V4 validation", () => {
     expect(check(s).some((m) => m.startsWith("caught"))).toBe(true);
   });
 });
+
+describe("character age", () => {
+  it("defaults to adult, accepts the four ages and rejects others", () => {
+    const raw = JSON.parse(readFileSync(DEMO_A, "utf8"));
+    const story = parseStory(raw);
+    expect(story.actors.jim.rigged?.age).toBe("child");
+    expect(story.actors.mother.rigged?.age).toBe("adult");
+    expect(story.actors.pew.rigged?.age).toBe("older");
+    const bad = structuredClone(raw);
+    bad.actors.jim.rigged.age = "toddler";
+    expect(() => parseStory(bad)).toThrow();
+  });
+});

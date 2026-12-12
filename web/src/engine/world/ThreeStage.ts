@@ -15,6 +15,7 @@ import type { ActorSpec, AnimClip, CameraShot, FxKind, PropModel, Target, WorldO
 import { ClipActor, loadGltf } from "../actors/GltfActor";
 import { buildParts } from "../actors/procedural";
 import type { LocationContext, LocationDef, LocationInstance } from "./Location";
+import { findPath } from "./navigate";
 
 const FOCUS_LIFT = 1.3;
 
@@ -191,7 +192,15 @@ export class ThreeStage implements Stage {
       if (back.lengthSq() < 1e-4) back.set(0, 0, 1);
       dest.copy(other.position).addScaledVector(back.normalize(), 0.7 + other.height * 0.2).setY(0);
     }
-    return a.moveTo(dest, run, instant);
+    return a.moveTo(dest, run, instant, instant ? [] : this.route(a.position, dest));
+  }
+
+  // The corners to walk through between two floor points, around the place's furniture.
+  private route(from: THREE.Vector3, to: THREE.Vector3): THREE.Vector3[] {
+    const walk = this.location?.walk;
+    if (!walk || !walk.obstacles.length) return [];
+    const path = findPath([from.x, from.z], [to.x, to.z], walk.obstacles, { area: walk.area });
+    return path.slice(0, -1).map(([x, z]) => new THREE.Vector3(x, to.y, z));
   }
 
   lookAt(id: string, at: Target, instant: boolean): void {
@@ -237,7 +246,7 @@ export class ThreeStage implements Stage {
       const seat = this.floorPoint(at);
       // Face away from the seat's back: toward the room's camera side unless a facing mark exists.
       const facing = this.mark(`${typeof at === "string" ? at : ""}_facing`);
-      if (!instant) await a.moveTo(seat, false, false);
+      if (!instant) await a.moveTo(seat, false, false, this.route(a.position, seat));
       else a.place(seat);
       a.face(facing ?? this.focusPoint(this.nearestOther(id) ?? "camera"), instant);
     }

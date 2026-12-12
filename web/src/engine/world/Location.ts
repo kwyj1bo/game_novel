@@ -4,6 +4,7 @@ import type { Particles } from "../fx/Particles";
 import type { Actor } from "../actors/Actor";
 import type { Timeline } from "../core/Timeline";
 import type { LocationInfo } from "../story/validate";
+import type { Footprint } from "./navigate";
 
 export interface LocationContext {
   particles: Particles;
@@ -24,6 +25,8 @@ export interface LocationInstance {
   // Image-based light to use ("sky" outdoors, "interior" for rooms).
   environment?: "sky" | "interior";
   music?: string;
+  // Furniture footprints and the walkable floor, for walking around pieces.
+  walk?: { obstacles: Footprint[]; area?: Footprint };
   update(dt: number, t: number): void;
   // Hides walls the camera is outside of (a dollhouse cutaway), each frame.
   cutaway?(camera: THREE.Vector3): void;

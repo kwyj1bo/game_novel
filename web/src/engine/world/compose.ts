@@ -4,6 +4,7 @@ import { z } from "zod";
 import { kitModel, loadRegistry, type RegistryAsset } from "../assets/registry";
 import { rng } from "../core/math";
 import type { LocationDef, LocationInstance } from "./Location";
+import type { Footprint } from "./navigate";
 
 // V4 places: composed from the asset kit (floors, modular walls, doors,
 // windows, furniture, nature) with named anchors actors and objects use,
@@ -237,6 +238,7 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
 
       // Furniture and props. Named chests and cabinets can open (their lid bone turns).
       const lids = new Map<string, THREE.Object3D>();
+      const obstacles: Footprint[] = [];
       for (const p of spec.pieces) {
         const m = get(p.asset);
         if (!m) continue;
@@ -244,7 +246,9 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
           const s = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
           m.scale.setScalar(p.size / Math.max(0.001, s.x, s.y, s.z));
         }
+        const fp = footprint(m, p.at, p.yaw, p.y);
         root.add(place(m, p.at, p.yaw, p.y));
+        if (fp) obstacles.push(fp);
         if (p.name && OPENABLE.test(p.asset)) {
           let lid: THREE.Object3D | null = null;
           m.traverse((o) => {
@@ -312,6 +316,10 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
         environmentIntensity: preset.env,
         environment: preset.envKind,
         music: preset.music,
+        walk: {
+          obstacles,
+          area: spec.kind === "interior" ? { minX: -w / 2, minZ: -d / 2, maxX: w / 2, maxZ: d / 2 } : undefined,
+        },
         update() {},
         cutaway(camera: THREE.Vector3) {
           const outside = camera.z > d / 2 + 0.05;
@@ -350,6 +358,18 @@ export function composedLocation(id: string, raw: unknown): LocationDef {
       } as LocationInstance;
     },
   };
+}
+
+// The floor area a piece blocks once placed at `at`, turned by `yaw` (measured
+// before placing, in the piece's own frame), or null for pieces nobody walks
+// into: flat ones (rugs) and ones above head height (shelves, hanging lamps).
+export function footprint(m: THREE.Object3D, at: [number, number], yaw: number, y: number): Footprint | null {
+  m.updateWorldMatrix(true, true);
+  const b = new THREE.Box3().setFromObject(m);
+  if (b.isEmpty() || b.max.y - b.min.y < 0.12 || y > 1.1) return null;
+  const hx = (b.max.x - b.min.x) / 2;
+  const hz = (b.max.z - b.min.z) / 2;
+  return { minX: at[0] - hx, minZ: at[1] - hz, maxX: at[0] + hx, maxZ: at[1] + hz, yaw };
 }
 
 // Centres a model on its footprint at [x, z], bottom at y, turned by yaw.

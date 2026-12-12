@@ -12,6 +12,8 @@ interface ActiveClip {
 
 interface Move {
   to: THREE.Vector3;
+  // Corners still to walk through after `to`, ending at the destination.
+  rest: THREE.Vector3[];
   speed: number;
   resolve: () => void;
 }
@@ -86,16 +88,18 @@ export abstract class Actor {
     this.lookTarget = p ? p.clone() : null;
   }
 
-  moveTo(p: THREE.Vector3, run: boolean, instant: boolean): Promise<void> {
+  // Walks to p, through the corners in `via` first (a path around furniture).
+  moveTo(p: THREE.Vector3, run: boolean, instant: boolean, via: THREE.Vector3[] = []): Promise<void> {
     this.cancelMove();
     if (instant) {
       this.face(p, true);
       this.root.position.copy(p);
       return Promise.resolve();
     }
-    this.face(p, false);
+    const [first, ...rest] = [...via.map((v) => v.clone()), p.clone()];
+    this.face(first, false);
     return new Promise((resolve) => {
-      this.move = { to: p.clone(), speed: run ? this.runSpeed() : this.walkSpeed(), resolve };
+      this.move = { to: first, rest, speed: run ? this.runSpeed() : this.walkSpeed(), resolve };
     });
   }
 
@@ -167,11 +171,24 @@ export abstract class Actor {
     }
     TMP.subVectors(m.to, this.root.position);
     const dist = TMP.length();
+    // Slow down only for the last stretch, not at each corner.
+    let remaining = dist;
+    let prev = m.to;
+    for (const r of m.rest) {
+      remaining += r.distanceTo(prev);
+      prev = r;
+    }
     // Turn mostly in place before stepping off when the target is behind.
     const facingError = Math.abs(angleDelta(this.yaw, this.targetYaw));
-    const want = facingError > 1.2 ? m.speed * 0.15 : m.speed * Math.min(1, dist / 0.6 + 0.25);
+    const want = facingError > 1.2 ? m.speed * 0.15 : m.speed * Math.min(1, remaining / 0.6 + 0.25);
     this.speed = damp(this.speed, want, 6, dt);
     const step = this.speed * dt;
+    if (m.rest.length && dist <= Math.max(step, 0.12)) {
+      // A corner: turn toward the next one without stopping.
+      m.to = m.rest.shift()!;
+      this.face(m.to, false);
+      return;
+    }
     if (dist <= Math.max(step, 0.02)) {
       this.root.position.copy(m.to);
       this.move = null;

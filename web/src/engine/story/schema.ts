@@ -328,6 +328,8 @@ export type GeneratedSet = z.infer<typeof SetSchema>;
 // A rigged character from the V4 asset kit (see assets/registry.ts): base body,
 // outfit and hair parts, palette. No objects in hand unless the story gives one.
 const Hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const AGES = ["child", "teen", "adult", "older"] as const;
+export type Age = (typeof AGES)[number];
 export const RiggedSchema = z
   .object({
     body: z.enum(["male", "female"]),
@@ -343,6 +345,9 @@ export const RiggedSchema = z
     idle: z.string().optional(),
     // Expressive speakers gesture while talking; reserved ones stay still.
     manner: z.enum(["expressive", "reserved"]).default("expressive"),
+    // Age shapes the body: a child has a larger head, shorter legs and narrower
+    // shoulders; an older person stoops a little and walks more slowly.
+    age: z.enum(AGES).default("adult"),
   })
   .strict();
 export type RiggedSpec = z.infer<typeof RiggedSchema>;

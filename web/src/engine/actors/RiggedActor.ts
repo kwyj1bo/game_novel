@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { loadAsset, loadClips, loadRegistry, loadTexture, type Registry, type UseDef } from "../assets/registry";
 import { angleDelta, clamp, damp, rng } from "../core/math";
-import type { ActorSpec, AnimClip } from "../story/schema";
+import type { ActorSpec, Age, AnimClip } from "../story/schema";
 import { Actor } from "./Actor";
 
 // A character assembled from the V4 asset kit: a base body, outfit and hair
@@ -56,6 +56,19 @@ interface Layer {
   target: number;
 }
 
+// Body proportions by age, as bone scales set over every animation frame (the
+// clips key every bone's scale at 1). Legs scale at the thigh, which carries
+// the calf and foot; arms at the clavicle. The whole figure is then scaled to
+// the character's height, so these change proportions, not size.
+const PROPORTIONS: Record<Age, Record<string, number>> = {
+  child: { Head: 1.22, thigh_l: 0.86, thigh_r: 0.86, clavicle_l: 0.88, clavicle_r: 0.88, spine_03: 0.94 },
+  teen: { Head: 1.07, thigh_l: 0.95, thigh_r: 0.95, clavicle_l: 0.95, clavicle_r: 0.95 },
+  adult: {},
+  older: {},
+};
+// An older person's resting stoop, in degrees of spine pitch.
+const STOOP: Record<Age, number> = { child: 0, teen: 0, adult: 0, older: 9 };
+
 export class RiggedActor extends Actor {
   readonly ready: Promise<void>;
   private reg!: Registry;
@@ -69,6 +82,11 @@ export class RiggedActor extends Actor {
   private readonly layers = new Map<string, Layer>();
   private readonly rand: () => number;
   private scale = 1;
+  // Bone scales for the character's age, and how far shorter legs lift the
+  // feet in the clips (put back when seated, where the hips rest on the seat).
+  private proportions: [THREE.Bone, number][] = [];
+  private legLift = 0;
+  private seatLift = 0;
   seated = false;
   emotion: Emotion = "calm";
   // Where arm layers aim (a person or object the action is about).
@@ -136,6 +154,22 @@ export class RiggedActor extends Actor {
       for (const m of skinned) if (/superhero/i.test(m.name)) keepOnly(m, (bone) => HEAD_BONES.test(bone) || !covered.has(bone));
     }
 
+    // Age proportions, applied in the rest pose first so the height below is measured with them.
+    const age = r.age ?? "adult";
+    for (const [name, f] of Object.entries(PROPORTIONS[age])) {
+      const b = this.bones.get(name);
+      if (b) this.proportions.push([b, f]);
+    }
+    const thigh = this.bones.get("thigh_l");
+    const legFactor = PROPORTIONS[age].thigh_l ?? 1;
+    model.updateMatrixWorld(true);
+    const restBox = new THREE.Box3().setFromObject(model);
+    if (thigh && legFactor !== 1) this.legLift = (thigh.getWorldPosition(new THREE.Vector3()).y - restBox.min.y) * (1 - legFactor);
+    this.applyProportions();
+    model.updateMatrixWorld(true);
+    // Skinned bounds are cached: recompute them all (outfit and hair parts too) with the new proportions.
+    model.traverse((o) => (o as THREE.SkinnedMesh).isSkinnedMesh && (o as THREE.SkinnedMesh).computeBoundingBox());
+
     // Scale to the character's height; `build` widens or narrows the frame.
     const box = new THREE.Box3().setFromObject(model);
     const h = Math.max(0.1, box.max.y - box.min.y);
@@ -143,6 +177,8 @@ export class RiggedActor extends Actor {
     const build = r.build ?? 1;
     model.scale.set(this.scale * build, this.scale, this.scale * build);
     model.position.y = -box.min.y * this.scale;
+    this.legLift *= this.scale;
+    model.userData.groundY = model.position.y;
     model.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) {
         o.castShadow = true;
@@ -389,7 +425,15 @@ export class RiggedActor extends Actor {
       this.base.action.timeScale = clamp(this.speed / natural, 0.55, 1.6);
     }
     this.mixer.update(dt);
+    this.applyProportions();
+    // Seated, the hips rest on the seat: undo the standing lift from shorter legs (the feet dangle).
+    this.seatLift = damp(this.seatLift, this.seated ? this.legLift : 0, 6, dt);
+    this.model.position.y = (this.model.userData.groundY as number) + this.seatLift;
     this.applyLayers(dt);
+  }
+
+  private applyProportions(): void {
+    for (const [b, f] of this.proportions) b.scale.setScalar(f);
   }
 
   private baseKey(): string {
@@ -403,7 +447,7 @@ export class RiggedActor extends Actor {
   }
 
   protected override walkSpeed(): number {
-    return 1.3 * (this.spec.height / 1.75) ** 0.5;
+    return 1.3 * (this.spec.height / 1.75) ** 0.5 * (this.spec.rigged?.age === "older" ? 0.85 : 1);
   }
 
   private applyLayers(dt: number): void {
@@ -426,6 +470,7 @@ export class RiggedActor extends Actor {
       if (p.arms) arms.push({ kind: p.arms, w: l.weight });
     }
     const D = Math.PI / 180;
+    if (!this.seated) spine += STOOP[this.spec.rigged?.age ?? "adult"];
     if (spine) this.rotateWorld("spine_03", pitchAxis, spine * D * 0.6), this.rotateWorld("spine_02", pitchAxis, spine * D * 0.4);
     if (head) this.rotateWorld("neck_01", pitchAxis, head * D * 0.4), this.rotateWorld("Head", pitchAxis, head * D * 0.6);
     if (roll) this.rotateWorld("Head", fwd, roll * D);
