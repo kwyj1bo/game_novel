@@ -1,4 +1,4 @@
-import type { Dashboard, Usage } from "./contracts";
+import type { Dashboard, TraceCall, Usage } from "./contracts";
 import { button, element, errorMessage, field, labelFor, message, showMessage, submit } from "./dom";
 import type { Screen } from "./screen";
 
@@ -87,6 +87,9 @@ function showReport(parent: HTMLElement, report: Dashboard): void {
   }
   if (!stages.rows.length) addEmptyRow(stages, 5, "No stage times reported.");
 
+  showWorkflow(parent, report.nodes ?? {});
+  showTrace(parent, report.trace ?? []);
+
   element("h3", parent, "Job usage");
   if (report.usage) {
     const usage = makeTable(parent, usageHeaders);
@@ -103,6 +106,61 @@ function showReport(parent: HTMLElement, report: Dashboard): void {
     if (!entries.length) addCells(element("tr", diagnostics), [labelFor(category), "No metrics reported", null]);
     for (const [name, value] of entries) addCells(element("tr", diagnostics), [labelFor(category), labelFor(name), value]);
   }
+}
+
+// The studio's LangGraph workflow (studio/v4/graph.py), in order. A loop
+// sends work back: the judge to a rewrite, the validator to a fix.
+const WORKFLOW: { node: string; ai: boolean; loop?: string }[] = [
+  { node: "plan", ai: true },
+  { node: "retrieve", ai: false },
+  { node: "write", ai: true },
+  { node: "review", ai: true, loop: "rewrite" },
+  { node: "design_cast", ai: true },
+  { node: "design_sets", ai: true },
+  { node: "choreograph", ai: false },
+  { node: "validate", ai: false, loop: "fix" },
+  { node: "publish", ai: false },
+];
+
+function showWorkflow(parent: HTMLElement, nodes: NonNullable<Dashboard["nodes"]>): void {
+  element("h3", parent, "Workflow");
+  if (!Object.keys(nodes).length) {
+    element("p", parent, "No workflow data: this job did not run the AI studio graph.");
+    return;
+  }
+  const flow = element("ol", parent, undefined, "workflow");
+  flow.setAttribute("aria-label", "Workflow nodes in order, with time and runs");
+  const box = (into: HTMLElement, node: string, ai: boolean) => {
+    const n = nodes[node];
+    const item = element("div", into, undefined, `workflow-node ${ai ? "workflow-ai" : "workflow-code"}${n ? "" : " workflow-skipped"}`);
+    element("strong", item, labelFor(node));
+    element("span", item, ai ? "AI" : "code", "workflow-kind");
+    element("span", item, n ? `${n.seconds ?? 0} s${(n.visits ?? 1) > 1 ? ` · ran ${n.visits}×` : ""}` : "not run");
+  };
+  for (const step of WORKFLOW) {
+    const li = element("li", flow);
+    box(li, step.node, step.ai);
+    if (step.loop) {
+      const back = element("div", li, undefined, "workflow-loop");
+      element("span", back, "↺", "workflow-arrow");
+      box(back, step.loop, true);
+    }
+  }
+}
+
+function showTrace(parent: HTMLElement, trace: TraceCall[]): void {
+  element("h3", parent, "Model calls (trace)");
+  if (!trace.length) {
+    element("p", parent, "No model calls recorded.");
+    return;
+  }
+  const table = makeTable(parent, ["#", "Task", "Model", "Seconds", "Input", "Output", "Cache read", "USD", "Tool calls", "Repairs", "Cached", "OK"]);
+  trace.forEach((c, i) =>
+    addCells(element("tr", table), [i + 1, c.task, c.model, c.seconds, c.input_tokens, c.output_tokens, c.cache_read_tokens, c.cost_usd, c.tool_calls, c.repairs, c.cached, c.ok]),
+  );
+  const sum = (k: keyof TraceCall) => trace.reduce((s, c) => s + (typeof c[k] === "number" ? (c[k] as number) : 0), 0);
+  const total = element("tr", table, undefined, "trace-total");
+  addCells(total, ["Total", `${trace.length} calls`, null, +sum("seconds").toFixed(1), sum("input_tokens"), sum("output_tokens"), sum("cache_read_tokens"), +sum("cost_usd").toFixed(4), sum("tool_calls"), sum("repairs"), null, null]);
 }
 
 function usageCells(item: Usage): Cell[] {

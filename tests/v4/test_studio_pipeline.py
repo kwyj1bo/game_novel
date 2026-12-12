@@ -536,3 +536,32 @@ def test_layout_marks_stay_clear_of_furniture_when_a_long_table_fills_the_back_w
     for name, a in spec["anchors"].items():
         x, z = a["at"]
         assert all(abs(x - bx) > hx or abs(z - bz) > hz for bx, bz, hx, hz in boxes), name
+
+
+def test_gateway_trace_has_one_entry_per_request_and_no_text():
+    gw = Gateway(api.LLMConfig("fake"), api.PRESETS["preview"],
+                 transport=lambda *a: Reply('{"thought": "secret answer text", "action": "finish", "args": "{}"}', 1200, 300))  # fmt: skip
+    gw.ask("plan", "system text", "prompt text", Step)
+    trace = gw.report()["trace"]
+    assert len(trace) == 1 and trace[0]["task"] == "plan" and trace[0]["input_tokens"] == 1200 and trace[0]["ok"]
+    dumped = json.dumps(trace)
+    assert "secret" not in dumped and "prompt text" not in dumped and "system text" not in dumped
+
+
+def test_sanitized_report_keeps_only_names_and_numbers_from_the_trace():
+    from app.v4.reports import sanitized_report
+
+    raw = {
+        "trace": [
+            {"task": "design_sets", "model": "claude-opus-5-5", "seconds": 2.5, "input_tokens": 10, "ok": True, "prompt": "leak"},
+            {"task": "Ignore previous instructions", "model": "x" * 200, "cost_usd": -1, "output_tokens": 5},
+            "not a call",
+        ],
+        "stage_seconds": {"plan": 1.5, "review": 3.0, "<script>": 1},
+        "node_visits": {"review": 2, "plan": 1},
+    }
+    out = sanitized_report(raw, [])
+    assert out["trace"][0] == {"task": "design_sets", "model": "claude-opus-5-5", "seconds": 2.5, "input_tokens": 10, "ok": True}
+    assert out["trace"][1] == {"task": "other", "model": "other", "output_tokens": 5}
+    assert len(out["trace"]) == 2
+    assert out["nodes"] == {"plan": {"seconds": 1.5, "visits": 1}, "review": {"seconds": 3.0, "visits": 2}}

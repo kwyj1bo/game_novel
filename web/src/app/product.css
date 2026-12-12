@@ -356,3 +356,16 @@
   background: var(--panel);
 }
 .studio-done p { margin: 0 0 10px; color: var(--paper); }
+
+.workflow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.workflow > li { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.workflow > li:not(:last-child)::after { content: "→"; position: absolute; right: -8px; top: 14px; transform: translateX(50%); color: var(--gold-soft); }
+.workflow > li { margin-right: 10px; }
+.workflow-node { display: grid; gap: 2px; min-width: 104px; padding: 8px 10px; border: 1px solid var(--gold); font-size: 0.85rem; }
+.workflow-ai { background: var(--paper); color: #111; }
+.workflow-code { background: var(--panel); color: var(--paper); }
+.workflow-skipped { opacity: 0.5; border-style: dashed; }
+.workflow-kind { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.workflow-loop { display: flex; align-items: center; gap: 4px; }
+.workflow-arrow { color: var(--gold-soft); }
+.trace-total td { font-weight: 600; }

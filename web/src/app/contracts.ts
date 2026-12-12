@@ -132,4 +132,22 @@ export interface Dashboard {
   cache: Metrics;
   validation: Metrics;
   repairs: number | Metrics;
+  // One entry per model request (names and numbers only), and seconds and
+  // visits per workflow node. Absent for jobs that did not run the AI studio.
+  trace?: TraceCall[];
+  nodes?: Record<string, { seconds?: number; visits?: number }>;
+}
+
+export interface TraceCall {
+  task: string;
+  model: string;
+  seconds?: number;
+  input_tokens?: number;
+  output_tokens?: number;
+  cache_read_tokens?: number;
+  cost_usd?: number;
+  repairs?: number;
+  tool_calls?: number;
+  cached?: boolean;
+  ok?: boolean;
 }

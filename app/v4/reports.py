@@ -1,11 +1,17 @@
 """Keep numeric metrics and discard free text from pipeline reports."""
 
+import re
+
 MAX_METRIC = 10**15
 MAX_INTEGER = 2**31 - 1
 
 CACHE_FIELDS = ("hits", "misses", "reads", "writes", "reused", "total")
 VALIDATION_FIELDS = ("passed", "errors", "warnings", "issues", "checks", "repairs", "attempts", "valid")
 REPAIR_FIELDS = ("attempts", "fixed", "remaining", "total", "applied")
+TRACE_FIELDS = ("seconds", "input_tokens", "output_tokens", "cache_read_tokens", "cost_usd", "repairs", "tool_calls", "cached", "ok")
+MAX_TRACE = 200
+# Names in a trace: short identifiers only (a task such as "design_sets", a model id).
+NAME = re.compile(r"[a-z][a-z0-9_.:-]{0,59}")
 
 
 def count(value) -> int:
@@ -31,6 +37,33 @@ def metrics(raw, fields):
     }
 
 
+def name(value) -> str:
+    return value if isinstance(value, str) and NAME.fullmatch(value) else "other"
+
+
+def trace(raw) -> list[dict]:
+    """Per-call records: identifier names and numbers, nothing else."""
+    if not isinstance(raw, list):
+        return []
+    return [{"task": name(item.get("task")), "model": name(item.get("model")), **metrics(item, TRACE_FIELDS)}
+            for item in raw[-MAX_TRACE:] if isinstance(item, dict)]
+
+
+def node_times(raw) -> dict:
+    """Seconds and visits per workflow node (graph node names)."""
+    if not isinstance(raw, dict):
+        return {}
+    seconds, visits = raw.get("stage_seconds"), raw.get("node_visits")
+    seconds = seconds if isinstance(seconds, dict) else {}
+    visits = visits if isinstance(visits, dict) else {}
+    out = {}
+    for node in list(seconds)[:40] + [k for k in list(visits)[:40] if k not in seconds]:
+        if name(node) == node:
+            out[node] = {k: v for k, v in (("seconds", seconds.get(node)), ("visits", visits.get(node)))
+                         if type(v) in (int, float) and 0 <= v <= MAX_METRIC}
+    return out
+
+
 def sanitized_report(raw, stage_ids) -> dict:
     raw = raw if isinstance(raw, dict) else {}
     repairs = raw.get("repairs")
@@ -44,6 +77,8 @@ def sanitized_report(raw, stage_ids) -> dict:
         "cache": metrics(raw.get("cache", raw.get("cache_stats")), CACHE_FIELDS),
         "validation": metrics(raw.get("validation"), VALIDATION_FIELDS),
         "repairs": metrics(repairs, REPAIR_FIELDS) if isinstance(repairs, dict) else count(repairs),
+        "trace": trace(raw.get("trace")),
+        "nodes": node_times(raw),
         "stages": {
             stage: metrics(stages[stage], ("duration_seconds", "seconds", "done", "total"))
             for stage in stage_ids if stage in stages

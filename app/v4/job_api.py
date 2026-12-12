@@ -72,6 +72,7 @@ def dashboard(job_id: str, user: User = Depends(current_user), service=Depends(g
         "job": public_job(job), "duration_seconds": max(0, job.updated_at - job.created_at), "stages": stages,
         "usage": public_usage(amounts) if amounts else None, "cache": report.get("cache", {}),
         "validation": report.get("validation", {}), "repairs": report.get("repairs", 0),
+        "trace": report.get("trace", []), "nodes": report.get("nodes", {}),
     }
 
 

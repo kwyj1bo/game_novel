@@ -60,4 +60,6 @@ class FakeRunner:
         return {
             "usage": {"calls": 1, "input_tokens": 22, "output_tokens": 11, "estimated_usd": 0},
             "cache": {"hits": 0, "misses": 1}, "validation": {"passed": True, "errors": 0}, "repairs": 0,
+            "trace": [{"task": "fake", "model": "fake", "seconds": 0.0, "input_tokens": 22, "output_tokens": 11,
+                       "cost_usd": 0.0, "cached": False, "repairs": 0, "tool_calls": 0, "ok": True}],
         }

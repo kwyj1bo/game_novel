@@ -171,7 +171,13 @@ class Gateway:
         return cap
 
     def report(self) -> dict:
-        return {"usage": self.ledger.totals(), "budget": asdict(self.budget), "provider": self.llm.provider}
+        return {"usage": self.ledger.totals(), "budget": asdict(self.budget), "provider": self.llm.provider,
+                "trace": self.trace()}
+
+    def trace(self, limit: int = 200) -> list[dict]:
+        """One entry per model request, in order: task, model, tokens, time,
+        cost and outcome. Numbers and names only: no prompt or answer text."""
+        return [asdict(c) for c in self.ledger.calls[-limit:]]
 
     # ---- calls --------------------------------------------------------------------
 

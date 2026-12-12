@@ -65,6 +65,7 @@ def run_build(req: BuildRequest, progress, cancelled) -> tuple[dict, dict]:
     gw = Gateway(req.llm, req.budget, cache_dir=req.checkpoint_dir / "llm_cache", cancelled=cancelled)
     memory = book.memory()
     timings: dict[str, float] = {}
+    visits: dict[str, int] = {}
 
     def stage(name: str, **info):
         if cancelled():
@@ -77,6 +78,7 @@ def run_build(req: BuildRequest, progress, cancelled) -> tuple[dict, dict]:
                 t0 = time.time()
                 out = fn(state)
                 timings[name] = round(timings.get(name, 0) + time.time() - t0, 2)
+                visits[name] = visits.get(name, 0) + 1
                 return out
 
             return node
@@ -215,6 +217,7 @@ def run_build(req: BuildRequest, progress, cancelled) -> tuple[dict, dict]:
         **gw.report(),
         "chapter": req.chapter, "preset": req.preset, "resumed": resumed,
         "stage_seconds": timings,
+        "node_visits": visits,
         "plan": {"events": len(plan.events), "core_events": sum(e.importance == "core" for e in plan.events), "choices": len(plan.choices),
                  "cast": len(plan.cast), "places": len(plan.places), "objects": len(plan.objects)},
         "reviews": final.get("reviews", []),
