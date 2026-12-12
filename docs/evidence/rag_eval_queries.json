@@ -1,0 +1,33 @@
+{
+  "book": "demos/books/gift-of-the-magi",
+  "annotator": "Codex",
+  "annotation_method": "One annotator read chapters.json and selected paragraphs that directly answer each query. Labels were fixed before running retrieval. Supporting excerpts allow review. No independent annotator or relevance adjudication.",
+  "paragraph_ids": "c<1-based chapter>p<0-based paragraph>",
+  "queries": [
+    {"id": "q01", "kind": "named_entity", "query": "What name and trade appear on the hair dealer's sign?", "relevant": ["c1p11"], "support": {"c1p11": "Mme. Sofronie. Hair Goods of All Kinds."}},
+    {"id": "q02", "kind": "named_entity", "query": "Which king would envy Jim's watch if he were the janitor?", "relevant": ["c1p8"], "support": {"c1p8": "Had King Solomon been the janitor"}},
+    {"id": "q03", "kind": "named_entity", "query": "Which queen's jewels would Della's hair outshine?", "relevant": ["c1p8"], "support": {"c1p8": "Had the queen of Sheba lived in the flat across the airshaft"}},
+    {"id": "q04", "kind": "named_entity", "query": "On what street had Della admired the combs in a shop window?", "relevant": ["c1p37"], "support": {"c1p37": "Della had worshipped long in a Broadway window"}},
+    {"id": "q05", "kind": "named_entity", "query": "Who brought gifts to the Babe in the manger?", "relevant": ["c1p44"], "support": {"c1p44": "The magi, as you know, were wise men—wonderfully wise men—who brought gifts to the Babe in the manger."}},
+    {"id": "q06", "kind": "paraphrase", "query": "How can a slender person piece together her reflection in the flat's narrow mirror?", "relevant": ["c1p6"], "support": {"c1p6": "observing his reflection in a rapid sequence of longitudinal strips"}},
+    {"id": "q07", "kind": "paraphrase", "query": "Why did Jim sometimes check the time furtively instead of displaying his watch?", "relevant": ["c1p18"], "support": {"c1p18": "he sometimes looked at it on the sly on account of the old leather strap"}},
+    {"id": "q08", "kind": "paraphrase", "query": "How does Jim's unreadable expression frighten Della when he first sees her?", "relevant": ["c1p25"], "support": {"c1p25": "there was an expression in them that she could not read, and it terrified her"}},
+    {"id": "q09", "kind": "paraphrase", "query": "What reassurance does Jim give that changing her hairstyle cannot diminish his affection?", "relevant": ["c1p35"], "support": {"c1p35": "I don’t think there’s anything in the way of a haircut or a shave or a shampoo that could make me like my girl any less."}},
+    {"id": "q10", "kind": "paraphrase", "query": "Why does the narrator call the couple wise despite their foolish sacrifices?", "relevant": ["c1p44"], "support": {"c1p44": "two foolish children in a flat who most unwisely sacrificed for each other the greatest treasures of their house"}},
+    {"id": "q11", "kind": "paraphrase", "query": "How did the fall in earnings change their thoughts about the grand middle name on the card?", "relevant": ["c1p4"], "support": {"c1p4": "Now, when the income was shrunk to $20, though, they were thinking seriously of contracting to a modest and unassuming D."}},
+    {"id": "q12", "kind": "event", "query": "How much money does Della count three times at the start?", "relevant": ["c1p0"], "support": {"c1p0": "Three times Della counted it. One dollar and eighty-seven cents."}},
+    {"id": "q13", "kind": "event", "query": "What price does Madame offer while lifting Della's hair?", "relevant": ["c1p15"], "support": {"c1p15": "Twenty dollars"}},
+    {"id": "q14", "kind": "event", "query": "How does Della spend the next two hours after selling her hair?", "relevant": ["c1p17"], "support": {"c1p17": "She was ransacking the stores for Jim’s present."}},
+    {"id": "q15", "kind": "event", "query": "What does Della's head look like after forty minutes of repair?", "relevant": ["c1p20"], "support": {"c1p20": "tiny, close-lying curls that made her look wonderfully like a truant schoolboy"}},
+    {"id": "q16", "kind": "event", "query": "What cooking preparations are complete at seven o'clock?", "relevant": ["c1p22"], "support": {"c1p22": "the coffee was made and the frying-pan was on the back of the stove hot and ready to cook the chops"}},
+    {"id": "q17", "kind": "event", "query": "Where does Jim take the package from and where does he put it?", "relevant": ["c1p34"], "support": {"c1p34": "Jim drew a package from his overcoat pocket and threw it upon the table."}},
+    {"id": "q18", "kind": "event", "query": "How did Jim raise the money to buy the combs?", "relevant": ["c1p43"], "support": {"c1p43": "I sold the watch to get the money to buy your combs."}},
+    {"id": "q19", "kind": "object", "query": "Which relatives owned Jim's gold watch before him?", "relevant": ["c1p8"], "support": {"c1p8": "Jim’s gold watch that had been his father’s and his grandfather’s"}},
+    {"id": "q20", "kind": "object", "query": "What color is Della's long hair and how far down does it reach?", "relevant": ["c1p9"], "support": {"c1p9": "like a cascade of brown waters. It reached below her knee"}},
+    {"id": "q21", "kind": "object", "query": "What old clothes does Della put on before leaving the flat?", "relevant": ["c1p10"], "support": {"c1p10": "her old brown jacket; on went her old brown hat"}},
+    {"id": "q22", "kind": "object", "query": "What material and design does the fob chain have?", "relevant": ["c1p18"], "support": {"c1p18": "a platinum fob chain simple and chaste in design"}},
+    {"id": "q23", "kind": "object", "query": "What are the combs made of and how are their edges decorated?", "relevant": ["c1p37"], "support": {"c1p37": "pure tortoise shell, with jewelled rims"}},
+    {"id": "q24", "kind": "object", "query": "What is wrong with the letter-box and electric button downstairs?", "relevant": ["c1p3"], "support": {"c1p3": "a letter-box into which no letter would go, and an electric button from which no mortal finger could coax a ring"}},
+    {"id": "q25", "kind": "object", "query": "Which two pieces of winter clothing does Jim lack or need replaced?", "relevant": ["c1p24"], "support": {"c1p24": "He needed a new overcoat and he was without gloves."}}
+  ]
+}

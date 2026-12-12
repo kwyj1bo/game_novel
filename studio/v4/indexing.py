@@ -24,7 +24,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from pipeline.rag.search import SearchIndex, rrf, tokens
+from pipeline.rag.search import SearchIndex, SearchMode, rrf, tokens
 from pipeline.text import Chapter
 
 from .api import IndexRequest
@@ -92,14 +92,15 @@ class BookStore:
             out.append(line)
         return "\n".join(out)
 
-    def search(self, queries: list[str], chapter: int | None = None, k: int = 6, earlier: bool = True) -> list[Evidence]:
-        """Multi-query hybrid search; whole paragraphs with ids; no near-duplicates."""
+    def search(self, queries: list[str], chapter: int | None = None, k: int = 6, earlier: bool = True,
+               *, mode: SearchMode = "hybrid") -> list[Evidence]:
+        """Multi-query paragraph search, hybrid by default. Mode can isolate either ranker."""
         idx = self.index
         scope = None
         if chapter is not None:
             hi = chapter - 1
             scope = [i for i, p in enumerate(idx.passages) if p.chapter == hi or (earlier and p.chapter < hi)]
-        rankings = [idx.search(q, 30, within=scope) for q in queries if q.strip()]
+        rankings = [idx.search(q, 30, within=scope, mode=mode) for q in queries if q.strip()]
         if not rankings:
             return []
         if chapter is not None:  # the current chapter first, then earlier ones
