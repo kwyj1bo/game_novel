@@ -20,6 +20,11 @@ ERRORS = {
 }
 
 
+# The repository root: the helper runs `-m app.v4.ingest`, which must resolve
+# whatever folder the server was started from.
+ROOT = Path(__file__).resolve().parents[2]
+
+
 def read_upload(file: UploadFile, settings):
     filename = unicodedata.normalize("NFC", file.filename or "")
     extension = Path(filename).suffix.lower()
@@ -35,7 +40,7 @@ def read_upload(file: UploadFile, settings):
     try:
         result = subprocess.run(
             args, input=data, capture_output=True, timeout=settings.upload_seconds, check=False,
-            env={"PYTHONUTF8": "1"},
+            env={"PYTHONUTF8": "1"}, cwd=ROOT,
         )
         parsed = json.loads(result.stdout) if result.returncode == 0 else {"error": "type"}
     except subprocess.TimeoutExpired:

@@ -1,5 +1,5 @@
 import { ApiError } from "./api";
-import { stages, type Job, type JobEvent, type Stage } from "./contracts";
+import { stagesFor, type Job, type JobEvent, type Stage } from "./contracts";
 import { button, element, errorMessage, labelFor, link, message, showMessage } from "./dom";
 import { paths } from "./router";
 import type { Screen } from "./screen";
@@ -11,9 +11,15 @@ export function showStudio(screen: Screen, id: string): void {
   const { main, api, signal } = screen;
   link(main, "Back to library", paths.library);
   element("h1", main, "Studio");
+  const what = element("p", main, undefined, "studio-what");
   const summary = message(main, "Loading job…");
   const elapsed = element("p", main, undefined, "product-note");
   const failure = message(main);
+  // Shown when the job ends well: what is ready and what to do next.
+  const done = element("div", main, undefined, "studio-done");
+  done.hidden = true;
+  const doneText = element("p", done);
+  const next = link(done, "Open book", paths.library, "product-button primary-action");
   const feedback = message(main);
   const actions = element("div", main, undefined, "product-actions");
   const cancel = button(actions, "Cancel");
@@ -26,11 +32,17 @@ export function showStudio(screen: Screen, id: string): void {
   element("h2", section, "Stage timeline");
   const timeline = element("ol", section, undefined, "studio-timeline");
   timeline.setAttribute("aria-live", "polite");
-  const rows = new Map(stages.map((stage) => {
-    const row = element("li", timeline);
-    element("span", row, labelFor(stage), "stage-name");
-    return [stage, { row, status: element("span", row, "—", "stage-count") }];
-  }));
+  // Rows are made once the job is known: only the stages this kind of job runs.
+  let rows: Map<Stage, { row: HTMLElement; status: HTMLElement }> | undefined;
+  const makeRows = (current: Job) => {
+    const end: Stage = current.state === "failed" || current.state === "cancelled" ? current.state : "ready";
+    timeline.replaceChildren();
+    rows = new Map((["queued", ...stagesFor(current), end] as Stage[]).map((stage) => {
+      const row = element("li", timeline);
+      element("span", row, labelFor(stage), "stage-name");
+      return [stage, { row, status: element("span", row, "", "stage-count") }];
+    }));
+  };
   element("p", main, `Job ID · ${id}`, "product-note job-id");
 
   let timer: number | undefined;
@@ -103,11 +115,32 @@ export function showStudio(screen: Screen, id: string): void {
     book.href = paths.book(current.book_id);
     play.hidden = current.state !== "ready" || current.chapter === null;
     if (current.chapter !== null) play.href = paths.play(current.book_id, current.chapter);
+    const indexing = current.type === "index_book" || current.chapter === null;
+    what.textContent = indexing ? "Reading and indexing your book" : `Building chapter ${current.chapter}`;
+    // A clear finish: what is ready and the next step.
+    done.hidden = current.state !== "ready";
+    if (current.state === "ready") {
+      doneText.textContent = indexing
+        ? "Your book is ready. Open it and press Generate on a chapter to build a playable scene."
+        : "Your chapter is ready to play.";
+      next.textContent = indexing ? "Open book" : "Play";
+      next.href = indexing ? paths.book(current.book_id) : paths.play(current.book_id, current.chapter!);
+      book.hidden = true;
+      play.hidden = true;
+    }
 
-    for (const [stage, { row, status }] of rows) {
+    const lastRow = rows && [...rows.keys()].at(-1);
+    const wantEnd = current.state === "failed" || current.state === "cancelled" ? current.state : "ready";
+    if (!rows || lastRow !== wantEnd) makeRows(current);
+    const finishedJob = terminal.has(current.state);
+    for (const [stage, { row, status }] of rows!) {
       const event = stage === "queued" ? queued : events.get(current.attempt)?.get(stage);
       const active = stage === current.state;
-      const value = event ? `${event.done} / ${event.total}` : "—";
+      // A stage with no events yet is waiting; once the job has ended, it was not needed
+      // (repairing runs only when validation finds a problem).
+      const value = event
+        ? (event.total > 0 ? `${event.done} / ${event.total}` : terminal.has(stage) ? "✓" : "done")
+        : finishedJob ? (terminal.has(stage) ? "" : "not needed") : active ? "running…" : "waiting";
       row.classList.toggle("stage-active", active);
       row.classList.toggle("stage-done", !!event && event.total > 0 && event.done === event.total);
       if (active) row.setAttribute("aria-current", "step");

@@ -56,9 +56,24 @@ export const stages = [
 
 export type Stage = typeof stages[number];
 
+// The work stages each kind of job runs, in order (mirrors app/v4/runners.py
+// stages_for). The studio page shows only these, between Queued and the end.
+const BUILD_STAGES: readonly Stage[] = [
+  "planning", "retrieving", "writing", "designing_characters", "building_environments",
+  "choreographing", "directing", "validating", "repairing", "publishing",
+];
+export function stagesFor(job: Pick<Job, "type" | "mode">): readonly Stage[] {
+  if (job.type === "index_book") return ["indexing"];
+  if (job.mode === "deterministic") return ["planning", "writing", "publishing"];
+  if (job.mode === "experimental") return ["indexing", "directing", "publishing"];
+  return BUILD_STAGES;
+}
+
 export interface Job {
   id: string;
   book_id: string;
+  type?: "index_book" | "build_chapter";
+  mode?: string;
   chapter: number | null;
   state: Stage;
   error: string | null;

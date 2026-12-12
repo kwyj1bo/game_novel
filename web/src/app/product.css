@@ -346,3 +346,13 @@
   .product-player .choice .options { flex-wrap: wrap; gap: 8px; }
   .product-player .option { min-width: min(210px, 90vw); }
 }
+
+.studio-what { margin: -4px 0 8px; color: var(--gold-soft); }
+.studio-done {
+  max-width: 720px;
+  margin: 12px 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--gold);
+  background: var(--panel);
+}
+.studio-done p { margin: 0 0 10px; color: var(--paper); }
