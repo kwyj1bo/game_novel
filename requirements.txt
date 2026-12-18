@@ -7,6 +7,8 @@ spacy
 preshed<3.0.14
 nltk
 anthropic
+langgraph
+langgraph-checkpoint-sqlite
 pytest
 httpx
 -r app/v4/requirements.txt

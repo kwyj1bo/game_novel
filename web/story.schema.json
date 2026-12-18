@@ -482,6 +482,16 @@
                   "expressive",
                   "reserved"
                 ]
+              },
+              "age": {
+                "default": "adult",
+                "type": "string",
+                "enum": [
+                  "child",
+                  "teen",
+                  "adult",
+                  "older"
+                ]
               }
             },
             "required": [
@@ -1922,6 +1932,25 @@
           "required": [
             "emote",
             "emotion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "restyle": {
+              "type": "string"
+            },
+            "hair": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "restyle",
+            "hair"
           ],
           "additionalProperties": false
         },
