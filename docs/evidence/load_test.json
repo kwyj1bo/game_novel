@@ -1,0 +1,2573 @@
+{
+  "timestamp_utc": "2026-12-12T13:31:44.696614+00:00",
+  "command": "python scripts/v4_load_test.py --clients 20",
+  "python": "3.12.13",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "logical_cpus": 10,
+  "requested_clients": 20,
+  "source": "demos/books/gift-of-the-magi/source.txt",
+  "source_bytes": 11430,
+  "source_sha256": "618ffb0ffa6c9db9bfea23d73de22de3bae6f39c8ba2a0c2d7e0b18ffcc8c8dd",
+  "caveat": "One laptop, one uvicorn process, SQLite WAL, thread workers, fake pipeline. Not production or model throughput.",
+  "method": {
+    "concurrency": "N independent cookie sessions start together, each with one sequential workflow; no request retries",
+    "latency": "Client elapsed request/response time in milliseconds, including failed attempts; nearest-rank percentiles",
+    "wall_seconds": "All client workflows after server readiness and HTTP client creation, through final story fetch",
+    "total_wall_seconds": "Server startup, client workflows, server shutdown, and temporary data deletion",
+    "jobs_per_minute": "Index plus chapter jobs observed ready / client workflow wall time * 60",
+    "chapter_jobs_per_minute": "Chapter jobs observed ready / client workflow wall time * 60",
+    "startup": "Readiness GET /api/v4/demos is outside endpoint statistics",
+    "fake_usage": "FakeRunner emits synthetic usage counters; these are not actual model calls"
+  },
+  "temporary_data_dir": "<temporary directory, deleted after the run>",
+  "origin": "http://127.0.0.1:62386",
+  "server_command": [
+    "python",
+    "-m",
+    "uvicorn",
+    "app.main:app",
+    "--fd",
+    "3",
+    "--workers",
+    "1",
+    "--no-access-log"
+  ],
+  "server_environment": {
+    "PATH": "<local>",
+    "HOME": "<local>",
+    "TMPDIR": "<local>",
+    "V4_MODE": "local",
+    "V4_PIPELINE": "fake",
+    "DATABASE_URL": "sqlite:///<tmp>/v4.db",
+    "STORAGE_URL": "<tmp>/storage",
+    "V4_WORK_DIR": "<tmp>/work",
+    "V4_DEMOS_DIR": "<tmp>/demos",
+    "NOVEL_EMBEDDINGS": "0",
+    "PYTHONUTF8": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "settings": {
+    "workers": 4,
+    "ip_rate": 600,
+    "user_rate": 300,
+    "dispatch_seconds": 2,
+    "poll_seconds": 0.5,
+    "timeout_seconds": 120
+  },
+  "startup_seconds": 0.49701699998695403,
+  "measurement": {
+    "clients": 20,
+    "successful_clients": 20,
+    "failed_clients": 0,
+    "wall_seconds": 3.1198667919961736,
+    "ready_jobs": 40,
+    "ready_jobs_by_type": {
+      "index_book": 20,
+      "build_chapter": 20
+    },
+    "jobs_per_minute": 769.2636128430395,
+    "chapter_jobs_per_minute": 384.63180642151974,
+    "successful_requests": 196,
+    "failed_requests": 0,
+    "endpoints": {
+      "register": {
+        "requests": 20,
+        "successes": 20,
+        "failures": 0,
+        "status_counts": {
+          "201": 20
+        },
+        "p50_ms": 325.3298750205431,
+        "p95_ms": 417.54941700492054,
+        "max_ms": 424.01083299773745
+      },
+      "credential": {
+        "requests": 20,
+        "successes": 20,
+        "failures": 0,
+        "status_counts": {
+          "201": 20
+        },
+        "p50_ms": 81.20504202088341,
+        "p95_ms": 142.21866699517705,
+        "max_ms": 169.13362499326468
+      },
+      "upload": {
+        "requests": 20,
+        "successes": 20,
+        "failures": 0,
+        "status_counts": {
+          "202": 20
+        },
+        "p50_ms": 587.2949580079876,
+        "p95_ms": 679.2808329919353,
+        "max_ms": 682.9272500181105
+      },
+      "poll_job": {
+        "requests": 96,
+        "successes": 96,
+        "failures": 0,
+        "status_counts": {
+          "200": 96
+        },
+        "p50_ms": 2.821832982590422,
+        "p95_ms": 8.211584005039185,
+        "max_ms": 10.13554199016653
+      },
+      "generate": {
+        "requests": 20,
+        "successes": 20,
+        "failures": 0,
+        "status_counts": {
+          "202": 20
+        },
+        "p50_ms": 4.260250017978251,
+        "p95_ms": 9.19570800033398,
+        "max_ms": 11.420791008276865
+      },
+      "story": {
+        "requests": 20,
+        "successes": 20,
+        "failures": 0,
+        "status_counts": {
+          "200": 20
+        },
+        "p50_ms": 2.127375017153099,
+        "p95_ms": 5.507583991857246,
+        "max_ms": 6.316292012343183
+      }
+    },
+    "workflows": [
+      {
+        "client": 0,
+        "success": true,
+        "seconds": 2.5112296669976786
+      },
+      {
+        "client": 1,
+        "success": true,
+        "seconds": 1.9640883749816567
+      },
+      {
+        "client": 2,
+        "success": true,
+        "seconds": 1.8382557090080809
+      },
+      {
+        "client": 3,
+        "success": true,
+        "seconds": 1.8981835000158753
+      },
+      {
+        "client": 4,
+        "success": true,
+        "seconds": 1.8838051249913406
+      },
+      {
+        "client": 5,
+        "success": true,
+        "seconds": 2.5950030829990283
+      },
+      {
+        "client": 6,
+        "success": true,
+        "seconds": 3.112498999980744
+      },
+      {
+        "client": 7,
+        "success": true,
+        "seconds": 2.5776792079850566
+      },
+      {
+        "client": 8,
+        "success": true,
+        "seconds": 3.1186191659944598
+      },
+      {
+        "client": 9,
+        "success": true,
+        "seconds": 3.111367917008465
+      },
+      {
+        "client": 10,
+        "success": true,
+        "seconds": 2.569173124997178
+      },
+      {
+        "client": 11,
+        "success": true,
+        "seconds": 2.5890765829826705
+      },
+      {
+        "client": 12,
+        "success": true,
+        "seconds": 1.9344176659942605
+      },
+      {
+        "client": 13,
+        "success": true,
+        "seconds": 1.9027433329902124
+      },
+      {
+        "client": 14,
+        "success": true,
+        "seconds": 2.591168999992078
+      },
+      {
+        "client": 15,
+        "success": true,
+        "seconds": 1.9853489579982124
+      },
+      {
+        "client": 16,
+        "success": true,
+        "seconds": 2.5727815839927644
+      },
+      {
+        "client": 17,
+        "success": true,
+        "seconds": 1.9722095830074977
+      },
+      {
+        "client": 18,
+        "success": true,
+        "seconds": 3.1111460000101943
+      },
+      {
+        "client": 19,
+        "success": true,
+        "seconds": 2.5522830419940874
+      }
+    ],
+    "jobs": [
+      {
+        "client": 2,
+        "job_id": "999be00ad0b74403bbf3e3577c7531c8",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.510417374985991
+      },
+      {
+        "client": 4,
+        "job_id": "815bc6b56f6240f995500e87a06feaeb",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5091008330055047
+      },
+      {
+        "client": 3,
+        "job_id": "a8a89deab1874a8094ed995f4aa5cb0d",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5109658339933958
+      },
+      {
+        "client": 13,
+        "job_id": "86cad48735a548f39acf4d8ac7c3de58",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5091090419737156
+      },
+      {
+        "client": 12,
+        "job_id": "7f3d767e714d442c96fcd379cd6e661b",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5109492499905173
+      },
+      {
+        "client": 1,
+        "job_id": "7100c41c48d34caca8d3ec88702b0dca",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5125207079981919
+      },
+      {
+        "client": 17,
+        "job_id": "7eb87f3664d24d3597dd26ccdc71f959",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5084770419925917
+      },
+      {
+        "client": 15,
+        "job_id": "7e7c0536cb22477ab42a7f5b634c0dc2",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.509334125003079
+      },
+      {
+        "client": 0,
+        "job_id": "8f0f0715b1424bafa8838b85b4c120b5",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5128649999969639
+      },
+      {
+        "client": 19,
+        "job_id": "ce1457c73fda4597887e783cebbd1754",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5099716660042759
+      },
+      {
+        "client": 10,
+        "job_id": "77cc80a861e04e7a815039b7b43a4324",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5117967079859227
+      },
+      {
+        "client": 16,
+        "job_id": "7ba59c2375cf41c18f6a9190bdf1b041",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5095571250130888
+      },
+      {
+        "client": 7,
+        "job_id": "4f6915c404e249c3bafc36965a1f131a",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5062308330088854
+      },
+      {
+        "client": 11,
+        "job_id": "b5d40344ebaa4857b80e9376ba1aa2da",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5071929999976419
+      },
+      {
+        "client": 14,
+        "job_id": "60bef277bd10434884fd6b757c714a76",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5048766669933684
+      },
+      {
+        "client": 5,
+        "job_id": "77ead66e7a0e4266be1387a286314ce9",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5059199169918429
+      },
+      {
+        "client": 18,
+        "job_id": "2f3f0e474c8643edaec970849cb189f4",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5053335420088843
+      },
+      {
+        "client": 6,
+        "job_id": "dcbc9abedcfc4ff781c20ad307d10d46",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5058499580190983
+      },
+      {
+        "client": 9,
+        "job_id": "3ea0f340c5704bebb414440e00c509f8",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5052418329869397
+      },
+      {
+        "client": 8,
+        "job_id": "144c904dd96e425e8abfbc770495a9ef",
+        "type": "index_book",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5068065410014242
+      },
+      {
+        "client": 2,
+        "job_id": "1b82e9a04a2742b9a554239d905fbc20",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5063398749916814
+      },
+      {
+        "client": 4,
+        "job_id": "76dd891c0f174fe7bbf607327cf74031",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5088041670096572
+      },
+      {
+        "client": 3,
+        "job_id": "1f5c333234cf40c5b072ad984b126b0c",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5118844160169829
+      },
+      {
+        "client": 13,
+        "job_id": "eb71939502aa43b3ad6102d00801dea3",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5068590000155382
+      },
+      {
+        "client": 12,
+        "job_id": "cbaf5d38b7ed42c6a73456c55a333ba0",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.504844332986977
+      },
+      {
+        "client": 1,
+        "job_id": "20d4bf8dbd32415083de68c4ce34ede4",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5048447500157636
+      },
+      {
+        "client": 17,
+        "job_id": "58b43f4ce6c547288e0fa3df12b528e3",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.5046595419989899
+      },
+      {
+        "client": 15,
+        "job_id": "c743a9334dd243e285b8194d72ec883c",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 0.505542166007217
+      },
+      {
+        "client": 0,
+        "job_id": "ff05b39a31ae402faa74cd6b092b4850",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0090034579916392
+      },
+      {
+        "client": 19,
+        "job_id": "6d82369b4897462a97a3a5da7534d458",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0084683340101037
+      },
+      {
+        "client": 10,
+        "job_id": "0d70c8f3a4444a8eba36d654d0b7a176",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0083705830038525
+      },
+      {
+        "client": 16,
+        "job_id": "c2bb61981b6047fb87001538f9e45ecd",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0063721670012455
+      },
+      {
+        "client": 7,
+        "job_id": "2b41d54af7f14a6f95f67f254b51eff7",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0063792919972911
+      },
+      {
+        "client": 11,
+        "job_id": "10a956efc7934bed9afde9ae5f4b4e9c",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0102233750221785
+      },
+      {
+        "client": 14,
+        "job_id": "aba5b3cdc5c64315a3f4355c39a19777",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0096031670109369
+      },
+      {
+        "client": 5,
+        "job_id": "6ac106ecff884d0d9a0354c9ae04f2c5",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.0096786249778233
+      },
+      {
+        "client": 6,
+        "job_id": "2bbde1c53df14346833c95b23f4c9979",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.517824250011472
+      },
+      {
+        "client": 18,
+        "job_id": "979145efc2894549bf23e65202792f18",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.5203788329963572
+      },
+      {
+        "client": 9,
+        "job_id": "5834c8deb9fd41cfa4a31c0cf89a0751",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.5154628749878611
+      },
+      {
+        "client": 8,
+        "job_id": "44b6c6fb823d4875b9aaa0bc250c6331",
+        "type": "build_chapter",
+        "state": "ready",
+        "attempt": 1,
+        "error": null,
+        "observed_wait_seconds": 1.5102476669999305
+      }
+    ],
+    "requests": [
+      {
+        "client": 2,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0003802920109592378,
+        "status": 201,
+        "success": true,
+        "seconds": 0.1965594160137698
+      },
+      {
+        "client": 0,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 9.062502067536116e-05,
+        "status": 201,
+        "success": true,
+        "seconds": 0.2119039579993114
+      },
+      {
+        "client": 4,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0004927080008201301,
+        "status": 201,
+        "success": true,
+        "seconds": 0.23495112502132542
+      },
+      {
+        "client": 3,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0004391249967738986,
+        "status": 201,
+        "success": true,
+        "seconds": 0.2706956670153886
+      },
+      {
+        "client": 1,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0003060000017285347,
+        "status": 201,
+        "success": true,
+        "seconds": 0.2807692080095876
+      },
+      {
+        "client": 7,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0006422500009648502,
+        "status": 201,
+        "success": true,
+        "seconds": 0.30436937502236106
+      },
+      {
+        "client": 8,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0011638750147540122,
+        "status": 201,
+        "success": true,
+        "seconds": 0.31431716700899415
+      },
+      {
+        "client": 9,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0012192919966764748,
+        "status": 201,
+        "success": true,
+        "seconds": 0.3233252910140436
+      },
+      {
+        "client": 6,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.000594708020798862,
+        "status": 201,
+        "success": true,
+        "seconds": 0.32478158400044776
+      },
+      {
+        "client": 5,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.000546583003597334,
+        "status": 201,
+        "success": true,
+        "seconds": 0.3253298750205431
+      },
+      {
+        "client": 13,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0014205000188667327,
+        "status": 201,
+        "success": true,
+        "seconds": 0.32627979200333357
+      },
+      {
+        "client": 10,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.00127162502030842,
+        "status": 201,
+        "success": true,
+        "seconds": 0.32682137499796227
+      },
+      {
+        "client": 12,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0013711670180782676,
+        "status": 201,
+        "success": true,
+        "seconds": 0.3293533749820199
+      },
+      {
+        "client": 17,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0018248330161441118,
+        "status": 201,
+        "success": true,
+        "seconds": 0.3306477919977624
+      },
+      {
+        "client": 15,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.001659625006141141,
+        "status": 201,
+        "success": true,
+        "seconds": 0.3336210830020718
+      },
+      {
+        "client": 2,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.1969505000161007,
+        "status": 201,
+        "success": true,
+        "seconds": 0.14221866699517705
+      },
+      {
+        "client": 4,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.23544829202000983,
+        "status": 201,
+        "success": true,
+        "seconds": 0.10516058298526332
+      },
+      {
+        "client": 13,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.32770233301562257,
+        "status": 201,
+        "success": true,
+        "seconds": 0.014259374991524965
+      },
+      {
+        "client": 1,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.28107904200442135,
+        "status": 201,
+        "success": true,
+        "seconds": 0.06152345801820047
+      },
+      {
+        "client": 3,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.271139625023352,
+        "status": 201,
+        "success": true,
+        "seconds": 0.07209483298356645
+      },
+      {
+        "client": 12,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.33073158300248906,
+        "status": 201,
+        "success": true,
+        "seconds": 0.013412041997071356
+      },
+      {
+        "client": 15,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.33528179200948216,
+        "status": 201,
+        "success": true,
+        "seconds": 0.016700125008355826
+      },
+      {
+        "client": 14,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0014990420022513717,
+        "status": 201,
+        "success": true,
+        "seconds": 0.360948500019731
+      },
+      {
+        "client": 17,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.3324743330013007,
+        "status": 201,
+        "success": true,
+        "seconds": 0.03732829200453125
+      },
+      {
+        "client": 0,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.2120007500052452,
+        "status": 201,
+        "success": true,
+        "seconds": 0.16913362499326468
+      },
+      {
+        "client": 10,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.32809487500344403,
+        "status": 201,
+        "success": true,
+        "seconds": 0.053863750013988465
+      },
+      {
+        "client": 7,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.30501558299874887,
+        "status": 201,
+        "success": true,
+        "seconds": 0.08233100001234561
+      },
+      {
+        "client": 14,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.36245058302301913,
+        "status": 201,
+        "success": true,
+        "seconds": 0.026769958989461884
+      },
+      {
+        "client": 11,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0013224580034147948,
+        "status": 201,
+        "success": true,
+        "seconds": 0.39189012499991804
+      },
+      {
+        "client": 18,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0018857080140151083,
+        "status": 201,
+        "success": true,
+        "seconds": 0.4001187919930089
+      },
+      {
+        "client": 8,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.3154852080042474,
+        "status": 201,
+        "success": true,
+        "seconds": 0.09105804201681167
+      },
+      {
+        "client": 16,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0017383329977747053,
+        "status": 201,
+        "success": true,
+        "seconds": 0.41754941700492054
+      },
+      {
+        "client": 19,
+        "endpoint": "register",
+        "method": "POST",
+        "path": "/api/v4/auth/register",
+        "offset_seconds": 0.0019355000113137066,
+        "status": 201,
+        "success": true,
+        "seconds": 0.42401083299773745
+      },
+      {
+        "client": 5,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.32587991701439023,
+        "status": 201,
+        "success": true,
+        "seconds": 0.11035816598450765
+      },
+      {
+        "client": 9,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.32455050002317876,
+        "status": 201,
+        "success": true,
+        "seconds": 0.12331424999865703
+      },
+      {
+        "client": 6,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.32538200000999495,
+        "status": 201,
+        "success": true,
+        "seconds": 0.13350987501326017
+      },
+      {
+        "client": 11,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.3932153330242727,
+        "status": 201,
+        "success": true,
+        "seconds": 0.10000804197625257
+      },
+      {
+        "client": 18,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.40200654201908037,
+        "status": 201,
+        "success": true,
+        "seconds": 0.09419191599590704
+      },
+      {
+        "client": 16,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.4192909999983385,
+        "status": 201,
+        "success": true,
+        "seconds": 0.08120504202088341
+      },
+      {
+        "client": 19,
+        "endpoint": "credential",
+        "method": "POST",
+        "path": "/api/v4/credentials",
+        "offset_seconds": 0.4259502080094535,
+        "status": 201,
+        "success": true,
+        "seconds": 0.07500370900379494
+      },
+      {
+        "client": 2,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.33917462499812245,
+        "status": 202,
+        "success": true,
+        "seconds": 0.4764052500249818
+      },
+      {
+        "client": 2,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/999be00ad0b74403bbf3e3577c7531c8",
+        "offset_seconds": 0.8155858750105835,
+        "status": 200,
+        "success": true,
+        "seconds": 0.005922624986851588
+      },
+      {
+        "client": 4,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.34061041701352224,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5199747500009835
+      },
+      {
+        "client": 4,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/815bc6b56f6240f995500e87a06feaeb",
+        "offset_seconds": 0.8605910420010332,
+        "status": 200,
+        "success": true,
+        "seconds": 0.00596050001331605
+      },
+      {
+        "client": 3,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.34323558301548474,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5248975839931518
+      },
+      {
+        "client": 3,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/a8a89deab1874a8094ed995f4aa5cb0d",
+        "offset_seconds": 0.8681370000122115,
+        "status": 200,
+        "success": true,
+        "seconds": 0.005858666991116479
+      },
+      {
+        "client": 13,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.34196304201032035,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5335152909974568
+      },
+      {
+        "client": 13,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/86cad48735a548f39acf4d8ac7c3de58",
+        "offset_seconds": 0.8754820000031032,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004053333017509431
+      },
+      {
+        "client": 12,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.34414479200495407,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5693865409994032
+      },
+      {
+        "client": 12,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7f3d767e714d442c96fcd379cd6e661b",
+        "offset_seconds": 0.9135352080047596,
+        "status": 200,
+        "success": true,
+        "seconds": 0.007717125001363456
+      },
+      {
+        "client": 1,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.34260366699891165,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5991129580070265
+      },
+      {
+        "client": 1,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7100c41c48d34caca8d3ec88702b0dca",
+        "offset_seconds": 0.9417205830104649,
+        "status": 200,
+        "success": true,
+        "seconds": 0.008211584005039185
+      },
+      {
+        "client": 17,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.3698056249995716,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5872949580079876
+      },
+      {
+        "client": 17,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7eb87f3664d24d3597dd26ccdc71f959",
+        "offset_seconds": 0.9571047080098651,
+        "status": 200,
+        "success": true,
+        "seconds": 0.005908666993491352
+      },
+      {
+        "client": 15,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.3519864170229994,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6145539579738397
+      },
+      {
+        "client": 15,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7e7c0536cb22477ab42a7f5b634c0dc2",
+        "offset_seconds": 0.9665442499972414,
+        "status": 200,
+        "success": true,
+        "seconds": 0.00733700001728721
+      },
+      {
+        "client": 0,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.38113783299922943,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6036512500140816
+      },
+      {
+        "client": 0,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/8f0f0715b1424bafa8838b85b4c120b5",
+        "offset_seconds": 0.9847936670121271,
+        "status": 200,
+        "success": true,
+        "seconds": 0.008916291000787169
+      },
+      {
+        "client": 19,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.500956000003498,
+        "status": 202,
+        "success": true,
+        "seconds": 0.525022457994055
+      },
+      {
+        "client": 19,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/ce1457c73fda4597887e783cebbd1754",
+        "offset_seconds": 1.025982292019762,
+        "status": 200,
+        "success": true,
+        "seconds": 0.005834165989654139
+      },
+      {
+        "client": 10,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.38196108301053755,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6626324999961071
+      },
+      {
+        "client": 10,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/77cc80a861e04e7a815039b7b43a4324",
+        "offset_seconds": 1.044597458007047,
+        "status": 200,
+        "success": true,
+        "seconds": 0.008892417012248188
+      },
+      {
+        "client": 16,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.5004995420167688,
+        "status": 202,
+        "success": true,
+        "seconds": 0.553640208003344
+      },
+      {
+        "client": 16,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7ba59c2375cf41c18f6a9190bdf1b041",
+        "offset_seconds": 1.0541435830236878,
+        "status": 200,
+        "success": true,
+        "seconds": 0.006293541984632611
+      },
+      {
+        "client": 7,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.3873496250016615,
+        "status": 202,
+        "success": true,
+        "seconds": 0.673295083019184
+      },
+      {
+        "client": 7,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/4f6915c404e249c3bafc36965a1f131a",
+        "offset_seconds": 1.0606470000057016,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003767957998206839
+      },
+      {
+        "client": 11,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.4932258750195615,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5720532079867553
+      },
+      {
+        "client": 14,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.3892236670071725,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6792808329919353
+      },
+      {
+        "client": 11,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/b5d40344ebaa4857b80e9376ba1aa2da",
+        "offset_seconds": 1.0652811250183731,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0038330419920384884
+      },
+      {
+        "client": 14,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/60bef277bd10434884fd6b757c714a76",
+        "offset_seconds": 1.0685069170140196,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0019145830010529608
+      },
+      {
+        "client": 5,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.4362412500195205,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6359577919938602
+      },
+      {
+        "client": 5,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/77ead66e7a0e4266be1387a286314ce9",
+        "offset_seconds": 1.0722007080039475,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002462834003381431
+      },
+      {
+        "client": 18,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.4962022500112653,
+        "status": 202,
+        "success": true,
+        "seconds": 0.5791940829949453
+      },
+      {
+        "client": 18,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2f3f0e474c8643edaec970849cb189f4",
+        "offset_seconds": 1.0753977080166806,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0020644169999286532
+      },
+      {
+        "client": 6,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.45889612499740906,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6187237080011982
+      },
+      {
+        "client": 6,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/dcbc9abedcfc4ff781c20ad307d10d46",
+        "offset_seconds": 1.0776212080090772,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0023410000139847398
+      },
+      {
+        "client": 9,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.4478682500193827,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6325924579869024
+      },
+      {
+        "client": 9,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/3ea0f340c5704bebb414440e00c509f8",
+        "offset_seconds": 1.080462375015486,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016401250031776726
+      },
+      {
+        "client": 8,
+        "endpoint": "upload",
+        "method": "POST",
+        "path": "/api/v4/books",
+        "offset_seconds": 0.406545667006867,
+        "status": 202,
+        "success": true,
+        "seconds": 0.6829272500181105
+      },
+      {
+        "client": 8,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/144c904dd96e425e8abfbc770495a9ef",
+        "offset_seconds": 1.0894750420120545,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0031668329902458936
+      },
+      {
+        "client": 2,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/999be00ad0b74403bbf3e3577c7531c8",
+        "offset_seconds": 1.3226517919974867,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0033467500179540366
+      },
+      {
+        "client": 2,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/984b7a88a33444358d07feb75600081c/chapters/1/generate",
+        "offset_seconds": 1.3260034999984782,
+        "status": 202,
+        "success": true,
+        "seconds": 0.003474875004030764
+      },
+      {
+        "client": 2,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/1b82e9a04a2742b9a554239d905fbc20",
+        "offset_seconds": 1.3294802500167862,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0025632079923525453
+      },
+      {
+        "client": 4,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/815bc6b56f6240f995500e87a06feaeb",
+        "offset_seconds": 1.3670778750092722,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0026093329943250865
+      },
+      {
+        "client": 4,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/7a036c5fed9645b3bd4c2fcc0c46d988/chapters/1/generate",
+        "offset_seconds": 1.3696927500132006,
+        "status": 202,
+        "success": true,
+        "seconds": 0.003667582990601659
+      },
+      {
+        "client": 4,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/76dd891c0f174fe7bbf607327cf74031",
+        "offset_seconds": 1.3733631670183968,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0047952079912647605
+      },
+      {
+        "client": 3,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/a8a89deab1874a8094ed995f4aa5cb0d",
+        "offset_seconds": 1.3740704170195386,
+        "status": 200,
+        "success": true,
+        "seconds": 0.005028540996136144
+      },
+      {
+        "client": 13,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/86cad48735a548f39acf4d8ac7c3de58",
+        "offset_seconds": 1.3796117500169203,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004974916984792799
+      },
+      {
+        "client": 3,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/d9259a183f144415ace77acbc4410ceb/chapters/1/generate",
+        "offset_seconds": 1.3791032920125872,
+        "status": 202,
+        "success": true,
+        "seconds": 0.006178499985253438
+      },
+      {
+        "client": 3,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/1f5c333234cf40c5b072ad984b126b0c",
+        "offset_seconds": 1.3852838330203667,
+        "status": 200,
+        "success": true,
+        "seconds": 0.008174666989361867
+      },
+      {
+        "client": 13,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/81485833d60c40699e6ef7661e09d632/chapters/1/generate",
+        "offset_seconds": 1.3845922920154408,
+        "status": 202,
+        "success": true,
+        "seconds": 0.011420791008276865
+      },
+      {
+        "client": 13,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/eb71939502aa43b3ad6102d00801dea3",
+        "offset_seconds": 1.3960153330117464,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004802209004992619
+      },
+      {
+        "client": 12,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7f3d767e714d442c96fcd379cd6e661b",
+        "offset_seconds": 1.4223706670163665,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0021097499993629754
+      },
+      {
+        "client": 12,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/811a69c3afaf48b0983f3b21c0f90838/chapters/1/generate",
+        "offset_seconds": 1.424485417024698,
+        "status": 202,
+        "success": true,
+        "seconds": 0.005081540992250666
+      },
+      {
+        "client": 12,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/cbaf5d38b7ed42c6a73456c55a333ba0",
+        "offset_seconds": 1.4295688749989495,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002028292015893385
+      },
+      {
+        "client": 1,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7100c41c48d34caca8d3ec88702b0dca",
+        "offset_seconds": 1.450997500010999,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0032403749937657267
+      },
+      {
+        "client": 1,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/d90b46023dc94f64a1ec7169fb8789cd/chapters/1/generate",
+        "offset_seconds": 1.4542413330054842,
+        "status": 202,
+        "success": true,
+        "seconds": 0.003251042013289407
+      },
+      {
+        "client": 1,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/20d4bf8dbd32415083de68c4ce34ede4",
+        "offset_seconds": 1.4574941250029951,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0020217499986756593
+      },
+      {
+        "client": 17,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7eb87f3664d24d3597dd26ccdc71f959",
+        "offset_seconds": 1.4635126250213943,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002066124987322837
+      },
+      {
+        "client": 17,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/7e5b987b24f841bf9e482667d0284dcc/chapters/1/generate",
+        "offset_seconds": 1.4655820420011878,
+        "status": 202,
+        "success": true,
+        "seconds": 0.0025584580143913627
+      },
+      {
+        "client": 17,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/58b43f4ce6c547288e0fa3df12b528e3",
+        "offset_seconds": 1.4681431250064634,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0022952500148676336
+      },
+      {
+        "client": 15,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7e7c0536cb22477ab42a7f5b634c0dc2",
+        "offset_seconds": 1.4743775420065504,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0014971249911468476
+      },
+      {
+        "client": 15,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/a6dea7debefe4fc39f0135e53beb0080/chapters/1/generate",
+        "offset_seconds": 1.4758782499993686,
+        "status": 202,
+        "success": true,
+        "seconds": 0.004260250017978251
+      },
+      {
+        "client": 15,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/c743a9334dd243e285b8194d72ec883c",
+        "offset_seconds": 1.4801422500167973,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002631167008075863
+      },
+      {
+        "client": 0,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/8f0f0715b1424bafa8838b85b4c120b5",
+        "offset_seconds": 1.4947756670007948,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0028797500126529485
+      },
+      {
+        "client": 0,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/c90b742043f94598b37fe252f5b6f40e/chapters/1/generate",
+        "offset_seconds": 1.4976590830192436,
+        "status": 202,
+        "success": true,
+        "seconds": 0.0026642089942470193
+      },
+      {
+        "client": 0,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/ff05b39a31ae402faa74cd6b092b4850",
+        "offset_seconds": 1.500325166998664,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016801250167191029
+      },
+      {
+        "client": 19,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/ce1457c73fda4597887e783cebbd1754",
+        "offset_seconds": 1.5328860830049962,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0030645420192740858
+      },
+      {
+        "client": 19,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/49c2e14e13ab47cfb9a0989c3eb4069d/chapters/1/generate",
+        "offset_seconds": 1.5359546670224518,
+        "status": 202,
+        "success": true,
+        "seconds": 0.00802074998500757
+      },
+      {
+        "client": 19,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/6d82369b4897462a97a3a5da7534d458",
+        "offset_seconds": 1.543977833003737,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016947920084930956
+      },
+      {
+        "client": 10,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/77cc80a861e04e7a815039b7b43a4324",
+        "offset_seconds": 1.5545681250223424,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0018227079999633133
+      },
+      {
+        "client": 10,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/73171e26a9d74ae6b07a1c22d2cba471/chapters/1/generate",
+        "offset_seconds": 1.5563943330198526,
+        "status": 202,
+        "success": true,
+        "seconds": 0.0028018750017508864
+      },
+      {
+        "client": 10,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/0d70c8f3a4444a8eba36d654d0b7a176",
+        "offset_seconds": 1.5591978330048732,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002243833994725719
+      },
+      {
+        "client": 16,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/7ba59c2375cf41c18f6a9190bdf1b041",
+        "offset_seconds": 1.5605925830022898,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003105125011643395
+      },
+      {
+        "client": 16,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/71903815429744f09d6376f0d6b0705b/chapters/1/generate",
+        "offset_seconds": 1.5637008330086246,
+        "status": 202,
+        "success": true,
+        "seconds": 0.002329834009287879
+      },
+      {
+        "client": 7,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/4f6915c404e249c3bafc36965a1f131a",
+        "offset_seconds": 1.5644632920157164,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002412041008938104
+      },
+      {
+        "client": 16,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/c2bb61981b6047fb87001538f9e45ecd",
+        "offset_seconds": 1.5660322080075275,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0019251670164521784
+      },
+      {
+        "client": 7,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/ac2ee16f4e3d4f93b0f615c0dceaf4b2/chapters/1/generate",
+        "offset_seconds": 1.5668785830202978,
+        "status": 202,
+        "success": true,
+        "seconds": 0.002732124994508922
+      },
+      {
+        "client": 7,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2b41d54af7f14a6f95f67f254b51eff7",
+        "offset_seconds": 1.5696122500230558,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002821832982590422
+      },
+      {
+        "client": 11,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/b5d40344ebaa4857b80e9376ba1aa2da",
+        "offset_seconds": 1.569407750008395,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0030643329955637455
+      },
+      {
+        "client": 14,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/60bef277bd10434884fd6b757c714a76",
+        "offset_seconds": 1.5704993330000434,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0028814170218538493
+      },
+      {
+        "client": 11,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/0e8b530314804f18a025ddaaf335d4eb/chapters/1/generate",
+        "offset_seconds": 1.572474875021726,
+        "status": 202,
+        "success": true,
+        "seconds": 0.0035200830025132746
+      },
+      {
+        "client": 5,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/77ead66e7a0e4266be1387a286314ce9",
+        "offset_seconds": 1.5747257500188425,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0033921669819392264
+      },
+      {
+        "client": 14,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/3d974f58ff7c4b3b85f33b02872e0fb8/chapters/1/generate",
+        "offset_seconds": 1.5733842080226168,
+        "status": 202,
+        "success": true,
+        "seconds": 0.005156083992915228
+      },
+      {
+        "client": 11,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/10a956efc7934bed9afde9ae5f4b4e9c",
+        "offset_seconds": 1.5759963750024326,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0038167920138221234
+      },
+      {
+        "client": 18,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2f3f0e474c8643edaec970849cb189f4",
+        "offset_seconds": 1.5776381670148112,
+        "status": 200,
+        "success": true,
+        "seconds": 0.00309108299552463
+      },
+      {
+        "client": 14,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/aba5b3cdc5c64315a3f4355c39a19777",
+        "offset_seconds": 1.5785419580060989,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0036122919991612434
+      },
+      {
+        "client": 5,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/f13c860cf1a84ac5b8112652065bc825/chapters/1/generate",
+        "offset_seconds": 1.5781214580056258,
+        "status": 202,
+        "success": true,
+        "seconds": 0.004539709014352411
+      },
+      {
+        "client": 6,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/dcbc9abedcfc4ff781c20ad307d10d46",
+        "offset_seconds": 1.5800109580159187,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003457416984019801
+      },
+      {
+        "client": 9,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/3ea0f340c5704bebb414440e00c509f8",
+        "offset_seconds": 1.5821762920240872,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003525540989357978
+      },
+      {
+        "client": 5,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/6ac106ecff884d0d9a0354c9ae04f2c5",
+        "offset_seconds": 1.5826624170003925,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0035956659994553775
+      },
+      {
+        "client": 18,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/b087cabbd10d4316aa09cbe809ed9684/chapters/1/generate",
+        "offset_seconds": 1.58073187500122,
+        "status": 202,
+        "success": true,
+        "seconds": 0.006409249996067956
+      },
+      {
+        "client": 6,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/1aab2e8947a44b088d058461a500beba/chapters/1/generate",
+        "offset_seconds": 1.5834719170234166,
+        "status": 202,
+        "success": true,
+        "seconds": 0.005477040976984426
+      },
+      {
+        "client": 18,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/979145efc2894549bf23e65202792f18",
+        "offset_seconds": 1.5871433330175932,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003775708988541737
+      },
+      {
+        "client": 6,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2bbde1c53df14346833c95b23f4c9979",
+        "offset_seconds": 1.588950333010871,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003078917012317106
+      },
+      {
+        "client": 9,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/d92636e43d194c12848b012bd7ee92f5/chapters/1/generate",
+        "offset_seconds": 1.5857053750078194,
+        "status": 202,
+        "success": true,
+        "seconds": 0.006975583004532382
+      },
+      {
+        "client": 9,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/5834c8deb9fd41cfa4a31c0cf89a0751",
+        "offset_seconds": 1.5926822920155246,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0028059159812983125
+      },
+      {
+        "client": 8,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/144c904dd96e425e8abfbc770495a9ef",
+        "offset_seconds": 1.5928785419964697,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0034006250207312405
+      },
+      {
+        "client": 8,
+        "endpoint": "generate",
+        "method": "POST",
+        "path": "/api/v4/books/1985935b428c48a7bfe0a73dac6e8d21/chapters/1/generate",
+        "offset_seconds": 1.5962821250141133,
+        "status": 202,
+        "success": true,
+        "seconds": 0.00919570800033398
+      },
+      {
+        "client": 8,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/44b6c6fb823d4875b9aaa0bc250c6331",
+        "offset_seconds": 1.6054799580015242,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0018487920169718564
+      },
+      {
+        "client": 2,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/1b82e9a04a2742b9a554239d905fbc20",
+        "offset_seconds": 1.8330997080192901,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002716958988457918
+      },
+      {
+        "client": 2,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/984b7a88a33444358d07feb75600081c/chapters/1/story",
+        "offset_seconds": 1.8358209170110058,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0028123749943915755
+      },
+      {
+        "client": 4,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/76dd891c0f174fe7bbf607327cf74031",
+        "offset_seconds": 1.8792155830014963,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002948459004983306
+      },
+      {
+        "client": 4,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/7a036c5fed9645b3bd4c2fcc0c46d988/chapters/1/story",
+        "offset_seconds": 1.8821675420040265,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002127375017153099
+      },
+      {
+        "client": 3,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/1f5c333234cf40c5b072ad984b126b0c",
+        "offset_seconds": 1.8945128330087755,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002652499999385327
+      },
+      {
+        "client": 3,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/d9259a183f144415ace77acbc4410ceb/chapters/1/story",
+        "offset_seconds": 1.897168417024659,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0014527079765684903
+      },
+      {
+        "client": 13,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/eb71939502aa43b3ad6102d00801dea3",
+        "offset_seconds": 1.9011345420149155,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0017367079854011536
+      },
+      {
+        "client": 13,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/81485833d60c40699e6ef7661e09d632/chapters/1/story",
+        "offset_seconds": 1.9028742500231601,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0012884169991593808
+      },
+      {
+        "client": 12,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/cbaf5d38b7ed42c6a73456c55a333ba0",
+        "offset_seconds": 1.9325269580003805,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0018831670167855918
+      },
+      {
+        "client": 12,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/811a69c3afaf48b0983f3b21c0f90838/chapters/1/story",
+        "offset_seconds": 1.9344134170096368,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0013741659931838512
+      },
+      {
+        "client": 1,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/20d4bf8dbd32415083de68c4ce34ede4",
+        "offset_seconds": 1.96056687500095,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0017693749978207052
+      },
+      {
+        "client": 1,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/d90b46023dc94f64a1ec7169fb8789cd/chapters/1/story",
+        "offset_seconds": 1.9623390420165379,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002053707983577624
+      },
+      {
+        "client": 17,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/58b43f4ce6c547288e0fa3df12b528e3",
+        "offset_seconds": 1.971236208017217,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0015634589944966137
+      },
+      {
+        "client": 17,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/7e5b987b24f841bf9e482667d0284dcc/chapters/1/story",
+        "offset_seconds": 1.9728022500057705,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0012308750010561198
+      },
+      {
+        "client": 15,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/c743a9334dd243e285b8194d72ec883c",
+        "offset_seconds": 1.9838135830068495,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0018665000097826123
+      },
+      {
+        "client": 15,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/a6dea7debefe4fc39f0135e53beb0080/chapters/1/story",
+        "offset_seconds": 1.985683583014179,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0013234590005595237
+      },
+      {
+        "client": 0,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/ff05b39a31ae402faa74cd6b092b4850",
+        "offset_seconds": 2.003056250017835,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002138291980372742
+      },
+      {
+        "client": 19,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/6d82369b4897462a97a3a5da7534d458",
+        "offset_seconds": 2.0464175830129534,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0018414589867461473
+      },
+      {
+        "client": 10,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/0d70c8f3a4444a8eba36d654d0b7a176",
+        "offset_seconds": 2.0624817080097273,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016296670073643327
+      },
+      {
+        "client": 16,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/c2bb61981b6047fb87001538f9e45ecd",
+        "offset_seconds": 2.068477749999147,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002181792020564899
+      },
+      {
+        "client": 7,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2b41d54af7f14a6f95f67f254b51eff7",
+        "offset_seconds": 2.072682625002926,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0014973329962231219
+      },
+      {
+        "client": 11,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/10a956efc7934bed9afde9ae5f4b4e9c",
+        "offset_seconds": 2.080548792000627,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002065791020868346
+      },
+      {
+        "client": 14,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/aba5b3cdc5c64315a3f4355c39a19777",
+        "offset_seconds": 2.0822110419976525,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016854999994393438
+      },
+      {
+        "client": 5,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/6ac106ecff884d0d9a0354c9ae04f2c5",
+        "offset_seconds": 2.086594749998767,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0014805420069023967
+      },
+      {
+        "client": 18,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/979145efc2894549bf23e65202792f18",
+        "offset_seconds": 2.091301292006392,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0015529580123256892
+      },
+      {
+        "client": 6,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2bbde1c53df14346833c95b23f4c9979",
+        "offset_seconds": 2.0921225830097683,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0015805840084794909
+      },
+      {
+        "client": 9,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/5834c8deb9fd41cfa4a31c0cf89a0751",
+        "offset_seconds": 2.095736333023524,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0021520000009331852
+      },
+      {
+        "client": 8,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/44b6c6fb823d4875b9aaa0bc250c6331",
+        "offset_seconds": 2.1075300830125343,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002500125003280118
+      },
+      {
+        "client": 0,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/ff05b39a31ae402faa74cd6b092b4850",
+        "offset_seconds": 2.506254917010665,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003070500009926036
+      },
+      {
+        "client": 0,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/c90b742043f94598b37fe252f5b6f40e/chapters/1/story",
+        "offset_seconds": 2.5093292920209933,
+        "status": 200,
+        "success": true,
+        "seconds": 0.001987249997910112
+      },
+      {
+        "client": 19,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/6d82369b4897462a97a3a5da7534d458",
+        "offset_seconds": 2.549378333002096,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0030643340141978115
+      },
+      {
+        "client": 19,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/49c2e14e13ab47cfb9a0989c3eb4069d/chapters/1/story",
+        "offset_seconds": 2.5524468750227243,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0017700829776003957
+      },
+      {
+        "client": 10,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/0d70c8f3a4444a8eba36d654d0b7a176",
+        "offset_seconds": 2.565163958002813,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0023998749966267496
+      },
+      {
+        "client": 10,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/73171e26a9d74ae6b07a1c22d2cba471/chapters/1/story",
+        "offset_seconds": 2.5675692920049187,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0028737910033669323
+      },
+      {
+        "client": 16,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/c2bb61981b6047fb87001538f9e45ecd",
+        "offset_seconds": 2.5707146670029033,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016865830111782998
+      },
+      {
+        "client": 16,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/71903815429744f09d6376f0d6b0705b/chapters/1/story",
+        "offset_seconds": 2.572404833015753,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0021134589915163815
+      },
+      {
+        "client": 7,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2b41d54af7f14a6f95f67f254b51eff7",
+        "offset_seconds": 2.5743261669995263,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016629580059088767
+      },
+      {
+        "client": 7,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/ac2ee16f4e3d4f93b0f615c0dceaf4b2/chapters/1/story",
+        "offset_seconds": 2.5759920830023475,
+        "status": 200,
+        "success": true,
+        "seconds": 0.002328125003259629
+      },
+      {
+        "client": 11,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/10a956efc7934bed9afde9ae5f4b4e9c",
+        "offset_seconds": 2.5831865000072867,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0030301249935291708
+      },
+      {
+        "client": 14,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/aba5b3cdc5c64315a3f4355c39a19777",
+        "offset_seconds": 2.5839542920002714,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004188125021755695
+      },
+      {
+        "client": 11,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/0e8b530314804f18a025ddaaf335d4eb/chapters/1/story",
+        "offset_seconds": 2.5862200830015354,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004177541995886713
+      },
+      {
+        "client": 5,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/6ac106ecff884d0d9a0354c9ae04f2c5",
+        "offset_seconds": 2.5883673330245074,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003971333993831649
+      },
+      {
+        "client": 14,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/3d974f58ff7c4b3b85f33b02872e0fb8/chapters/1/story",
+        "offset_seconds": 2.58814520802116,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004521458991803229
+      },
+      {
+        "client": 5,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/f13c860cf1a84ac5b8112652065bc825/chapters/1/story",
+        "offset_seconds": 2.5923415000142995,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0032070000015664846
+      },
+      {
+        "client": 18,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/979145efc2894549bf23e65202792f18",
+        "offset_seconds": 2.5928969170199707,
+        "status": 200,
+        "success": true,
+        "seconds": 0.003368000005139038
+      },
+      {
+        "client": 6,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2bbde1c53df14346833c95b23f4c9979",
+        "offset_seconds": 2.593802792020142,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0028879999881610274
+      },
+      {
+        "client": 9,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/5834c8deb9fd41cfa4a31c0cf89a0751",
+        "offset_seconds": 2.59806466702139,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0016677499806974083
+      },
+      {
+        "client": 8,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/44b6c6fb823d4875b9aaa0bc250c6331",
+        "offset_seconds": 2.611126500007231,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0017303329950664192
+      },
+      {
+        "client": 6,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/2bbde1c53df14346833c95b23f4c9979",
+        "offset_seconds": 3.098070458014263,
+        "status": 200,
+        "success": true,
+        "seconds": 0.008698791993083432
+      },
+      {
+        "client": 18,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/979145efc2894549bf23e65202792f18",
+        "offset_seconds": 3.097382125008153,
+        "status": 200,
+        "success": true,
+        "seconds": 0.01013554199016653
+      },
+      {
+        "client": 9,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/5834c8deb9fd41cfa4a31c0cf89a0751",
+        "offset_seconds": 3.0999383330054116,
+        "status": 200,
+        "success": true,
+        "seconds": 0.008203750010579824
+      },
+      {
+        "client": 9,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/d92636e43d194c12848b012bd7ee92f5/chapters/1/story",
+        "offset_seconds": 3.1081460830173455,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004438834002939984
+      },
+      {
+        "client": 18,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/b087cabbd10d4316aa09cbe809ed9684/chapters/1/story",
+        "offset_seconds": 3.1075225830136333,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0055075839918572456
+      },
+      {
+        "client": 6,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/1aab2e8947a44b088d058461a500beba/chapters/1/story",
+        "offset_seconds": 3.1067761250014883,
+        "status": 200,
+        "success": true,
+        "seconds": 0.006316292012343183
+      },
+      {
+        "client": 8,
+        "endpoint": "poll_job",
+        "method": "GET",
+        "path": "/api/v4/jobs/44b6c6fb823d4875b9aaa0bc250c6331",
+        "offset_seconds": 3.1131751670036465,
+        "status": 200,
+        "success": true,
+        "seconds": 0.0025477500166743994
+      },
+      {
+        "client": 8,
+        "endpoint": "story",
+        "method": "GET",
+        "path": "/api/v4/books/1985935b428c48a7bfe0a73dac6e8d21/chapters/1/story",
+        "offset_seconds": 3.1157281670020893,
+        "status": 200,
+        "success": true,
+        "seconds": 0.004050999996252358
+      }
+    ]
+  },
+  "server_exit_code": -15,
+  "server_log": "INFO:     Started server process [71409]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on socket ('127.0.0.1', 62386) (Press CTRL+C to quit)\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [71409]\n",
+  "total_wall_seconds": 3.8887477079988457,
+  "temporary_data_removed": true,
+  "status": "completed"
+}

@@ -35,6 +35,21 @@ describe("StoryRuntime", () => {
     expect(chosen.option.correct).toBe(false);
   });
 
+  it("continuing a saved game replays the right path instantly first", async () => {
+    const stage = new FakeStage();
+    const hud = new FakeHud([0], []);
+    const rt = new StoryRuntime(makeStory(), stage, hud);
+    expect(rt.pathTo("s2")).toEqual(["s1"]);
+    expect(rt.pathTo("nowhere")).toEqual([]);
+    await rt.start({ skipTitle: true, from: "s2" }).catch((e) => {
+      if (!(e instanceof StopRun)) throw e;
+    });
+    // s1's door was opened during the instant replay; its dialogue was not spoken.
+    expect(stage.log).toContain("prop:door=open");
+    expect(hud.lines).toEqual(["Down we go"]);
+    expect(hud.endings.map((e) => e.kind)).toEqual(["victory"]);
+  });
+
   it("retry rebuilds the room instantly and re-asks the choice", async () => {
     const { hud, stage } = await run([1, 0], ["retry"]);
     expect(hud.endings.map((e) => e.kind)).toEqual(["death", "victory"]);

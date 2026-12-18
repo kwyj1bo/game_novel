@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "../silent";
 import { readFileSync } from "node:fs";
 
 type Scenes = Record<string, { choice?: { options: { correct: boolean; goto: string }[] } }>;

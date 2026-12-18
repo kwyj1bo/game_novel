@@ -1,5 +1,6 @@
 import { AudioEngine } from "./audio/AudioEngine";
 import { Renderer } from "./render/Renderer";
+import { Aborted } from "./story/Director";
 import { StoryRuntime, type RuntimeEvent } from "./story/StoryRuntime";
 import type { ActionRegistry } from "./story/actions";
 import { StorySchema, type Story } from "./story/schema";
@@ -40,6 +41,10 @@ export interface EngineOptions {
   actions?: ActionRegistry;
   // Builds the places a story brings with it (generated for its book).
   storyLocations?: (story: Story) => Record<string, LocationDef>;
+  playback?: {
+    quit(): void;
+    save?(progress: { scene?: string; title?: string }): void;
+  };
 }
 
 interface LibraryBook {
@@ -86,6 +91,10 @@ function saveProgress(p: Progress): void {
   }
 }
 
+export function savedScene(storyId: string): string | undefined {
+  return loadProgress()?.[storyId]?.scene;
+}
+
 // Wires the renderer, stage, HUD and story runtime together, runs the frame
 // loop, and moves between the chapter menu and chapters.
 export class Engine {
@@ -99,6 +108,11 @@ export class Engine {
   story!: Story;
   runtime!: StoryRuntime;
   private readonly locationInfo: Record<string, LocationRegistryInfo[string]>;
+  private readonly observer: ResizeObserver;
+  private frameId = 0;
+  private disposed = false;
+  private restartRequested = false;
+  private paused = false;
   private last = performance.now();
   private fpsFrames = 0;
   private fpsTime = 0;
@@ -129,6 +143,11 @@ export class Engine {
     this.stage.setupEnvironment(this.renderer.gl);
     this.hud = new DomHud(host, this.audio, {
       fast: !!opts.fast,
+      playback: opts.playback && {
+        pause: (paused) => { this.paused = paused; },
+        restart: () => this.restart(),
+        quit: opts.playback.quit,
+      },
       onChoiceMode: (on) => {
         this.renderer.setSaturation(on ? -0.75 : 0);
         this.stage.rig.handheld = on ? 2.5 : 1;
@@ -143,7 +162,8 @@ export class Engine {
       this.stage.rig.setAspect(w / h);
       this.stage.particles.setViewportHeight(h * Math.min(window.devicePixelRatio, 2));
     };
-    new ResizeObserver(resize).observe(host);
+    this.observer = new ResizeObserver(resize);
+    this.observer.observe(host);
     resize();
   }
 
@@ -229,33 +249,69 @@ export class Engine {
     this.story = story;
     this.events = [];
     this.stage.useProps(story.props ?? {});
+    this.stage.useObjects(story.objects ?? {});
     const rt = new StoryRuntime(story, this.stage, this.hud, this.opts.actions);
     rt.on((e) => {
+      if (this.disposed || this.restartRequested) return;
       this.events.push(e);
-      const progress = loadProgress();
       if (e.type === "choice") {
-        progress[key] = { scene: e.checkpoint, title: story.scenes[e.checkpoint].title ?? story.title };
-        saveProgress(progress);
+        this.recordProgress(key, { scene: e.checkpoint, title: story.scenes[e.checkpoint].title ?? story.title });
       }
       if (e.type === "ending" && e.ending.kind === "victory") {
-        delete progress[key];
-        saveProgress(progress);
+        this.recordProgress(key);
       }
     });
     this.runtime = rt;
     return rt;
   }
 
+  private recordProgress(key: string, entry?: Progress[string]): void {
+    const save = this.opts.playback?.save;
+    if (save) {
+      save(entry ?? {});
+      return;
+    }
+    const progress = loadProgress() ?? {};
+    if (entry) progress[key] = entry;
+    else delete progress[key];
+    saveProgress(progress);
+  }
+
+  private restart(): void {
+    if (this.disposed || this.restartRequested || !this.runtime) return;
+    this.restartRequested = true;
+    this.runtime.director.abort();
+    this.hud.interrupt();
+    this.stage.timeline.clear();
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    cancelAnimationFrame(this.frameId);
+    this.observer.disconnect();
+    this.runtime?.director.abort();
+    this.hud.dispose();
+    this.stage.timeline.clear();
+    this.audio.dispose();
+    this.renderer.gl.dispose();
+    this.renderer.gl.forceContextLoss();
+  }
+
   // Shows one scenery with a drifting camera and nothing else (asset preview).
   async preview(sceneryId: string): Promise<void> {
-    requestAnimationFrame(this.frame);
+    this.frameId = requestAnimationFrame(this.frame);
     await this.stage.showcase(sceneryId);
   }
 
   // With `from`, jumps straight into the chapter containing that scene;
   // otherwise shows the chapter menu, and returns to it after a chapter.
   async start(opts: { from?: string } = {}): Promise<void> {
-    requestAnimationFrame(this.frame);
+    this.frameId = requestAnimationFrame(this.frame);
+    if (this.opts.playback) {
+      await this.playChapter(opts.from);
+      return;
+    }
     if (opts.from) {
       const chapter = this.opts.chapters.find((c) => c.story && opts.from! in c.story.scenes);
       if (!chapter) throw new Error(`no chapter has a scene "${opts.from}"`);
@@ -288,12 +344,42 @@ export class Engine {
     }
   }
 
+  private async playChapter(from?: string): Promise<void> {
+    const chapter = this.opts.chapters[0];
+    const story = chapter.story ?? await this.load(chapter);
+    if (this.disposed) return;
+    const key = keyOf(chapter);
+    this.hud.setLetterbox(true);
+    this.audio.unlock();
+    do {
+      this.restartRequested = false;
+      try {
+        await this.makeRuntime(story, key).start({ skipTitle: true, from });
+      } catch (error) {
+        if (!(error instanceof Aborted)) throw error;
+      }
+      if (this.disposed) {
+        this.stage.clearActors();
+        return;
+      }
+      if (this.restartRequested) {
+        this.recordProgress(key);
+        this.hud.resetPlayback();
+        from = story.start;
+      }
+    } while (this.restartRequested);
+    this.stage.clearActors();
+    this.opts.playback?.quit();
+  }
+
   private frame = (now: number) => {
     // Clamp dt so a background tab doesn't teleport everything on return.
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
-    this.stage.update(dt);
-    this.renderer.render(dt);
+    if (!this.paused) {
+      this.stage.update(dt);
+      this.renderer.render(dt);
+    }
     this.fpsFrames++;
     this.fpsTime += dt;
     if (this.fpsTime >= 1) {
@@ -301,6 +387,6 @@ export class Engine {
       this.fpsFrames = 0;
       this.fpsTime = 0;
     }
-    requestAnimationFrame(this.frame);
+    this.frameId = requestAnimationFrame(this.frame);
   };
 }

@@ -17,6 +17,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import dataclass
+from typing import Literal
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +29,7 @@ STOP = frozenset(
     "a an the and or but of to in on at for with by from as is was were be been it its he she his her him they them "
     "their this that these those there here had has have do did not no so then than too very just said".split()
 )
+SearchMode = Literal["hybrid", "bm25", "embeddings"]
 
 
 @dataclass(frozen=True)
@@ -56,13 +58,19 @@ class SearchIndex:
         """Passage ids of these (chapter, paragraph) pairs, in book order."""
         return sorted(i for k in set(keys) for i in self._by_para.get(k, []))
 
-    def search(self, query: str, k: int, within: list[int] | None = None) -> list[int]:
-        """The k best passage ids for the query, best first."""
+    def search(self, query: str, k: int, within: list[int] | None = None, *, mode: SearchMode = "hybrid") -> list[int]:
+        """The k best passage ids, hybrid by default or with either ranker alone."""
+        if mode not in ("hybrid", "bm25", "embeddings"):
+            raise ValueError(f"Unknown search mode: {mode}")
+        if mode == "embeddings" and self.encoder is None:
+            raise ValueError("Embeddings mode requires an encoder")
         ids = list(range(len(self.passages))) if within is None else list(dict.fromkeys(within))
         if not ids:
             return []
-        rankings = [self._bm25.rank(query, ids)]
-        if self.encoder is not None:
+        rankings = []
+        if mode != "embeddings":
+            rankings.append(self._bm25.rank(query, ids))
+        if mode != "bm25" and self.encoder is not None:
             rankings.append(self._dense_rank(query, ids))
         return rrf(rankings)[:k]
 
