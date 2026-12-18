@@ -1,0 +1,243 @@
+{
+  "id": "treasure-island-sea-chest",
+  "title": "The Sea-Chest",
+  "subtitle": "After Robert Louis Stevenson, Treasure Island (1883), chapters 4–5",
+  "version": 4,
+  "meta": {
+    "generator": "hand-made",
+    "mode": "hand-made",
+    "provenance": "hand-made",
+    "source": { "title": "Treasure Island", "author": "Robert Louis Stevenson", "chapter": "IV. The Sea-Chest", "license": "Public domain (1883)" },
+    "note": "Hand-written V4 fixture. It exercises rigged characters, world-state objects, composed places and shots. It is not AI output."
+  },
+  "start": "chest",
+  "actors": {
+    "jim": {
+      "name": "Jim",
+      "height": 1.45,
+      "gender": "m",
+      "voice": 1.15,
+      "subtitleColor": "#f2d7a0",
+      "rigged": { "body": "male", "outfit": ["outfit.male.peasant.body", "outfit.male.peasant.legs", "outfit.male.peasant.arms", "outfit.male.peasant.feet"], "outfitStyle": 2, "hair": "hair.simple_parted", "palette": { "skin": "#e9bf98", "hair": "#6b4423" }, "build": 0.9, "age": "child" }
+    },
+    "mother": {
+      "name": "Mrs Hawkins",
+      "height": 1.64,
+      "gender": "f",
+      "voice": 1,
+      "subtitleColor": "#e6c3d8",
+      "rigged": { "body": "female", "outfit": ["outfit.female.peasant.body", "outfit.female.peasant.legs", "outfit.female.peasant.arms", "outfit.female.peasant.feet"], "outfitStyle": 1, "hair": "hair.buns", "palette": { "skin": "#e7bd97", "hair": "#4a3020" }, "manner": "reserved" }
+    },
+    "pew": {
+      "name": "Blind Pew",
+      "height": 1.74,
+      "gender": "m",
+      "voice": 0.8,
+      "subtitleColor": "#c9d2d6",
+      "rigged": { "body": "male", "outfit": ["outfit.male.ranger.body", "outfit.male.ranger.legs", "outfit.male.ranger.arms", "outfit.male.ranger.feet_boots", "outfit.male.ranger.head_hood"], "outfitStyle": 3, "beard": "hair.beard", "palette": { "skin": "#c4a184", "hair": "#8a8a84" }, "build": 1.05, "age": "older", "manner": "reserved" }
+    }
+  },
+  "places": {
+    "captains_room": {
+      "title": "The captain's room, Admiral Benbow inn",
+      "kind": "interior",
+      "size": [8, 6],
+      "lighting": "candlelit",
+      "floor": "village.Floor_WoodDark",
+      "wall": "village.Wall_Plaster_Straight",
+      "wallWindow": "village.Wall_Plaster_Window_Wide_Flat",
+      "wallDoor": "village.Wall_Plaster_Door_Flat",
+      "door": "village.Door_1_Flat",
+      "entrance": "right",
+      "windows": 1,
+      "pieces": [
+        { "asset": "props.Chest_Wood", "at": [1.6, -2.1], "name": "chest" },
+        { "asset": "props.Bed_Twin1", "at": [-2.7, -1.6] },
+        { "asset": "props.Nightstand_Shelf", "at": [-1.4, -2.55] },
+        { "asset": "props.CandleStick", "at": [-1.4, -2.55], "y": 1.22 },
+        { "asset": "props.Stool", "at": [0.2, -1.9], "name": "stool", "seat": true },
+        { "asset": "props.Peg_Rack", "at": [0.6, -2.75], "y": 1.7 },
+        { "asset": "props.Barrel", "at": [3.3, -2.4] },
+        { "asset": "props.Bottle_1", "at": [3.3, -2.4], "y": 0.9 },
+        { "asset": "props.Candle_1", "at": [2.4, -2.2], "y": 0.72 }
+      ],
+      "anchors": {
+        "by_bed": { "at": [-1.3, -0.6] },
+        "beside_chest": { "at": [0.75, -1.25] },
+        "middle": { "at": [0.2, 0.2] },
+        "inner_door": { "at": [2.9, 0] },
+        "in_chest": { "at": [1.4, -2.05] },
+        "in_chest_2": { "at": [1.85, -2.1] }
+      }
+    },
+    "road": {
+      "title": "The road below the inn, by night",
+      "kind": "exterior",
+      "size": [14, 10],
+      "lighting": "moonlit",
+      "ground": "#2f3a2a",
+      "backdrop": "village",
+      "seed": 4,
+      "pieces": [
+        { "asset": "nature.RockPath_Square_Wide", "at": [-2, 0.5] },
+        { "asset": "nature.RockPath_Square_Wide", "at": [0, 0.5] },
+        { "asset": "nature.RockPath_Square_Wide", "at": [2, 0.5] },
+        { "asset": "nature.RockPath_Square_Wide", "at": [4, 0.5] },
+        { "asset": "village.Prop_WoodenFence_Single", "at": [-3.5, -1.6] },
+        { "asset": "village.Prop_WoodenFence_Single", "at": [-1.4, -1.6] },
+        { "asset": "village.Prop_Wagon", "at": [4.8, -2.6], "yaw": 1.2 },
+        { "asset": "nature.Bush_Common", "at": [-4.6, 2.2] },
+        { "asset": "nature.Bush_Common_Flowers", "at": [-5.6, 1.1] },
+        { "asset": "nature.Rock_Medium_2", "at": [-6.2, 3.2], "size": 1.4 },
+        { "asset": "props.Lantern_Wall", "at": [2.4, -1.9], "size": 0.9 }
+      ],
+      "anchors": {
+        "inn_door": { "at": [3.2, -1.2] },
+        "road_mid": { "at": [0, 0.6] },
+        "ditch": { "at": [-4.4, 1.4] },
+        "ditch_side": { "at": [-3.6, 1.0] },
+        "far_road": { "at": [7, 0.6] }
+      }
+    }
+  },
+  "objects": {
+    "coins": { "asset": "props.Coin_Pile", "name": "the captain's money", "size": 0.11, "at": "in_chest", "place": "captains_room", "y": 0.6, "hidden": true },
+    "packet": { "asset": "props.Scroll_2", "name": "the oilskin packet", "size": 0.2, "at": "in_chest_2", "place": "captains_room", "y": 0.62, "hidden": true },
+    "light": { "asset": "props.Candle_1", "name": "a candle", "size": 0.14, "owner": "jim" }
+  },
+  "scenes": {
+    "chest": {
+      "title": "The Sea-Chest",
+      "location": "captains_room",
+      "cast": { "jim": "inner_door", "mother": "middle" },
+      "beats": [
+        { "music": "tension" },
+        { "shot": "establishing" },
+        { "narrate": "The captain lies dead downstairs. His old shipmates will be back after dark, and the money he owed the inn is locked in his sea-chest." },
+        { "emote": "mother", "emotion": "tense" },
+        { "together": [{ "move": "jim", "to": "at_chest" }, { "move": "mother", "to": "beside_chest" }] },
+        { "shot": "two", "on": "mother", "with": "jim" },
+        { "say": "mother", "text": "We'll have what is owed us, Jim. Not a farthing more.", "mood": "whisper" },
+        { "together": [{ "perform": "jim", "use": "open_container", "target": "chest" }, { "open": "chest" }] },
+        { "sfx": "creak" },
+        { "reveal": "coins" },
+        { "reveal": "packet" },
+        { "shot": "detail", "on": "coins" },
+        { "say": "jim", "text": "There's a bag of money, Mother. And something tied up in oilskin.", "mood": "whisper" },
+        { "perform": "mother", "use": "pick_up", "target": "coins" },
+        { "take": "coins", "actor": "mother" },
+        { "shot": "medium", "on": "mother" },
+        { "say": "mother", "text": "I'll show these rogues I'm an honest woman. I'll count out what's ours and leave the rest.", "mood": "whisper" },
+        { "sit": "mother", "at": "seat_stool" },
+        { "perform": "mother", "use": "read", "hold": true },
+        { "wait": 600 },
+        { "sfx": "thud" },
+        { "narrate": "Far off on the frozen road, a stick goes tap-tapping." },
+        { "emote": "jim", "emotion": "afraid" },
+        { "look": "jim", "at": "door" },
+        { "shot": "reaction", "on": "jim" }
+      ],
+      "choice": {
+        "prompt": "The blind man is coming back. What does Jim do?",
+        "seconds": 12,
+        "options": [
+          { "label": "Snatch up the oilskin packet and get Mother out now", "correct": true, "goto": "flee" },
+          { "label": "Hold the candle while she finishes counting", "correct": false, "goto": "caught" },
+          { "label": "Hide behind the bed and watch the door", "correct": false, "goto": "trapped" }
+        ]
+      }
+    },
+    "flee": {
+      "location": "captains_room",
+      "cast": { "jim": "at_chest", "mother": "seat_stool" },
+      "beats": [
+        { "perform": "jim", "use": "pick_up", "target": "packet" },
+        { "take": "packet", "actor": "jim" },
+        { "shot": "detail", "on": "packet" },
+        { "say": "jim", "text": "I'll take this to square the count. Come on!", "mood": "urgent" },
+        { "stand": "mother" },
+        { "say": "mother", "text": "I'll take what I have.", "mood": "scared" },
+        { "open": "door" },
+        { "sfx": "door" },
+        { "together": [{ "move": "mother", "to": "entrance", "run": true }, { "move": "jim", "to": "inner_door", "run": true }] }
+      ],
+      "goto": "road"
+    },
+    "road": {
+      "title": "The Road",
+      "location": "road",
+      "cast": { "jim": "inn_door", "mother": "inn_door" },
+      "beats": [
+        { "music": "dread" },
+        { "shot": "establishing" },
+        { "together": [{ "move": "mother", "to": "road_mid", "run": true }, { "move": "jim", "to": "ditch_side", "run": true }] },
+        { "emote": "mother", "emotion": "afraid" },
+        { "say": "mother", "text": "Take the money and run on, Jim. I'm going to faint.", "mood": "scared" },
+        { "perform": "mother", "use": "collapse", "hold": true },
+        { "shot": "high", "on": "mother" },
+        { "narrate": "Running feet on the road above, and the tap of the blind man's stick." }
+      ],
+      "choice": {
+        "prompt": "Mother has fainted in the open road. What now?",
+        "seconds": 12,
+        "options": [
+          { "label": "Drag her down into the ditch by the bank", "correct": true, "goto": "hidden" },
+          { "label": "Run on to the village for help", "correct": false, "goto": "left" }
+        ]
+      }
+    },
+    "hidden": {
+      "location": "road",
+      "cast": { "jim": "ditch_side", "mother": "road_mid" },
+      "beats": [
+        { "move": "jim", "to": "mother", "run": true },
+        { "perform": "jim", "use": "kneel_work", "target": "mother" },
+        { "narrate": "Somehow Jim drags her down the bank, half under the bushes, out of the moonlight." },
+        { "together": [{ "move": "mother", "to": "ditch" }, { "move": "jim", "to": "ditch_side" }] },
+        { "perform": "jim", "use": "crouch_idle", "hold": true },
+        { "emote": "jim", "emotion": "tense" },
+        { "shot": "close", "on": "jim" },
+        { "say": "jim", "text": "Lie still, Mother. They'll not see us here.", "mood": "whisper" }
+      ],
+      "ending": { "kind": "victory", "title": "Under the Bank", "text": "Jim and his mother lie hidden as the gang storms the inn. In Jim's coat is the captain's oilskin packet, and the map inside it will take him to sea." }
+    },
+    "caught": {
+      "location": "captains_room",
+      "cast": { "jim": "at_chest", "mother": "seat_stool", "pew": "offstage" },
+      "beats": [
+        { "say": "mother", "text": "Forty-one, forty-two… hold the light still.", "mood": "whisper" },
+        { "sfx": "door" },
+        { "open": "door" },
+        { "move": "pew", "to": "entrance" },
+        { "shot": "medium", "on": "pew" },
+        { "say": "pew", "text": "Who's that counting in the dark?", "mood": "angry" },
+        { "emote": "jim", "emotion": "afraid" },
+        { "perform": "jim", "use": "flinch" }
+      ],
+      "ending": { "kind": "failure", "title": "Counted Out", "text": "Mrs Hawkins counted every coin she was owed, and the blind man's gang came through the door before she finished." }
+    },
+    "trapped": {
+      "location": "captains_room",
+      "cast": { "jim": "at_chest", "mother": "seat_stool", "pew": "offstage" },
+      "beats": [
+        { "move": "jim", "to": "by_bed" },
+        { "perform": "jim", "use": "crouch_idle", "hold": true },
+        { "open": "door" },
+        { "move": "pew", "to": "entrance" },
+        { "shot": "two", "on": "pew", "with": "mother" },
+        { "say": "pew", "text": "Search the room. The boy's here somewhere.", "mood": "angry" }
+      ],
+      "ending": { "kind": "failure", "title": "No Way Out", "text": "The captain's room has one door. Hiding in it only kept Jim where the gang could find him." }
+    },
+    "left": {
+      "location": "road",
+      "cast": { "jim": "ditch_side", "mother": "road_mid" },
+      "beats": [
+        { "move": "jim", "to": "far_road", "run": true },
+        { "shot": "wide" },
+        { "narrate": "By the time Jim brings help, the gang has found Mrs Hawkins lying in the open road." }
+      ],
+      "ending": { "kind": "failure", "title": "Left in the Road", "text": "Running for help left Mother in plain sight of the men coming down from the inn." }
+    }
+  }
+}

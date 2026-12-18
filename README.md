@@ -8,6 +8,50 @@ The manifest has the cast and places of *Harry Potter and the Philosopher's Ston
 
 Two hand-made chapters from that book (the troll, and the trapdoor) are kept as reference demos. Open them with `?demos`.
 
+## V4: cinematic agentic studio
+
+V4 follows one rule: **AI directs, deterministic software executes.** Models read the book and answer in typed JSON (a plan, a screenplay, a review, cast and set designs). Code checks every answer, choreographs it into engine beats, and validates the story. The engine plays rigged CC0 characters in composed rooms, and a choice can change the world (who holds what, what is hidden, a haircut).
+
+| Part | Where | Read first |
+| --- | --- | --- |
+| Studio (LangGraph, RAG, ReAct agents, LLM gateway) | `studio/v4/` | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Service (FastAPI, Postgres or SQLite, Redis or threads, S3 or files, BYOK, quotas) | `app/v4/` | [SERVICE.md](docs/SERVICE.md) |
+| Product UI | `web/src/app/` | [PRODUCT_UI.md](docs/PRODUCT_UI.md) |
+| Engine additions (rigged actors, world objects, composed places) | `web/src/engine/` | [ARCHITECTURE.md](docs/ARCHITECTURE.md#the-engine-websrcengine) |
+| GenAI concepts and where they are in the code | | [GENAI_CONCEPTS.md](docs/GENAI_CONCEPTS.md) |
+| Demos, results and test runs | `web/public/demos/`, `docs/evidence/` | [DEMOS.md](docs/DEMOS.md), [evidence](docs/evidence/README.md) |
+| Review order for the branch | | [V4_REVIEW_GUIDE.md](docs/V4_REVIEW_GUIDE.md) |
+
+Build one chapter offline with the fake provider (no model calls):
+
+```bash
+./venv/bin/python -m studio.v4 demos/books/gift-of-the-magi --provider fake --out web/public/_scratch.story.json
+```
+
+Use `--provider anthropic` with `ANTHROPIC_API_KEY` set to build with your own key, or `--provider claude_code` to use a local Claude Code sign-in. Tests: `./venv/bin/python -m pytest tests/v4`, `cd web && npx vitest run`, `cd web && npm run test:e2e:v4`.
+
+## AI studio, V3 (all-AI pipeline, earlier)
+
+`studio/` turns a novel into a game with models only; the rule pipeline in `pipeline/` is being replaced. Every agent's answer has a JSON schema, a checker whose errors go back to the model until the answer is clean, a cache, and a cost ledger (`studio/llm.py`).
+
+| Step | Module | What the model does |
+| --- | --- | --- |
+| Book index | `index.py` | Summarises each chapter, splits it into scenes (place, time, who is present), merges one cast for the book: a PageIndex-style tree. |
+| Retrieval | `rag.py` | Navigates the tree to the scenes that answer a question, then ranks sentences with hybrid search (BM25 + embeddings, RRF) and returns cited quotes. |
+| Screenplay | `screenplay.py` | Writes each chapter as scenes of beats (narration, dialogue, actions, entrances, exits), objects, and choices with a wrong path. |
+| Bibles | `bible.py` | Designs every character, place and object from quotes of the book, citing them. |
+| Production | `production.py`, `modeler.py` | Builds every character from shapes on a humanoid skeleton, every object and set piece from shapes at real size, and writes the animations as keyframes of joint controls (shared idle, walk, talk, and one clip per scripted action). Free: the same Claude sign-in. |
+| Director | `director.py` | Lays out each set and stages every beat: positions, walks, looks, clips, props passing from hand to hand, camera. |
+| Assembly | `assemble.py` | Turns all of it into a story the engine plays (`BuiltActor` plays the built skeleton and clips with an animation mixer). |
+| Evaluation | `evaluate.py` | Pairwise LLM judge (both orders) against the rule-built chapter; grounding of designs in the book. |
+
+```bash
+python -m studio index library/<book>                      # once per book
+python -m studio build library/<book> --chapter 10         # screenplay, designs, models, clips, staging, story
+```
+
+First run on *Harry Potter and the Philosopher's Stone*: the index (17 chapters, 173 scenes, 106 people) took 18 requests, 11 minutes and $3.43; chapter 10 with every character, object and set piece built by the model (19 characters of 30 to 35 parts each, 22 objects, 269 set pieces, staged and validated) took 45 requests (10 from the cache) with 17 self-repairs, 94 minutes and $21.58 of usage.
+
 ## Run the game
 
 You need Node.js 20 or later.

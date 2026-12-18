@@ -1,0 +1,5786 @@
+{
+ "version": 1,
+ "generated": "2026-12-11",
+ "rigs": {
+  "ual": {
+   "description": "UE-mannequin style humanoid skeleton shared by Quaternius UBC, outfits and UAL 1+2",
+   "sockets": {
+    "hand_r": "hand_r",
+    "hand_l": "hand_l",
+    "head": "Head",
+    "hips": "pelvis",
+    "spine": "spine_03"
+   }
+  }
+ },
+ "animations": {
+  "files": [
+   "anim/ual1.glb",
+   "anim/ual2.glb"
+  ],
+  "clips": {
+   "Crouch_Fwd_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Crouch_Idle_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.933,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Dance_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Death01": {
+    "file": "anim/ual1.glb",
+    "duration": 2.4,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Driving_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.667,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Fixing_Kneeling": {
+    "file": "anim/ual1.glb",
+    "duration": 5.2,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Hit_Chest": {
+    "file": "anim/ual1.glb",
+    "duration": 0.333,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Hit_Head": {
+    "file": "anim/ual1.glb",
+    "duration": 0.433,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Idle_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Idle_Talking_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.933,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Idle_Torch_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.267,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Interact": {
+    "file": "anim/ual1.glb",
+    "duration": 2,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Jog_Fwd_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 0.933,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Jump_Land": {
+    "file": "anim/ual1.glb",
+    "duration": 1.267,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Jump_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Jump_Start": {
+    "file": "anim/ual1.glb",
+    "duration": 1.333,
+    "loop": false,
+    "source": "ual1"
+   },
+   "PickUp_Table": {
+    "file": "anim/ual1.glb",
+    "duration": 0.833,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Pistol_Aim_Down": {
+    "file": "anim/ual1.glb",
+    "duration": 0.167,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Pistol_Aim_Neutral": {
+    "file": "anim/ual1.glb",
+    "duration": 0.167,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Pistol_Aim_Up": {
+    "file": "anim/ual1.glb",
+    "duration": 0.167,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Pistol_Idle_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.667,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Pistol_Reload": {
+    "file": "anim/ual1.glb",
+    "duration": 1.667,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Pistol_Shoot": {
+    "file": "anim/ual1.glb",
+    "duration": 0.633,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Punch_Cross": {
+    "file": "anim/ual1.glb",
+    "duration": 1,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Punch_Jab": {
+    "file": "anim/ual1.glb",
+    "duration": 0.867,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Push_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.667,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Roll": {
+    "file": "anim/ual1.glb",
+    "duration": 1.467,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Sitting_Enter": {
+    "file": "anim/ual1.glb",
+    "duration": 1.3,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Sitting_Exit": {
+    "file": "anim/ual1.glb",
+    "duration": 1.033,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Sitting_Idle_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.667,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Sitting_Talking_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.933,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Spell_Simple_Enter": {
+    "file": "anim/ual1.glb",
+    "duration": 0.533,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Spell_Simple_Exit": {
+    "file": "anim/ual1.glb",
+    "duration": 0.433,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Spell_Simple_Idle_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 2.1,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Spell_Simple_Shoot": {
+    "file": "anim/ual1.glb",
+    "duration": 0.5,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Sprint_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 0.667,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Swim_Fwd_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.333,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Swim_Idle_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 3.333,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Sword_Attack": {
+    "file": "anim/ual1.glb",
+    "duration": 1.533,
+    "loop": false,
+    "source": "ual1"
+   },
+   "Sword_Idle": {
+    "file": "anim/ual1.glb",
+    "duration": 1.667,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Walk_Formal_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.333,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Walk_Loop": {
+    "file": "anim/ual1.glb",
+    "duration": 1.333,
+    "loop": true,
+    "source": "ual1"
+   },
+   "Chest_Open": {
+    "file": "anim/ual2.glb",
+    "duration": 1.367,
+    "loop": false,
+    "source": "ual2"
+   },
+   "ClimbUp_1m": {
+    "file": "anim/ual2.glb",
+    "duration": 0.667,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Consume": {
+    "file": "anim/ual2.glb",
+    "duration": 1.333,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Farm_Harvest": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Farm_PlantSeed": {
+    "file": "anim/ual2.glb",
+    "duration": 2.767,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Farm_Watering": {
+    "file": "anim/ual2.glb",
+    "duration": 3.8,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Hit_Knockback": {
+    "file": "anim/ual2.glb",
+    "duration": 0.833,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Idle_FoldArms_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Idle_Lantern_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Idle_No_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Idle_Rail_Call": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Idle_Rail_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Idle_Shield_Break": {
+    "file": "anim/ual2.glb",
+    "duration": 1.067,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Idle_Shield_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Idle_TalkingPhone_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2.933,
+    "loop": true,
+    "source": "ual2"
+   },
+   "LayToIdle": {
+    "file": "anim/ual2.glb",
+    "duration": 1.533,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Melee_Hook": {
+    "file": "anim/ual2.glb",
+    "duration": 0.467,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Melee_Hook_Rec": {
+    "file": "anim/ual2.glb",
+    "duration": 0.6,
+    "loop": false,
+    "source": "ual2"
+   },
+   "NinjaJump_Idle_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2,
+    "loop": true,
+    "source": "ual2"
+   },
+   "NinjaJump_Land": {
+    "file": "anim/ual2.glb",
+    "duration": 1.267,
+    "loop": false,
+    "source": "ual2"
+   },
+   "NinjaJump_Start": {
+    "file": "anim/ual2.glb",
+    "duration": 0.967,
+    "loop": false,
+    "source": "ual2"
+   },
+   "OverhandThrow": {
+    "file": "anim/ual2.glb",
+    "duration": 1.333,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Shield_Dash": {
+    "file": "anim/ual2.glb",
+    "duration": 1.1,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Shield_OneShot": {
+    "file": "anim/ual2.glb",
+    "duration": 0.833,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Slide_Exit": {
+    "file": "anim/ual2.glb",
+    "duration": 0.5,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Slide_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Slide_Start": {
+    "file": "anim/ual2.glb",
+    "duration": 0.833,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Block": {
+    "file": "anim/ual2.glb",
+    "duration": 1.233,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Dash": {
+    "file": "anim/ual2.glb",
+    "duration": 1.567,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Heavy_Combo": {
+    "file": "anim/ual2.glb",
+    "duration": 4.333,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Regular_A": {
+    "file": "anim/ual2.glb",
+    "duration": 0.433,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Regular_A_Rec": {
+    "file": "anim/ual2.glb",
+    "duration": 0.967,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Regular_B": {
+    "file": "anim/ual2.glb",
+    "duration": 0.533,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Regular_B_Rec": {
+    "file": "anim/ual2.glb",
+    "duration": 1.033,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Regular_C": {
+    "file": "anim/ual2.glb",
+    "duration": 2,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Sword_Regular_Combo": {
+    "file": "anim/ual2.glb",
+    "duration": 3,
+    "loop": false,
+    "source": "ual2"
+   },
+   "TreeChopping_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 0.967,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Walk_Carry_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 2,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Yes": {
+    "file": "anim/ual2.glb",
+    "duration": 2.5,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Zombie_Idle_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 1.333,
+    "loop": true,
+    "source": "ual2"
+   },
+   "Zombie_Scratch": {
+    "file": "anim/ual2.glb",
+    "duration": 1.8,
+    "loop": false,
+    "source": "ual2"
+   },
+   "Zombie_Walk_Fwd_Loop": {
+    "file": "anim/ual2.glb",
+    "duration": 1.333,
+    "loop": true,
+    "source": "ual2"
+   }
+  },
+  "uses": {
+   "idle": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "loop": true
+   },
+   "idle_arms_folded": {
+    "clips": [
+     "Idle_FoldArms_Loop"
+    ],
+    "loop": true
+   },
+   "idle_lantern": {
+    "clips": [
+     "Idle_Lantern_Loop"
+    ],
+    "loop": true
+   },
+   "talk": {
+    "clips": [
+     "Idle_Talking_Loop"
+    ],
+    "loop": true
+   },
+   "walk": {
+    "clips": [
+     "Walk_Loop"
+    ],
+    "loop": true,
+    "speed": 1.25
+   },
+   "walk_formal": {
+    "clips": [
+     "Walk_Formal_Loop"
+    ],
+    "loop": true,
+    "speed": 1.2
+   },
+   "walk_carry": {
+    "clips": [
+     "Walk_Carry_Loop"
+    ],
+    "loop": true,
+    "speed": 1.1
+   },
+   "run": {
+    "clips": [
+     "Jog_Fwd_Loop"
+    ],
+    "loop": true,
+    "speed": 3.1
+   },
+   "sprint": {
+    "clips": [
+     "Sprint_Loop"
+    ],
+    "loop": true,
+    "speed": 5.5
+   },
+   "crouch_idle": {
+    "clips": [
+     "Crouch_Idle_Loop"
+    ],
+    "loop": true
+   },
+   "crouch_walk": {
+    "clips": [
+     "Crouch_Fwd_Loop"
+    ],
+    "loop": true,
+    "speed": 1
+   },
+   "sit_down": {
+    "clips": [
+     "Sitting_Enter"
+    ]
+   },
+   "sit_idle": {
+    "clips": [
+     "Sitting_Idle_Loop"
+    ],
+    "loop": true
+   },
+   "sit_talk": {
+    "clips": [
+     "Sitting_Talking_Loop"
+    ],
+    "loop": true
+   },
+   "stand_up": {
+    "clips": [
+     "Sitting_Exit"
+    ]
+   },
+   "nod": {
+    "clips": [
+     "Yes"
+    ],
+    "description": "nods yes / agrees"
+   },
+   "shake_head": {
+    "clips": [
+     "Idle_No_Loop"
+    ],
+    "once": true,
+    "description": "shakes head / refuses / disagrees"
+   },
+   "pick_up": {
+    "clips": [
+     "PickUp_Table"
+    ],
+    "description": "picks something up from a table or surface"
+   },
+   "interact": {
+    "clips": [
+     "Interact"
+    ],
+    "description": "reaches forward to use, take, hand over or place something"
+   },
+   "give": {
+    "clips": [
+     "Interact"
+    ],
+    "layer": "reach_target",
+    "description": "hands an object to someone"
+   },
+   "receive": {
+    "clips": [
+     "Interact"
+    ],
+    "layer": "reach_target",
+    "description": "takes an object offered by someone"
+   },
+   "put_down": {
+    "clips": [
+     "PickUp_Table"
+    ],
+    "description": "puts something down on a surface"
+   },
+   "open_container": {
+    "clips": [
+     "Chest_Open"
+    ],
+    "description": "opens a chest, box or trunk"
+   },
+   "open_door": {
+    "clips": [
+     "Interact"
+    ],
+    "description": "opens or closes a door"
+   },
+   "eat_drink": {
+    "clips": [
+     "Consume"
+    ],
+    "description": "eats or drinks"
+   },
+   "kneel_work": {
+    "clips": [
+     "Fixing_Kneeling"
+    ],
+    "description": "kneels and works at something low"
+   },
+   "flinch": {
+    "clips": [
+     "Hit_Chest"
+    ],
+    "description": "startled recoil"
+   },
+   "hit_head": {
+    "clips": [
+     "Hit_Head"
+    ]
+   },
+   "knocked_back": {
+    "clips": [
+     "Hit_Knockback"
+    ]
+   },
+   "collapse": {
+    "clips": [
+     "Death01"
+    ],
+    "description": "collapses / falls down (hold for unconscious or dead)"
+   },
+   "get_up": {
+    "clips": [
+     "LayToIdle"
+    ],
+    "description": "gets up from lying on the ground"
+   },
+   "celebrate": {
+    "clips": [
+     "Dance_Loop"
+    ],
+    "once": true,
+    "description": "joyful celebration"
+   },
+   "push": {
+    "clips": [
+     "Push_Loop"
+    ],
+    "once": true
+   },
+   "punch": {
+    "clips": [
+     "Punch_Cross"
+    ]
+   },
+   "throw": {
+    "clips": [
+     "OverhandThrow"
+    ]
+   },
+   "jump": {
+    "clips": [
+     "Jump_Start"
+    ]
+   },
+   "roll": {
+    "clips": [
+     "Roll"
+    ]
+   },
+   "climb": {
+    "clips": [
+     "ClimbUp_1m"
+    ]
+   },
+   "sword_attack": {
+    "clips": [
+     "Sword_Attack"
+    ],
+    "genres": [
+     "fantasy",
+     "historical",
+     "adventure"
+    ]
+   },
+   "sword_block": {
+    "clips": [
+     "Sword_Block"
+    ],
+    "genres": [
+     "fantasy",
+     "historical",
+     "adventure"
+    ]
+   },
+   "chop_wood": {
+    "clips": [
+     "TreeChopping_Loop"
+    ],
+    "once": true
+   },
+   "harvest": {
+    "clips": [
+     "Farm_Harvest"
+    ]
+   },
+   "cast_spell": {
+    "clips": [
+     "Spell_Simple_Shoot"
+    ],
+    "genres": [
+     "fantasy"
+    ],
+    "description": "casts a spell (fantasy only)"
+   },
+   "phone_call": {
+    "clips": [
+     "Idle_TalkingPhone_Loop"
+    ],
+    "loop": true,
+    "genres": [
+     "contemporary"
+    ]
+   },
+   "point": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "point_target",
+    "description": "points at a person, object or place"
+   },
+   "wave": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "wave",
+    "description": "waves a greeting"
+   },
+   "look_around": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "look_around",
+    "description": "looks around the place"
+   },
+   "read": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "read",
+    "description": "holds a letter or book and reads it"
+   },
+   "write": {
+    "clips": [
+     "Sitting_Idle_Loop"
+    ],
+    "layer": "write",
+    "seated": true,
+    "description": "writes at a desk (seated)"
+   },
+   "listen": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "attend",
+    "description": "listens attentively"
+   },
+   "think": {
+    "clips": [
+     "Idle_FoldArms_Loop"
+    ],
+    "layer": "head_down",
+    "description": "thinks, weighs a decision"
+   },
+   "sad": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "sad",
+    "description": "sadness, grief, disappointment"
+   },
+   "afraid": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "afraid",
+    "description": "fear, shrinking back"
+   },
+   "angry": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "angry",
+    "description": "anger, confrontation"
+   },
+   "surprised": {
+    "clips": [
+     "Hit_Chest"
+    ],
+    "layer": "surprised",
+    "description": "surprise or shock"
+   },
+   "hug": {
+    "clips": [
+     "Idle_Loop"
+    ],
+    "layer": "hug",
+    "description": "embraces someone (arms around)"
+   }
+  }
+ },
+ "outfit_textures": {
+  "peasant": [
+   "chars/tex/peasant_1.webp",
+   "chars/tex/peasant_2.webp",
+   "chars/tex/peasant_3.webp"
+  ],
+  "ranger": [
+   "chars/tex/ranger_1.webp",
+   "chars/tex/ranger_2.webp",
+   "chars/tex/ranger_3.webp"
+  ]
+ },
+ "assets": [
+  {
+   "id": "body.male",
+   "category": "character",
+   "subcategory": "body",
+   "file": "chars/body_male.glb",
+   "bytes": 435336,
+   "hash": "d0b99fdc31f6b8c1",
+   "tris": 14318,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "256x256",
+    "256x256",
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "human",
+    "adult",
+    "base body"
+   ],
+   "description": "Stylised male human base body with eyes and eyebrows; skin is tinted per character.",
+   "sockets": {
+    "hand_r": "hand_r",
+    "hand_l": "hand_l",
+    "head": "Head",
+    "hips": "pelvis",
+    "spine": "spine_03"
+   },
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "body.female",
+   "category": "character",
+   "subcategory": "body",
+   "file": "chars/body_female.glb",
+   "bytes": 472332,
+   "hash": "8f7ea782213b128f",
+   "tris": 15060,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "256x256",
+    "256x256",
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "human",
+    "adult",
+    "base body"
+   ],
+   "description": "Stylised female human base body with eyes and eyebrows; skin is tinted per character.",
+   "sockets": {
+    "hand_r": "hand_r",
+    "hand_l": "hand_l",
+    "head": "Head",
+    "hips": "pelvis",
+    "spine": "spine_03"
+   },
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.simple_parted",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_simple_parted.glb",
+   "bytes": 79084,
+   "hash": "dee830819b466814",
+   "tris": 1301,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "short",
+    "parted",
+    "neat"
+   ],
+   "description": "Hairstyle: short, parted, neat; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.buzzed",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_buzzed.glb",
+   "bytes": 73996,
+   "hash": "93507e0757276e6a",
+   "tris": 830,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "short",
+    "buzzed",
+    "cropped"
+   ],
+   "description": "Hairstyle: short, buzzed, cropped; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.buzzed_female",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_buzzed_female.glb",
+   "bytes": 74604,
+   "hash": "15d6e54eb1620200",
+   "tris": 830,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "short",
+    "buzzed",
+    "pixie"
+   ],
+   "description": "Hairstyle: short, buzzed, pixie; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.long",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_long.glb",
+   "bytes": 124932,
+   "hash": "164091c2290bf26c",
+   "tris": 2906,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "long",
+    "loose",
+    "shoulder length"
+   ],
+   "description": "Hairstyle: long, loose, shoulder length; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.buns",
+   "category": "character",
+   "subcategory": "hair",
+   "file": "chars/hair_buns.glb",
+   "bytes": 131480,
+   "hash": "438b9b1f688003af",
+   "tris": 3284,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "buns",
+    "tied up",
+    "updo"
+   ],
+   "description": "Hairstyle: buns, tied up, updo; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hair.beard",
+   "category": "character",
+   "subcategory": "facial_hair",
+   "file": "chars/hair_beard.glb",
+   "bytes": 76208,
+   "hash": "5d290aa6a16c0d1f",
+   "tris": 1034,
+   "textures": [
+    "512x512",
+    "512x512"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "license": "CC0-1.0",
+    "pack": "Universal Base Characters (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "beard",
+    "facial hair",
+    "full beard"
+   ],
+   "description": "Hairstyle: beard, facial hair, full beard; colour is tinted per character.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_arms.glb",
+   "bytes": 284976,
+   "hash": "3d5f324d9860d2f2",
+   "tris": 6248,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "arms",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, arms piece (female body).",
+   "slot": "arms",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_body.glb",
+   "bytes": 231724,
+   "hash": "cf9e2e2e5e35a27a",
+   "tris": 2252,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "body",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, body piece (female body).",
+   "slot": "body",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.feet",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_feet.glb",
+   "bytes": 225868,
+   "hash": "a8fe88cbad221ff9",
+   "tris": 2588,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "feet",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, feet piece (female body).",
+   "slot": "feet",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.peasant.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_peasant_legs.glb",
+   "bytes": 213404,
+   "hash": "b56dcc54ec5bed8a",
+   "tris": 1984,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "peasant",
+    "legs",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, legs piece (female body).",
+   "slot": "legs",
+   "sex": "female",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.acc_pauldrons",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_acc_pauldrons.glb",
+   "bytes": 240260,
+   "hash": "85b091589c344e69",
+   "tris": 1376,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "acc",
+    "pauldrons",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, acc pauldrons piece (female body).",
+   "slot": "acc",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_arms.glb",
+   "bytes": 256152,
+   "hash": "f8ee73872a53a5d8",
+   "tris": 2224,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "arms",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms piece (female body).",
+   "slot": "arms",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.arms_bracer",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_arms_bracer.glb",
+   "bytes": 295108,
+   "hash": "9a642ebcdf9d1c4d",
+   "tris": 3636,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "arms",
+    "bracer",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms bracer piece (female body).",
+   "slot": "arms",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_body.glb",
+   "bytes": 286800,
+   "hash": "9ca59b8ab94c1a31",
+   "tris": 2864,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "body",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body piece (female body).",
+   "slot": "body",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.body_belts",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_body_belts.glb",
+   "bytes": 242500,
+   "hash": "4067e4c92af32e89",
+   "tris": 1028,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "body",
+    "belts",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body belts piece (female body).",
+   "slot": "body",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.feet",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_feet.glb",
+   "bytes": 369460,
+   "hash": "8aeb8344aff8eb8b",
+   "tris": 6932,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "feet",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet piece (female body).",
+   "slot": "feet",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.feet_kneepads",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_feet_kneepads.glb",
+   "bytes": 245572,
+   "hash": "f0806a29833648e3",
+   "tris": 968,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "feet",
+    "kneepads",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet kneepads piece (female body).",
+   "slot": "feet",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.head_hood",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_head_hood.glb",
+   "bytes": 244680,
+   "hash": "de42c73920f1f69b",
+   "tris": 2136,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "head",
+    "hood",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, head hood piece (female body).",
+   "slot": "head",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.female.ranger.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_female_ranger_legs.glb",
+   "bytes": 245096,
+   "hash": "d409dc95181c7a17",
+   "tris": 1548,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "female",
+    "ranger",
+    "legs",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, legs piece (female body).",
+   "slot": "legs",
+   "sex": "female",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_arms.glb",
+   "bytes": 207348,
+   "hash": "f75f4e13b0c70aaa",
+   "tris": 1476,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "arms",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, arms piece (male body).",
+   "slot": "arms",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_body.glb",
+   "bytes": 243376,
+   "hash": "e1bdcf113c597ecf",
+   "tris": 3292,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "body",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, body piece (male body).",
+   "slot": "body",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.feet",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_feet.glb",
+   "bytes": 226036,
+   "hash": "8de97f0d1fec2ed9",
+   "tris": 2588,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "feet",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, feet piece (male body).",
+   "slot": "feet",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.peasant.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_peasant_legs.glb",
+   "bytes": 202736,
+   "hash": "73745e7b991b6254",
+   "tris": 1164,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "peasant",
+    "legs",
+    "peasant",
+    "commoner",
+    "villager",
+    "worker",
+    "simple clothes",
+    "tunic"
+   ],
+   "description": "Peasant outfit, legs piece (male body).",
+   "slot": "legs",
+   "sex": "male",
+   "outfit": "peasant",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "historical",
+    "rural",
+    "folk"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.acc_pauldron",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_acc_pauldron.glb",
+   "bytes": 243604,
+   "hash": "3aad356735975d70",
+   "tris": 1376,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "acc",
+    "pauldron",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, acc pauldron piece (male body).",
+   "slot": "acc",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.arms",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_arms.glb",
+   "bytes": 256900,
+   "hash": "b4d47d5afeb64bdb",
+   "tris": 2416,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "arms",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms piece (male body).",
+   "slot": "arms",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.arms_bracer",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_arms_bracer.glb",
+   "bytes": 293328,
+   "hash": "f4d5851c7c231e8b",
+   "tris": 6616,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "arms",
+    "bracer",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, arms bracer piece (male body).",
+   "slot": "arms",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.body",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_body.glb",
+   "bytes": 289628,
+   "hash": "fbb7df442c451201",
+   "tris": 2998,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "body",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body piece (male body).",
+   "slot": "body",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.body_belts",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_body_belts.glb",
+   "bytes": 246104,
+   "hash": "523f8a9b39aae04d",
+   "tris": 1028,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "body",
+    "belts",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, body belts piece (male body).",
+   "slot": "body",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.feet_boots",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_feet_boots.glb",
+   "bytes": 345312,
+   "hash": "9a5945a51c4d9f61",
+   "tris": 7056,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "feet",
+    "boots",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet boots piece (male body).",
+   "slot": "feet",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.feet_kneepads",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_feet_kneepads.glb",
+   "bytes": 243324,
+   "hash": "c365380cfa2f2869",
+   "tris": 968,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "feet",
+    "kneepads",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, feet kneepads piece (male body).",
+   "slot": "feet",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.head_hood",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_head_hood.glb",
+   "bytes": 246032,
+   "hash": "b2f6abafe2d95231",
+   "tris": 2136,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "head",
+    "hood",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, head hood piece (male body).",
+   "slot": "head",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "outfit.male.ranger.legs",
+   "category": "character",
+   "subcategory": "outfit",
+   "file": "chars/outfit_male_ranger_legs.glb",
+   "bytes": 244400,
+   "hash": "6774b11bf833d140",
+   "tris": 1488,
+   "textures": [
+    "1024x1024",
+    "1024x1024",
+    "1024x1024"
+   ],
+   "source": {
+    "url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+    "license": "CC0-1.0",
+    "pack": "Modular Character Outfits - Fantasy (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "male",
+    "ranger",
+    "legs",
+    "ranger",
+    "traveller",
+    "hunter",
+    "outdoors",
+    "leather",
+    "coat"
+   ],
+   "description": "Ranger outfit, legs piece (male body).",
+   "slot": "legs",
+   "sex": "male",
+   "outfit": "ranger",
+   "style": "stylised",
+   "genres": [
+    "fantasy",
+    "adventure",
+    "historical",
+    "outdoors"
+   ]
+  },
+  {
+   "id": "anim.ual1",
+   "category": "animation",
+   "subcategory": "library",
+   "file": "anim/ual1.glb",
+   "bytes": 2168580,
+   "hash": "c6e175fbd5ed4799",
+   "tris": 0,
+   "textures": [],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-animation-library",
+    "license": "CC0-1.0",
+    "pack": "Universal Animation Library (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "animation library"
+   ],
+   "description": "Quaternius Universal Animation Library (Standard): humanoid clips for the ual rig.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "anim.ual2",
+   "category": "animation",
+   "subcategory": "library",
+   "file": "anim/ual2.glb",
+   "bytes": 2292364,
+   "hash": "b8c0106e85da1095",
+   "tris": 0,
+   "textures": [],
+   "source": {
+    "url": "https://quaternius.itch.io/universal-animation-library-2",
+    "license": "CC0-1.0",
+    "pack": "Universal Animation Library 2 (Standard)"
+   },
+   "rig": "ual",
+   "tags": [
+    "animation library"
+   ],
+   "description": "Quaternius Universal Animation Library 2 (Standard): humanoid clips for the ual rig.",
+   "style": "stylised",
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "village.Floor_WoodDark",
+   "category": "architecture",
+   "subcategory": "floor",
+   "kit": "env/village.glb",
+   "node": "village.Floor_WoodDark",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    0.02,
+    2
+   ],
+   "tags": [
+    "wood floor",
+    "dark planks",
+    "interior"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Floor WoodDark: wood floor, dark planks, interior.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Floor_WoodLight",
+   "category": "architecture",
+   "subcategory": "floor",
+   "kit": "env/village.glb",
+   "node": "village.Floor_WoodLight",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    0.02,
+    2
+   ],
+   "tags": [
+    "wood floor",
+    "light planks",
+    "interior"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Floor WoodLight: wood floor, light planks, interior.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Floor_Brick",
+   "category": "architecture",
+   "subcategory": "floor",
+   "kit": "env/village.glb",
+   "node": "village.Floor_Brick",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    0.02,
+    2
+   ],
+   "tags": [
+    "brick floor",
+    "paving",
+    "street"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Floor Brick: brick floor, paving, street.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Floor_RedBrick",
+   "category": "architecture",
+   "subcategory": "floor",
+   "kit": "env/village.glb",
+   "node": "village.Floor_RedBrick",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    0.02,
+    2
+   ],
+   "tags": [
+    "red brick floor",
+    "paving"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Floor RedBrick: red brick floor, paving.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Floor_UnevenBrick",
+   "category": "architecture",
+   "subcategory": "floor",
+   "kit": "env/village.glb",
+   "node": "village.Floor_UnevenBrick",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    0.02,
+    2
+   ],
+   "tags": [
+    "cobbles",
+    "stone floor",
+    "street"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Floor UnevenBrick: cobbles, stone floor, street.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_Straight",
+   "category": "architecture",
+   "subcategory": "wall",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_Straight",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.125,
+    0.406
+   ],
+   "tags": [
+    "plaster wall",
+    "interior",
+    "white wall"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster Straight: plaster wall, interior, white wall.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_WoodGrid",
+   "category": "architecture",
+   "subcategory": "wall",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_WoodGrid",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "timber frame wall",
+    "tudor"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster WoodGrid: timber frame wall, tudor.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_Window_Wide_Flat",
+   "category": "architecture",
+   "subcategory": "wall_window",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_Window_Wide_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "window",
+    "plaster wall"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster Window Wide Flat: window, plaster wall.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_Window_Wide_Round",
+   "category": "architecture",
+   "subcategory": "wall_window",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_Window_Wide_Round",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "arched window",
+    "plaster wall"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster Window Wide Round: arched window, plaster wall.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_Window_Thin_Round",
+   "category": "architecture",
+   "subcategory": "wall_window",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_Window_Thin_Round",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "narrow window",
+    "plaster wall"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster Window Thin Round: narrow window, plaster wall.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_Door_Flat",
+   "category": "architecture",
+   "subcategory": "wall_door",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_Door_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "doorway",
+    "plaster wall",
+    "entrance"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster Door Flat: doorway, plaster wall, entrance.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Plaster_Door_Round",
+   "category": "architecture",
+   "subcategory": "wall_door",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Plaster_Door_Round",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "arched doorway",
+    "entrance"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall Plaster Door Round: arched doorway, entrance.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_UnevenBrick_Straight",
+   "category": "architecture",
+   "subcategory": "wall",
+   "kit": "env/village.glb",
+   "node": "village.Wall_UnevenBrick_Straight",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "brick wall",
+    "stone wall"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall UnevenBrick Straight: brick wall, stone wall.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_UnevenBrick_Window_Wide_Flat",
+   "category": "architecture",
+   "subcategory": "wall_window",
+   "kit": "env/village.glb",
+   "node": "village.Wall_UnevenBrick_Window_Wide_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "brick wall",
+    "window"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall UnevenBrick Window Wide Flat: brick wall, window.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_UnevenBrick_Door_Flat",
+   "category": "architecture",
+   "subcategory": "wall_door",
+   "kit": "env/village.glb",
+   "node": "village.Wall_UnevenBrick_Door_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3.123,
+    0.406
+   ],
+   "tags": [
+    "brick wall",
+    "doorway"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall UnevenBrick Door Flat: brick wall, doorway.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_Arch",
+   "category": "architecture",
+   "subcategory": "wall",
+   "kit": "env/village.glb",
+   "node": "village.Wall_Arch",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    3,
+    0.064
+   ],
+   "tags": [
+    "arch",
+    "passage"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Wall Arch: arch, passage.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Wall_BottomCover",
+   "category": "architecture",
+   "subcategory": "trim",
+   "kit": "env/village.glb",
+   "node": "village.Wall_BottomCover",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    0.238,
+    0.432
+   ],
+   "tags": [
+    "wall base",
+    "skirting"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Wall BottomCover: wall base, skirting.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Corner_Interior_Big",
+   "category": "architecture",
+   "subcategory": "corner",
+   "kit": "env/village.glb",
+   "node": "village.Corner_Interior_Big",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    0.333,
+    3,
+    0.368
+   ],
+   "tags": [
+    "interior corner"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Corner Interior Big: interior corner.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Corner_Exterior_Brick",
+   "category": "architecture",
+   "subcategory": "corner",
+   "kit": "env/village.glb",
+   "node": "village.Corner_Exterior_Brick",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    0.531,
+    3.016,
+    0.576
+   ],
+   "tags": [
+    "exterior corner",
+    "brick"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Corner Exterior Brick: exterior corner, brick.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Corner_Exterior_Wood",
+   "category": "architecture",
+   "subcategory": "corner",
+   "kit": "env/village.glb",
+   "node": "village.Corner_Exterior_Wood",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    0.21,
+    3,
+    0.24
+   ],
+   "tags": [
+    "exterior corner",
+    "wood"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Corner Exterior Wood: exterior corner, wood.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Door_1_Flat",
+   "category": "architecture",
+   "subcategory": "door",
+   "kit": "env/village.glb",
+   "node": "village.Door_1_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.118,
+    2.1,
+    0.121
+   ],
+   "tags": [
+    "door",
+    "wooden door"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Door 1 Flat: door, wooden door.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Door_2_Flat",
+   "category": "architecture",
+   "subcategory": "door",
+   "kit": "env/village.glb",
+   "node": "village.Door_2_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.114,
+    2.1,
+    0.261
+   ],
+   "tags": [
+    "door",
+    "plank door"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Door 2 Flat: door, plank door.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Door_4_Flat",
+   "category": "architecture",
+   "subcategory": "door",
+   "kit": "env/village.glb",
+   "node": "village.Door_4_Flat",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.118,
+    2.092,
+    0.209
+   ],
+   "tags": [
+    "door",
+    "panel door"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Door 4 Flat: door, panel door.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Door_1_Round",
+   "category": "architecture",
+   "subcategory": "door",
+   "kit": "env/village.glb",
+   "node": "village.Door_1_Round",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.12,
+    2.318,
+    0.121
+   ],
+   "tags": [
+    "arched door"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Door 1 Round: arched door.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.DoorFrame_Flat_WoodDark",
+   "category": "architecture",
+   "subcategory": "door_frame",
+   "kit": "env/village.glb",
+   "node": "village.DoorFrame_Flat_WoodDark",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.574,
+    2.312,
+    0.388
+   ],
+   "tags": [
+    "door frame"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "DoorFrame Flat WoodDark: door frame.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Window_Wide_Flat1",
+   "category": "architecture",
+   "subcategory": "window",
+   "kit": "env/village.glb",
+   "node": "village.Window_Wide_Flat1",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.608,
+    1.58,
+    0.683
+   ],
+   "tags": [
+    "window",
+    "glass"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Window Wide Flat1: window, glass.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Window_Thin_Round1",
+   "category": "architecture",
+   "subcategory": "window",
+   "kit": "env/village.glb",
+   "node": "village.Window_Thin_Round1",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    0.888,
+    1.605,
+    0.344
+   ],
+   "tags": [
+    "arched window"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Window Thin Round1: arched window.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.WindowShutters_Wide_Flat_Open",
+   "category": "architecture",
+   "subcategory": "window",
+   "kit": "env/village.glb",
+   "node": "village.WindowShutters_Wide_Flat_Open",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2.481,
+    1.424,
+    0.457
+   ],
+   "tags": [
+    "shutters",
+    "open"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "WindowShutters Wide Flat Open: shutters, open.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Stair_Interior_Simple",
+   "category": "architecture",
+   "subcategory": "stairs",
+   "kit": "env/village.glb",
+   "node": "village.Stair_Interior_Simple",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.676,
+    3.035,
+    4.62
+   ],
+   "tags": [
+    "stairs",
+    "interior"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Stair Interior Simple: stairs, interior.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_Crate",
+   "category": "architecture",
+   "subcategory": "prop",
+   "kit": "env/village.glb",
+   "node": "village.Prop_Crate",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.084,
+    1.06,
+    1.084
+   ],
+   "tags": [
+    "crate",
+    "box"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Prop Crate: crate, box.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_Wagon",
+   "category": "architecture",
+   "subcategory": "prop",
+   "kit": "env/village.glb",
+   "node": "village.Prop_Wagon",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.951,
+    1.529,
+    4.024
+   ],
+   "tags": [
+    "wagon",
+    "cart"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Prop Wagon: wagon, cart.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_WoodenFence_Single",
+   "category": "architecture",
+   "subcategory": "fence",
+   "kit": "env/village.glb",
+   "node": "village.Prop_WoodenFence_Single",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2.064,
+    0.838,
+    0.12
+   ],
+   "tags": [
+    "wooden fence"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Prop WoodenFence Single: wooden fence.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_MetalFence_Simple",
+   "category": "architecture",
+   "subcategory": "fence",
+   "kit": "env/village.glb",
+   "node": "village.Prop_MetalFence_Simple",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.949,
+    2.868,
+    0.156
+   ],
+   "tags": [
+    "iron railing",
+    "fence"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Prop MetalFence Simple: iron railing, fence.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_Vine2",
+   "category": "architecture",
+   "subcategory": "decor",
+   "kit": "env/village.glb",
+   "node": "village.Prop_Vine2",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    1.386,
+    2.603,
+    0.214
+   ],
+   "tags": [
+    "ivy",
+    "vine",
+    "plants"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Prop Vine2: ivy, vine, plants.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_Support",
+   "category": "architecture",
+   "subcategory": "beam",
+   "kit": "env/village.glb",
+   "node": "village.Prop_Support",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    0.199,
+    1.709,
+    2.036
+   ],
+   "tags": [
+    "wooden post",
+    "support beam"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Prop Support: wooden post, support beam.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Prop_Chimney",
+   "category": "architecture",
+   "subcategory": "roof",
+   "kit": "env/village.glb",
+   "node": "village.Prop_Chimney",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    0.946,
+    3.178,
+    1
+   ],
+   "tags": [
+    "chimney"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Prop Chimney: chimney.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Roof_RoundTiles_6x8",
+   "category": "architecture",
+   "subcategory": "roof",
+   "kit": "env/village.glb",
+   "node": "village.Roof_RoundTiles_6x8",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    8.25,
+    5.672,
+    9.683
+   ],
+   "tags": [
+    "tiled roof"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Roof RoundTiles 6x8: tiled roof.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Roof_Front_Brick6",
+   "category": "architecture",
+   "subcategory": "roof",
+   "kit": "env/village.glb",
+   "node": "village.Roof_Front_Brick6",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    6.694,
+    4.516,
+    1.129
+   ],
+   "tags": [
+    "gable",
+    "brick"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Roof Front Brick6: gable, brick.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Stairs_Exterior_Straight",
+   "category": "architecture",
+   "subcategory": "stairs",
+   "kit": "env/village.glb",
+   "node": "village.Stairs_Exterior_Straight",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    1.204,
+    2.078
+   ],
+   "tags": [
+    "outdoor steps"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Stairs Exterior Straight: outdoor steps.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "village.Balcony_Simple_Straight",
+   "category": "architecture",
+   "subcategory": "balcony",
+   "kit": "env/village.glb",
+   "node": "village.Balcony_Simple_Straight",
+   "source": {
+    "url": "https://quaternius.itch.io/medieval-village-megakit",
+    "license": "CC0-1.0",
+    "pack": "Medieval Village MegaKit (Standard)"
+   },
+   "size_m": [
+    2,
+    1.23,
+    0.206
+   ],
+   "tags": [
+    "balcony"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Balcony Simple Straight: balcony.",
+   "hash": "e0e35bb13b0b63cc",
+   "kit_bytes": 1381264
+  },
+  {
+   "id": "props.Table_Large",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Table_Large",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    2.848,
+    0.813,
+    1.097
+   ],
+   "tags": [
+    "table",
+    "dining table",
+    "large wooden table"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Table Large: table, dining table, large wooden table.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Chair_1",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Chair_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.581,
+    1.123,
+    0.549
+   ],
+   "tags": [
+    "chair",
+    "wooden chair",
+    "seat"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Chair 1: chair, wooden chair, seat.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bench",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Bench",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    2.777,
+    0.533,
+    0.534
+   ],
+   "tags": [
+    "bench",
+    "seat"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bench: bench, seat.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Stool",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Stool",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.475,
+    0.589,
+    0.475
+   ],
+   "tags": [
+    "stool",
+    "seat"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Stool: stool, seat.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bed_Twin1",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Bed_Twin1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.876,
+    0.805,
+    2.412
+   ],
+   "tags": [
+    "bed",
+    "bedroom"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bed Twin1: bed, bedroom.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bed_Twin2",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Bed_Twin2",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.876,
+    0.76,
+    2.412
+   ],
+   "tags": [
+    "bed",
+    "bedroom"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bed Twin2: bed, bedroom.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bookcase_2",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Bookcase_2",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.461,
+    2.545,
+    0.429
+   ],
+   "tags": [
+    "bookcase",
+    "bookshelf",
+    "library",
+    "study"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bookcase 2: bookcase, bookshelf, library, study.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Cabinet",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Cabinet",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.362,
+    0.997,
+    0.357
+   ],
+   "tags": [
+    "cabinet",
+    "cupboard"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Cabinet: cabinet, cupboard.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Nightstand_Shelf",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Nightstand_Shelf",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.693,
+    1.216,
+    0.393
+   ],
+   "tags": [
+    "nightstand",
+    "side table"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Nightstand Shelf: nightstand, side table.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Shelf_Simple",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Shelf_Simple",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.184,
+    0.309,
+    0.292
+   ],
+   "tags": [
+    "shelf",
+    "wall shelf"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Shelf Simple: shelf, wall shelf.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Shelf_Arch",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Shelf_Arch",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.245,
+    1.589,
+    0.312
+   ],
+   "tags": [
+    "shelf",
+    "arched shelf"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Shelf Arch: shelf, arched shelf.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Workbench",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Workbench",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    2.019,
+    0.895,
+    1.024
+   ],
+   "tags": [
+    "workbench",
+    "desk",
+    "work table"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Workbench: workbench, desk, work table.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Workbench_Drawers",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Workbench_Drawers",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.423,
+    0.242,
+    0.299
+   ],
+   "tags": [
+    "desk with drawers",
+    "writing desk"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Workbench Drawers: desk with drawers, writing desk.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Chest_Wood",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Chest_Wood",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.276,
+    0.715,
+    0.755
+   ],
+   "tags": [
+    "chest",
+    "sea chest",
+    "trunk",
+    "box"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Chest Wood: chest, sea chest, trunk, box.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Barrel",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Barrel",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.698,
+    0.898,
+    0.698
+   ],
+   "tags": [
+    "barrel",
+    "cask"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Barrel: barrel, cask.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Barrel_Apples",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Barrel_Apples",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.698,
+    0.898,
+    0.698
+   ],
+   "tags": [
+    "barrel of apples"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Barrel Apples: barrel of apples.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Crate_Wooden",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Crate_Wooden",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.842,
+    0.931,
+    0.908
+   ],
+   "tags": [
+    "crate",
+    "box",
+    "package",
+    "parcel"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Crate Wooden: crate, box, package, parcel.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.FarmCrate_Apple",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.FarmCrate_Apple",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.714,
+    0.244,
+    0.414
+   ],
+   "tags": [
+    "crate of apples",
+    "market"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "FarmCrate Apple: crate of apples, market.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bag",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Bag",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.655,
+    0.799,
+    0.544
+   ],
+   "tags": [
+    "bag",
+    "sack"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bag: bag, sack.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Pouch_Large",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Pouch_Large",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.225,
+    0.159,
+    0.12
+   ],
+   "tags": [
+    "pouch",
+    "purse",
+    "money bag"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Pouch Large: pouch, purse, money bag.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bucket_Wooden_1",
+   "category": "prop",
+   "subcategory": "container",
+   "kit": "env/props.glb",
+   "node": "props.Bucket_Wooden_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.434,
+    0.293,
+    0.383
+   ],
+   "tags": [
+    "bucket"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bucket Wooden 1: bucket.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Stall_Empty",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Stall_Empty",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.845,
+    2.627,
+    0.932
+   ],
+   "tags": [
+    "market stall",
+    "shop counter"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Stall Empty: market stall, shop counter.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Stall_Cart_Empty",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Stall_Cart_Empty",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    3.021,
+    2.632,
+    1.06
+   ],
+   "tags": [
+    "market cart"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Stall Cart Empty: market cart.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Book_5",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Book_5",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.213,
+    0.064,
+    0.287
+   ],
+   "tags": [
+    "book",
+    "volume"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Book 5: book, volume.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Book_7",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Book_7",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.247,
+    0.068,
+    0.333
+   ],
+   "tags": [
+    "book",
+    "open book"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Book 7: book, open book.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Book_Stack_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Book_Stack_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.285,
+    0.214,
+    0.226
+   ],
+   "tags": [
+    "stack of books"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Book Stack 1: stack of books.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.BookGroup_Medium_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.BookGroup_Medium_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.063,
+    0.298,
+    0.247
+   ],
+   "tags": [
+    "books on a shelf"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "BookGroup Medium 1: books on a shelf.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.BookStand",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.BookStand",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.507,
+    1.447,
+    0.511
+   ],
+   "tags": [
+    "lectern",
+    "book stand"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "BookStand: lectern, book stand.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Scroll_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Scroll_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.244,
+    0.059,
+    0.063
+   ],
+   "tags": [
+    "letter",
+    "paper",
+    "scroll",
+    "note",
+    "document",
+    "map"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Scroll 1: letter, paper, scroll, note, document, map.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Scroll_2",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Scroll_2",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.233,
+    0.059,
+    0.064
+   ],
+   "tags": [
+    "rolled letter",
+    "scroll",
+    "map"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Scroll 2: rolled letter, scroll, map.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Mug",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Mug",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.192,
+    0.184,
+    0.147
+   ],
+   "tags": [
+    "mug",
+    "cup",
+    "tankard"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Mug: mug, cup, tankard.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Chalice",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Chalice",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.118,
+    0.257,
+    0.125
+   ],
+   "tags": [
+    "goblet",
+    "chalice"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Chalice: goblet, chalice.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Bottle_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Bottle_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.113,
+    0.365,
+    0.113
+   ],
+   "tags": [
+    "bottle",
+    "wine"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bottle 1: bottle, wine.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Table_Plate",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Table_Plate",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.333,
+    0.02,
+    0.337
+   ],
+   "tags": [
+    "plate",
+    "dish"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Table Plate: plate, dish.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Table_Fork",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Table_Fork",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.05,
+    0.006,
+    0.263
+   ],
+   "tags": [
+    "fork",
+    "cutlery"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Table Fork: fork, cutlery.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Table_Knife",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Table_Knife",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.042,
+    0.006,
+    0.287
+   ],
+   "tags": [
+    "knife",
+    "cutlery"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Table Knife: knife, cutlery.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Candle_1",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.Candle_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.094,
+    0.132,
+    0.108
+   ],
+   "tags": [
+    "candle"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Candle 1: candle.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.CandleStick",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.CandleStick",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.261,
+    0.155,
+    0.179
+   ],
+   "tags": [
+    "candlestick",
+    "candle"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "CandleStick: candlestick, candle.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.CandleStick_Triple",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.CandleStick_Triple",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.442,
+    0.463,
+    0.136
+   ],
+   "tags": [
+    "candelabra"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "CandleStick Triple: candelabra.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.CandleStick_Stand",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.CandleStick_Stand",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.732,
+    1.313,
+    0.731
+   ],
+   "tags": [
+    "standing candle",
+    "floor candlestick"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "CandleStick Stand: standing candle, floor candlestick.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Chandelier",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.Chandelier",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.303,
+    1.458,
+    1.303
+   ],
+   "tags": [
+    "chandelier"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Chandelier: chandelier.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Lantern_Wall",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.Lantern_Wall",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.357,
+    1.337,
+    1.302
+   ],
+   "tags": [
+    "wall lantern",
+    "lamp"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Lantern Wall: wall lantern, lamp.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Torch_Metal",
+   "category": "prop",
+   "subcategory": "light",
+   "kit": "env/props.glb",
+   "node": "props.Torch_Metal",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.223,
+    0.648,
+    0.388
+   ],
+   "tags": [
+    "torch"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Torch Metal: torch.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Coin",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Coin",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.068,
+    0.068,
+    0.015
+   ],
+   "tags": [
+    "coin",
+    "money"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Coin: coin, money.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Coin_Pile",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Coin_Pile",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.197,
+    0.073,
+    0.154
+   ],
+   "tags": [
+    "coins",
+    "money",
+    "pile of coins"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Coin Pile: coins, money, pile of coins.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Key_Metal",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Key_Metal",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.048,
+    0.012,
+    0.111
+   ],
+   "tags": [
+    "key",
+    "iron key"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Key Metal: key, iron key.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Key_Gold",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Key_Gold",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.058,
+    0.012,
+    0.122
+   ],
+   "tags": [
+    "gold key"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Key Gold: gold key.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Vase_2",
+   "category": "prop",
+   "subcategory": "decor",
+   "kit": "env/props.glb",
+   "node": "props.Vase_2",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.695,
+    0.516,
+    0.695
+   ],
+   "tags": [
+    "vase",
+    "pot"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Vase 2: vase, pot.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Pot_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Pot_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.539,
+    0.224,
+    0.486
+   ],
+   "tags": [
+    "cooking pot"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Pot 1: cooking pot.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Rope_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Rope_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.557,
+    0.098,
+    0.606
+   ],
+   "tags": [
+    "rope",
+    "coil of rope"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Rope 1: rope, coil of rope.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Peg_Rack",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Peg_Rack",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.184,
+    0.348,
+    0.096
+   ],
+   "tags": [
+    "coat rack",
+    "peg rack"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Peg Rack: coat rack, peg rack.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Banner_1",
+   "category": "prop",
+   "subcategory": "decor",
+   "kit": "env/props.glb",
+   "node": "props.Banner_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    1.613,
+    2.392,
+    0.191
+   ],
+   "tags": [
+    "banner",
+    "flag"
+   ],
+   "genres": [
+    "fantasy"
+   ],
+   "style": "stylised",
+   "description": "Banner 1: banner, flag.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Sword_Bronze",
+   "category": "prop",
+   "subcategory": "weapon",
+   "kit": "env/props.glb",
+   "node": "props.Sword_Bronze",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.267,
+    1.132,
+    0.065
+   ],
+   "tags": [
+    "sword",
+    "blade"
+   ],
+   "genres": [
+    "fantasy"
+   ],
+   "style": "stylised",
+   "description": "Sword Bronze: sword, blade.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Shield_Wooden",
+   "category": "prop",
+   "subcategory": "weapon",
+   "kit": "env/props.glb",
+   "node": "props.Shield_Wooden",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.615,
+    0.621,
+    0.179
+   ],
+   "tags": [
+    "shield"
+   ],
+   "genres": [
+    "fantasy"
+   ],
+   "style": "stylised",
+   "description": "Shield Wooden: shield.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Axe_Bronze",
+   "category": "prop",
+   "subcategory": "tool",
+   "kit": "env/props.glb",
+   "node": "props.Axe_Bronze",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.294,
+    0.827,
+    0.046
+   ],
+   "tags": [
+    "axe"
+   ],
+   "genres": [
+    "historical",
+    "fantasy",
+    "rural"
+   ],
+   "style": "stylised",
+   "description": "Axe Bronze: axe.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Potion_1",
+   "category": "prop",
+   "subcategory": "small",
+   "kit": "env/props.glb",
+   "node": "props.Potion_1",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.114,
+    0.14,
+    0.114
+   ],
+   "tags": [
+    "potion",
+    "magic"
+   ],
+   "genres": [
+    "fantasy"
+   ],
+   "style": "stylised",
+   "description": "Potion 1: potion, magic.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "props.Cauldron",
+   "category": "prop",
+   "subcategory": "furniture",
+   "kit": "env/props.glb",
+   "node": "props.Cauldron",
+   "source": {
+    "url": "https://quaternius.itch.io/fantasy-props-megakit",
+    "license": "CC0-1.0",
+    "pack": "Fantasy Props MegaKit (Standard)"
+   },
+   "size_m": [
+    0.989,
+    0.816,
+    0.944
+   ],
+   "tags": [
+    "cauldron",
+    "witch"
+   ],
+   "genres": [
+    "fantasy"
+   ],
+   "style": "stylised",
+   "description": "Cauldron: cauldron, witch.",
+   "hash": "130f4e5e98a34ba4",
+   "kit_bytes": 1902660
+  },
+  {
+   "id": "nature.CommonTree_1",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.CommonTree_1",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    4.311,
+    7.265,
+    4.578
+   ],
+   "tags": [
+    "tree",
+    "oak",
+    "leafy tree"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "CommonTree 1: tree, oak, leafy tree.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.CommonTree_3",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.CommonTree_3",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    4.063,
+    9.425,
+    4.241
+   ],
+   "tags": [
+    "tree",
+    "leafy tree"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "CommonTree 3: tree, leafy tree.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.CommonTree_5",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.CommonTree_5",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    3.671,
+    7.006,
+    4.22
+   ],
+   "tags": [
+    "tree",
+    "leafy tree"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "CommonTree 5: tree, leafy tree.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Pine_1",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.Pine_1",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    4.945,
+    7.317,
+    4.538
+   ],
+   "tags": [
+    "pine",
+    "conifer",
+    "forest"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Pine 1: pine, conifer, forest.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Pine_3",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.Pine_3",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    3.611,
+    7.392,
+    3.996
+   ],
+   "tags": [
+    "pine",
+    "conifer"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Pine 3: pine, conifer.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.DeadTree_2",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.DeadTree_2",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    6.73,
+    11.488,
+    6.379
+   ],
+   "tags": [
+    "dead tree",
+    "bare tree",
+    "winter"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "DeadTree 2: dead tree, bare tree, winter.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.TwistedTree_2",
+   "category": "nature",
+   "subcategory": "tree",
+   "kit": "env/nature.glb",
+   "node": "nature.TwistedTree_2",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    10.563,
+    18.949,
+    9.203
+   ],
+   "tags": [
+    "twisted tree",
+    "gnarled tree"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "TwistedTree 2: twisted tree, gnarled tree.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Bush_Common",
+   "category": "nature",
+   "subcategory": "bush",
+   "kit": "env/nature.glb",
+   "node": "nature.Bush_Common",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    1.915,
+    1.582,
+    1.965
+   ],
+   "tags": [
+    "bush",
+    "shrub",
+    "hedge"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bush Common: bush, shrub, hedge.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Bush_Common_Flowers",
+   "category": "nature",
+   "subcategory": "bush",
+   "kit": "env/nature.glb",
+   "node": "nature.Bush_Common_Flowers",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    1.915,
+    1.582,
+    1.965
+   ],
+   "tags": [
+    "flowering bush"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Bush Common Flowers: flowering bush.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Fern_1",
+   "category": "nature",
+   "subcategory": "plant",
+   "kit": "env/nature.glb",
+   "node": "nature.Fern_1",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    2.827,
+    0.84,
+    2.652
+   ],
+   "tags": [
+    "fern"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Fern 1: fern.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Grass_Common_Tall",
+   "category": "nature",
+   "subcategory": "grass",
+   "kit": "env/nature.glb",
+   "node": "nature.Grass_Common_Tall",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    0.895,
+    1.873,
+    0.993
+   ],
+   "tags": [
+    "tall grass"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Grass Common Tall: tall grass.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Grass_Common_Short",
+   "category": "nature",
+   "subcategory": "grass",
+   "kit": "env/nature.glb",
+   "node": "nature.Grass_Common_Short",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    0.639,
+    1.334,
+    0.737
+   ],
+   "tags": [
+    "grass"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Grass Common Short: grass.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Grass_Wispy_Tall",
+   "category": "nature",
+   "subcategory": "grass",
+   "kit": "env/nature.glb",
+   "node": "nature.Grass_Wispy_Tall",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    1.54,
+    1.672,
+    1.594
+   ],
+   "tags": [
+    "wispy grass"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Grass Wispy Tall: wispy grass.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Flower_3_Group",
+   "category": "nature",
+   "subcategory": "plant",
+   "kit": "env/nature.glb",
+   "node": "nature.Flower_3_Group",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    1.488,
+    2.055,
+    1.591
+   ],
+   "tags": [
+    "flowers"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Flower 3 Group: flowers.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Flower_4_Group",
+   "category": "nature",
+   "subcategory": "plant",
+   "kit": "env/nature.glb",
+   "node": "nature.Flower_4_Group",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    1.781,
+    2.487,
+    1.368
+   ],
+   "tags": [
+    "flowers"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Flower 4 Group: flowers.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Plant_1_Big",
+   "category": "nature",
+   "subcategory": "plant",
+   "kit": "env/nature.glb",
+   "node": "nature.Plant_1_Big",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    1.807,
+    2.348,
+    1.954
+   ],
+   "tags": [
+    "plant",
+    "leafy plant"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Plant 1 Big: plant, leafy plant.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Mushroom_Common",
+   "category": "nature",
+   "subcategory": "plant",
+   "kit": "env/nature.glb",
+   "node": "nature.Mushroom_Common",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    0.564,
+    0.463,
+    0.779
+   ],
+   "tags": [
+    "mushroom"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Mushroom Common: mushroom.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Rock_Medium_1",
+   "category": "nature",
+   "subcategory": "rock",
+   "kit": "env/nature.glb",
+   "node": "nature.Rock_Medium_1",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    3.225,
+    2.26,
+    2.989
+   ],
+   "tags": [
+    "rock",
+    "boulder"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Rock Medium 1: rock, boulder.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Rock_Medium_2",
+   "category": "nature",
+   "subcategory": "rock",
+   "kit": "env/nature.glb",
+   "node": "nature.Rock_Medium_2",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    3.049,
+    1.899,
+    2.479
+   ],
+   "tags": [
+    "rock"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Rock Medium 2: rock.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Rock_Medium_3",
+   "category": "nature",
+   "subcategory": "rock",
+   "kit": "env/nature.glb",
+   "node": "nature.Rock_Medium_3",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    3.42,
+    2.316,
+    3.476
+   ],
+   "tags": [
+    "rock"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Rock Medium 3: rock.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.RockPath_Round_Wide",
+   "category": "nature",
+   "subcategory": "path",
+   "kit": "env/nature.glb",
+   "node": "nature.RockPath_Round_Wide",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    2.111,
+    0.113,
+    2.129
+   ],
+   "tags": [
+    "stepping stones",
+    "path"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "RockPath Round Wide: stepping stones, path.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.RockPath_Square_Wide",
+   "category": "nature",
+   "subcategory": "path",
+   "kit": "env/nature.glb",
+   "node": "nature.RockPath_Square_Wide",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    2.052,
+    0.176,
+    1.987
+   ],
+   "tags": [
+    "flagstone path"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "RockPath Square Wide: flagstone path.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "nature.Pebble_Round_3",
+   "category": "nature",
+   "subcategory": "rock",
+   "kit": "env/nature.glb",
+   "node": "nature.Pebble_Round_3",
+   "source": {
+    "url": "https://quaternius.itch.io/stylized-nature-megakit",
+    "license": "CC0-1.0",
+    "pack": "Stylized Nature MegaKit (Standard)"
+   },
+   "size_m": [
+    0.45,
+    0.099,
+    0.485
+   ],
+   "tags": [
+    "pebbles"
+   ],
+   "genres": [
+    "any"
+   ],
+   "style": "stylised",
+   "description": "Pebble Round 3: pebbles.",
+   "hash": "14f76a49b53f77bf",
+   "kit_bytes": 2106624
+  },
+  {
+   "id": "hdri.kloofendal_48d_partly_cloudy_puresky",
+   "category": "lighting",
+   "subcategory": "hdri",
+   "file": "hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+   "use": "sky",
+   "description": "Daylight sky, partly cloudy",
+   "source": {
+    "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "license": "CC0-1.0",
+    "pack": "Poly Haven"
+   },
+   "tags": [
+    "sky"
+   ],
+   "genres": [
+    "any"
+   ]
+  },
+  {
+   "id": "hdri.lebombo",
+   "category": "lighting",
+   "subcategory": "hdri",
+   "file": "hdri/lebombo_1k.hdr",
+   "use": "interior",
+   "description": "Sunlit interior with windows",
+   "source": {
+    "url": "https://polyhaven.com/a/lebombo",
+    "license": "CC0-1.0",
+    "pack": "Poly Haven"
+   },
+   "tags": [
+    "interior"
+   ],
+   "genres": [
+    "any"
+   ]
+  }
+ ]
+}
