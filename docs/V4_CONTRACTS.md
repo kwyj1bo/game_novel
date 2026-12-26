@@ -94,4 +94,4 @@ A published chapter = immutable `bundles/<tenant>/<book>/<chapter>/<content-hash
 - D2 The LLM never writes joint angles or primitive geometry in cinematic mode; it picks semantic actions, assets and shots from catalogues.
 - D3 The universal wand came from `Human.ts`, which built a wand into every procedural human. Removed from the default figure.
 - D4 Orchestration: LangGraph if it installs cleanly, else a small typed state-graph runner with the same semantics (nodes, conditional edges, bounded loops, file checkpoints).
-- D5 Local mode = SQLite + in-process worker threads + local file storage; server mode = Postgres + Redis/RQ workers + S3/MinIO (docker compose).
+- D5 Local mode = SQLite + in-process worker threads + local file storage; server mode = Postgres + Redis/RQ workers + S3/SeaweedFS (docker compose).

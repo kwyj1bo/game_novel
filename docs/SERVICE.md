@@ -22,11 +22,13 @@ Run the backend tests with `./venv/bin/pytest -q`. The existing story validator 
 2. Generate a session secret with `./venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(48))'`.
 3. Generate an encryption key with `./venv/bin/python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'`.
 4. Set `SECRET_KEY` and `CREDENTIALS_KEY` to those values.
-5. Set the Postgres and MinIO credentials. Update `DATABASE_URL` with the Postgres password and URL-encode it if needed.
+5. Set the Postgres credentials and the object storage keys (`S3_ACCESS_KEY`, `S3_SECRET_KEY`). Update `DATABASE_URL` with the Postgres password and URL-encode it if needed.
 6. Run `docker compose up --build`.
 7. Put an HTTPS reverse proxy in front of the web port before opening access to browsers.
 
-Compose uses Postgres for metadata, Redis and RQ for jobs, MinIO for original files and bundles, and a shared volume for checkpoints. The worker command is `python -m app.v4.worker`. Run more worker containers with `docker compose up --scale worker=3` if needed. Nginx serves `web/dist` and forwards API requests on the same origin. The sample binds the web port to loopback. For deployments with an extra proxy, configure trusted forwarding at the ingress if rate limits need the original client IP.
+Compose uses Postgres for metadata, Redis and RQ for jobs, SeaweedFS (an S3-compatible store, image `chrislusf/seaweedfs:4.59`) for original files and bundles, and a shared volume for checkpoints. The worker command is `python -m app.v4.worker`. Run more worker containers with `docker compose up --scale worker=3` if needed. Nginx serves `web/dist` and forwards API requests on the same origin. The sample binds the web port to loopback. For deployments with an extra proxy, configure trusted forwarding at the ingress if rate limits need the original client IP.
+
+SeaweedFS replaced MinIO in December 2026, when MinIO withdrew its public container images. The `objects` service writes its access key to a config file at startup and creates the `game-novel` bucket. If port 8080 is in use on the host, set `WEB_PORT` in `.env`.
 
 Server mode requires Redis and explicit secrets. It sets the session cookie's `Secure` flag and leaves the shared legacy library and synchronous build routes private to local mode.
 
@@ -36,7 +38,7 @@ Server mode requires Redis and explicit secrets. It sets the session cookie's `S
 | --- | --- |
 | `V4_MODE` | `local`. Use `server` for shared deployments. |
 | `DATABASE_URL` | SQLite in `library/v4/v4.db`. Use `postgresql+psycopg://...` for Postgres. |
-| `STORAGE_URL`, `S3_ENDPOINT_URL` | Local directory `library/v4/storage` or `s3://bucket`. Set the endpoint for MinIO. |
+| `STORAGE_URL`, `S3_ENDPOINT_URL` | Local directory `library/v4/storage` or `s3://bucket`. Set the endpoint for SeaweedFS or another S3-compatible store. |
 | `V4_WORK_DIR`, `V4_DEMOS_DIR` | `library/v4/work` and `web/public/demos`. Mount the same private work directory on all workers. |
 | `REDIS_URL`, `WORKERS` | Redis enables RQ. Local thread count defaults to 4. |
 | `CONCURRENT_JOBS`, `DAILY_JOBS` | 3 active jobs, including queued jobs, and 30 new jobs per account per UTC day. |

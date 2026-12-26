@@ -29,7 +29,7 @@ Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped 
 
 ## P2 infrastructure
 - [x] app/v4 DB, auth, BYOK, jobs, storage, quotas, API (Codex, 836d1692; merged edcae21a)
-- [x] docker compose (Codex; not run here: Docker is not used on this machine)
+- [x] docker compose (Codex). Ran end to end on 2026-12-26 with Postgres, Redis and SeaweedFS (MinIO images were withdrawn)
 - [x] Studio V4 graph with checkpoints, budget, routing (f1bf8410; tests in tests/v4/test_studio_pipeline.py)
 
 ## P3 evidence
@@ -43,4 +43,4 @@ Legend: [x] done with evidence · [~] in progress · [ ] pending · [-] dropped 
 - [ ] Performance measurements (FPS, draw calls, memory, load time): not done
 - [ ] Load test (~20 clients): not done
 - [ ] Animation-quality metrics and RAG P@k/MRR on V4: not done (choreography counts only)
-- [ ] Docker compose run: not done on this machine
+- [x] Docker compose run: 2026-12-26, fake pipeline, upload to playable story through nginx, data kept across restart

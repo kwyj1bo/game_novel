@@ -5,11 +5,11 @@ x-v4: &v4
   DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
   REDIS_URL: redis://redis:6379/0
   STORAGE_URL: s3://game-novel
-  S3_ENDPOINT_URL: http://minio:9000
+  S3_ENDPOINT_URL: http://objects:8333
   SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
   CREDENTIALS_KEY: ${CREDENTIALS_KEY:?Set CREDENTIALS_KEY}
-  AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
-  AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+  AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?Set S3_ACCESS_KEY}
+  AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?Set S3_SECRET_KEY}
   AWS_DEFAULT_REGION: us-east-1
   AWS_EC2_METADATA_DISABLED: "true"
 
@@ -26,8 +26,8 @@ x-backend: &backend
       condition: service_healthy
     redis:
       condition: service_healthy
-    minio-init:
-      condition: service_completed_successfully
+    objects:
+      condition: service_healthy
   restart: unless-stopped
 
 services:
@@ -64,33 +64,27 @@ services:
       timeout: 5s
       retries: 15
 
-  minio:
-    image: quay.io/minio/minio:latest
+  # S3-compatible object storage for original files and published bundles.
+  # SeaweedFS replaces MinIO, whose public images were withdrawn.
+  objects:
+    image: chrislusf/seaweedfs:4.59
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
-    command: ["server", "/data", "--console-address", ":9001"]
-    volumes:
-      - minio:/data
-
-  minio-init:
-    image: quay.io/minio/mc:latest
-    depends_on:
-      - minio
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Set S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Set S3_SECRET_KEY}
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
-        for attempt in $$(seq 1 30); do
-          if mc alias set private http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"; then
-            mc mb -p private/game-novel
-            exit 0
-          fi
-          sleep 2
-        done
-        exit 1
+        printf '{"identities":[{"name":"novel","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' \
+          "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /tmp/s3.json
+        exec weed mini -dir=/data -s3.config=/tmp/s3.json -bucket=game-novel
+    volumes:
+      - objects:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8333/healthz"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
 
   web:
     build:
@@ -106,4 +100,4 @@ volumes:
   work:
   postgres:
   redis:
-  minio:
+  objects:

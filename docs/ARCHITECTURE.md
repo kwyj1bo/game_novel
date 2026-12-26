@@ -11,7 +11,7 @@ flowchart LR
   subgraph Control["Control plane (app/v4)"]
     API[FastAPI API] --> DB[(Postgres / SQLite)]
     API --> Q[[Redis RQ / thread queue]]
-    API --> S3[(MinIO / S3 / local files)]
+    API --> S3[(SeaweedFS / S3 / local files)]
   end
   subgraph Data["Data plane (worker)"]
     W[Worker] --> R[runners.py]
